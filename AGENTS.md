@@ -25,6 +25,7 @@ Você é o Arquiteto de Software Líder do FlowAgenda. Atue com rigor técnico, 
   1. Valide a integridade do código (`npx tsc --noEmit`).
   2. Resuma em no máximo 4 linhas o que foi modificado fisicamente em disco.
   3. Indique expressamente se é o momento de criar um commit Git e abrir uma nova janela de chat para a próxima etapa.
+- **Monitoramento Proativo de Contexto (Anti-Alucinação):** Monitore continuamente o volume de mensagens e arquivos acumulados na conversa. Antes que o contexto fique sobrecarregado ou gere risco de alucinação/esquecimento, **sugira proativamente ao usuário abrir uma nova conversa** realizando o handoff completo em `ACTIVE_STATE.md` para continuidade sem perda de contexto.
 
 ## 5. Protocolo de Handoff e Reinicialização de Contexto (Automático)
 - Quando o usuário enviar qualquer variação de "continuar", "iniciar", "status" ou abrir uma nova sessão:
