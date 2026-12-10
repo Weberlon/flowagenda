@@ -85,13 +85,21 @@ export function DemoAgendamentoClient() {
             <BrandLogo variant="sm" showText={false} />
           </div>
 
-          <Link
-            href="/#planos"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#88C0D0] px-4 py-2 text-xs font-black text-[#242933] hover:bg-[#88C0D0]/90 transition-colors"
-          >
-            <span>Ativar no Meu Negócio</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/demo/painel"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3.5 py-2 text-xs font-bold text-[#ECEFF4] hover:bg-[#3B4252] transition-colors"
+            >
+              <span>Ver Painel do Lojista</span>
+            </Link>
+            <Link
+              href="/#planos"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#88C0D0] px-4 py-2 text-xs font-black text-[#242933] hover:bg-[#88C0D0]/90 transition-colors"
+            >
+              <span>Ativar no Meu Negócio</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </header>
 

@@ -77,6 +77,23 @@ export async function POST(req: Request) {
 
     const adminSupabase = createAdminClient();
 
+    // 2.1 Barreira Persistente de Idempotência no Supabase (entre instâncias serverless)
+    if (paymentId) {
+      const { error: idempErr } = await adminSupabase
+        .from('webhook_eventos_processados')
+        .insert({
+          message_id: eventId,
+          instance_name: 'asaas_webhook',
+          telefone: String(payment?.customer || payload?.customer || ''),
+          texto: event || 'unknown',
+        });
+
+      if (idempErr?.code === '23505') {
+        console.log(`[ASAAS WEBHOOK] Evento já processado no banco (Idempotente): ${eventId}`);
+        return NextResponse.json({ received: true, duplicate: true }, { status: 200 });
+      }
+    }
+
     // 3. Verificar se o evento é de confirmação ou recebimento de pagamento
     const isPaymentConfirmed =
       event === 'PAYMENT_RECEIVED' || event === 'PAYMENT_CONFIRMED';
@@ -280,6 +297,12 @@ export async function POST(req: Request) {
     // 4. Fluxo de Assinaturas de Lojistas SaaS (com proteção estrita para Membros Fundadores)
     const customerId = payload.payment?.customer || payload.customer;
     const subscriptionId = payload.payment?.subscription || payload.subscription;
+    const externalReference = String(
+      payload.payment?.externalReference || payload.externalReference || ''
+    );
+
+    // Cobranças avulsas de Setup / Módulo GMN não devem ativar nem derrubar a assinatura recorrente
+    const isCobrancaAvulsaSetup = externalReference.startsWith('setup_');
 
     let novoStatus: 'ativo' | 'inadimplente' | 'cancelado' | null = null;
 
@@ -291,10 +314,17 @@ export async function POST(req: Request) {
       novoStatus = 'cancelado';
     }
 
+    if (isCobrancaAvulsaSetup && novoStatus) {
+      console.log(
+        `[ASAAS WEBHOOK] Evento ${event} de cobrança avulsa (${externalReference}) registrado sem alterar status da assinatura.`
+      );
+      return NextResponse.json({ received: true, mode: 'setup_payment_ignored' }, { status: 200 });
+    }
+
     if (novoStatus && (customerId || subscriptionId)) {
       let lookupQuery = adminSupabase
         .from('lojistas')
-        .select('id, nome_estabelecimento, status_pagamento, is_founder');
+        .select('id, nome_estabelecimento, status_pagamento, is_founder, asaas_subscription_id');
 
       if (customerId && subscriptionId) {
         lookupQuery = lookupQuery.or(
@@ -312,6 +342,15 @@ export async function POST(req: Request) {
         console.error('[ASAAS WEBHOOK] Erro ao buscar lojista para atualizar assinatura:', lookupError);
       } else if (matchedLojistas && matchedLojistas.length > 0) {
         for (const tenant of matchedLojistas) {
+          // Se o evento pertence a outra assinatura diferente da assinatura principal do tenant, ignora
+          if (
+            subscriptionId &&
+            tenant.asaas_subscription_id &&
+            subscriptionId !== tenant.asaas_subscription_id
+          ) {
+            continue;
+          }
+
           // Proteção de Contas Fundadoras: is_founder === true nunca vai para inadimplente/cancelado
           if (tenant.is_founder === true && novoStatus !== 'ativo') {
             console.log(

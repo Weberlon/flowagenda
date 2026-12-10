@@ -115,10 +115,15 @@ export default function CheckoutModal({
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [faturasGeradas, setFaturasGeradas] = useState<{
+    invoiceUrl: string;
+    setupInvoiceUrl: string;
+  } | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       setErrorMsg(null);
+      setFaturasGeradas(null);
       if (initialTier === 'tier_3') {
         setIncluirModuloGmn(false);
       }
@@ -195,6 +200,19 @@ export default function CheckoutModal({
           setSlugEditadoManualmente(true);
         }
         setErrorMsg(data.error || 'Não foi possível concluir sua assinatura.');
+        setLoading(false);
+        return;
+      }
+
+      if (
+        data.setupInvoiceUrl &&
+        data.invoiceUrl &&
+        data.setupInvoiceUrl !== data.invoiceUrl
+      ) {
+        setFaturasGeradas({
+          invoiceUrl: data.invoiceUrl,
+          setupInvoiceUrl: data.setupInvoiceUrl,
+        });
         setLoading(false);
         return;
       }
@@ -466,26 +484,50 @@ export default function CheckoutModal({
             </div>
           )}
 
-          {/* Rodapé / Botão de Finalizar */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-[#3B4252]">
-            <span className="text-[11px] text-[#D8DEE9]/60">
-              🔒 Ambiente seguro integrado ao Asaas (Pix, Cartão ou Boleto).
-            </span>
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#88C0D0] px-6 py-3.5 text-xs sm:text-sm font-black text-[#242933] hover:bg-[#88C0D0]/90 disabled:opacity-50 transition shadow-lg cursor-pointer"
-            >
-              {loading ? (
-                <span>Abrindo Fatura no Asaas...</span>
-              ) : (
-                <>
-                  <span>Finalizar e Ir para o Pagamento</span>
-                  <span>&rarr;</span>
-                </>
-              )}
-            </button>
-          </div>
+          {/* Rodapé / Botão de Finalizar ou Links de Pagamento (quando houver 2 faturas) */}
+          {faturasGeradas ? (
+            <div className="space-y-3 rounded-2xl border border-[#A3BE8C]/40 bg-[#A3BE8C]/10 p-4">
+              <p className="text-xs font-bold text-[#A3BE8C]">
+                ✓ Conta criada! Como seu pedido possui taxa avulsa + assinatura, conclua os dois pagamentos abaixo:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href={faturasGeradas.setupInvoiceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#EBCB8B]/50 bg-[#EBCB8B]/15 px-4 py-3 text-xs font-bold text-[#EBCB8B] hover:bg-[#EBCB8B]/25 transition-colors text-center"
+                >
+                  <span>1. Pagar Setup / Módulo GMN</span>
+                </a>
+                <a
+                  href={faturasGeradas.invoiceUrl}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#88C0D0] px-4 py-3 text-xs font-black text-[#242933] hover:bg-[#88C0D0]/90 transition-colors text-center"
+                >
+                  <span>2. Pagar Assinatura do Plano →</span>
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-[#3B4252]">
+              <span className="text-[11px] text-[#D8DEE9]/60">
+                🔒 Ambiente seguro integrado ao Asaas (Pix, Cartão ou Boleto).
+              </span>
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#88C0D0] px-6 py-3.5 text-xs sm:text-sm font-black text-[#242933] hover:bg-[#88C0D0]/90 disabled:opacity-50 transition shadow-lg cursor-pointer"
+              >
+                {loading ? (
+                  <span>Abrindo Fatura no Asaas...</span>
+                ) : (
+                  <>
+                    <span>Finalizar e Ir para o Pagamento</span>
+                    <span>&rarr;</span>
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </form>
       </div>
     </div>

@@ -87,8 +87,10 @@ export async function createAsaasPixPayment(data: CreateAsaasPixInput): Promise<
   }
 
   try {
-    // 1. Criar a cobrança Pix
-    const today = new Date().toISOString().split('T')[0];
+    // 1. Criar a cobrança Pix (data no fuso de Brasília GMT-3)
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+    }).format(new Date());
     const paymentResponse = await fetch(`${asaasUrl}/payments`, {
       method: 'POST',
       headers: {

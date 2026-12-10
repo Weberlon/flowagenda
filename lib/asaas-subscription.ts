@@ -339,7 +339,9 @@ export async function processAsaasTenantSubscription(params: {
     customerId = customerResult.customerId;
   }
 
-  const hoje = new Date().toISOString().split('T')[0];
+  const hoje = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date());
 
   // 3. Se incluirSetup === true e valorSetup > 0, cria cobrança avulsa de Taxa de Implantação (Setup)
   let setupPaymentId: string | null = null;
