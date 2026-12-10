@@ -7,11 +7,29 @@ import type { FichaPodologicaDemoData } from '@/components/dashboard/FichaPodolo
 
 export type DemoNichoId =
   | 'barbearia'
+  | 'salao_beleza'
   | 'podologia'
   | 'dentista'
   | 'clinica_estetica'
   | 'psicologia'
-  | 'pet_shop';
+  | 'pet_shop'
+  | 'estudio_tatuagem';
+
+export interface DemoServicoItem {
+  id: string;
+  nome: string;
+  duracaoMinutos: 15 | 30 | 45 | 60;
+  intervaloMinutos: number;
+  preco: number;
+  ativo: boolean;
+}
+
+export interface DemoConfigIa {
+  nomeAssistente: string;
+  horarioAtendimento: string;
+  googleReviewUrl: string;
+  baseConhecimento: string;
+}
 
 export interface DemoAgendamentoItem {
   id: string;
@@ -43,6 +61,8 @@ export interface DemoNichoPreset {
   horasEconomizadas: number;
   agendamentosHoje: DemoAgendamentoItem[];
   clientes: DemoClienteKanban[];
+  servicos: DemoServicoItem[];
+  configIa: DemoConfigIa;
   destaqueEspecialidade: {
     titulo: string;
     subtitulo: string;
@@ -52,11 +72,13 @@ export interface DemoNichoPreset {
 
 export const DEMO_NICHOS_LISTA: Array<{ id: DemoNichoId; rotulo: string }> = [
   { id: 'barbearia', rotulo: 'Barbearia' },
+  { id: 'salao_beleza', rotulo: 'Salão de Beleza' },
   { id: 'podologia', rotulo: 'Podologia' },
   { id: 'dentista', rotulo: 'Odontologia' },
   { id: 'clinica_estetica', rotulo: 'Estética' },
   { id: 'psicologia', rotulo: 'Psicologia' },
   { id: 'pet_shop', rotulo: 'Pet Shop' },
+  { id: 'estudio_tatuagem', rotulo: 'Tatuagem' },
 ];
 
 export function obterPresetDemoNicho(nicho: DemoNichoId): {
@@ -85,6 +107,18 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
         { id: 'bc3', nome: 'Marcos Vinícius', telefone: '(31) 99812-0003', etapa: 'lead', visitas: 0, tags: ['WhatsApp IA'], detalheNicho: 'Aguardando confirmação do PIN' },
         { id: 'bc4', nome: 'Bruno Ferreira', telefone: '(31) 99812-0004', etapa: 'atendido', visitas: 1, tags: ['Corte Tesoura'], detalheNicho: 'Primeiro atendimento concluído' },
       ],
+      servicos: [
+        { id: 'bs1', nome: 'Corte Degradê Navalhado', duracaoMinutos: 30, intervaloMinutos: 5, preco: 55, ativo: true },
+        { id: 'bs2', nome: 'Barba Terapia c/ Toalha Quente', duracaoMinutos: 30, intervaloMinutos: 5, preco: 45, ativo: true },
+        { id: 'bs3', nome: 'Combo Corte + Barba', duracaoMinutos: 60, intervaloMinutos: 10, preco: 90, ativo: true },
+        { id: 'bs4', nome: 'Acabamento / Pezinho', duracaoMinutos: 15, intervaloMinutos: 0, preco: 30, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Lara',
+        horarioAtendimento: 'Seg a Sáb • 09h00 às 20h00',
+        googleReviewUrl: 'https://g.page/r/barbearia-vintage-demo/review',
+        baseConhecimento: 'Aceitamos Pix, débito e crédito. Chegar 5 minutos antes do horário reservado. Estacionamento conveniado na rua lateral.',
+      },
       destaqueEspecialidade: {
         titulo: 'Preferências & Recorrência da Cadeira',
         subtitulo: 'Histórico rápido para fidelizar o cliente sem perguntar tudo de novo.',
@@ -114,6 +148,18 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
         { id: 'pc3', nome: 'Sônia Aparecida', telefone: '(31) 99711-0012', etapa: 'atendido', visitas: 1, tags: ['Órtese Ungueal'], detalheNicho: '1º pododáctilo direito com fibra de memória' },
         { id: 'pc4', nome: 'Eduardo Nunes', telefone: '(31) 99711-0013', etapa: 'lead', visitas: 0, tags: ['Pré-Triagem IA'], detalheNicho: 'Informou dor no hálux pelo WhatsApp' },
       ],
+      servicos: [
+        { id: 'psv1', nome: 'Podoprofilaxia Completa', duracaoMinutos: 45, intervaloMinutos: 10, preco: 140, ativo: true },
+        { id: 'psv2', nome: 'Tratamento de Unha Encravada', duracaoMinutos: 60, intervaloMinutos: 15, preco: 180, ativo: true },
+        { id: 'psv3', nome: 'Aplicação de Órtese Ungueal', duracaoMinutos: 45, intervaloMinutos: 10, preco: 160, ativo: true },
+        { id: 'psv4', nome: 'Curativo / Retorno Pós-Procedimento', duracaoMinutos: 15, intervaloMinutos: 5, preco: 60, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Clara',
+        horarioAtendimento: 'Seg a Sex 08h30 às 19h • Sáb 09h às 14h',
+        googleReviewUrl: 'https://g.page/r/clinica-pes-saudaveis-demo/review',
+        baseConhecimento: 'Atendemos protocolo especializado para Pé Diabético, onicocriptose, onicomicose e órteses. Materiais 100% esterilizados em autoclave.',
+      },
       destaqueEspecialidade: {
         titulo: 'Ficha Podológica & Protocolo Pé Diabético',
         subtitulo: 'Mapeamento dos dois pés + alertas clínicos antes do paciente sentar na cadeira.',
@@ -143,6 +189,18 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
         { id: 'dc3', nome: 'Beatriz Gomes', telefone: '(31) 99600-0022', etapa: 'atendido', visitas: 1, tags: ['Clareamento'], detalheNicho: 'Orçamento aprovado na ficha' },
         { id: 'dc4', nome: 'Thiago Ribeiro', telefone: '(31) 99600-0023', etapa: 'lead', visitas: 0, tags: ['Primeira Consulta'], detalheNicho: 'Solicitou avaliação via WhatsApp' },
       ],
+      servicos: [
+        { id: 'ds1', nome: 'Avaliação Clínica + Planejamento', duracaoMinutos: 30, intervaloMinutos: 10, preco: 150, ativo: true },
+        { id: 'ds2', nome: 'Profilaxia e Limpeza Completa', duracaoMinutos: 45, intervaloMinutos: 10, preco: 220, ativo: true },
+        { id: 'ds3', nome: 'Restauração em Resina Composta', duracaoMinutos: 60, intervaloMinutos: 15, preco: 420, ativo: true },
+        { id: 'ds4', nome: 'Revisão / Retorno Rápido', duracaoMinutos: 15, intervaloMinutos: 5, preco: 90, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Sofia',
+        horarioAtendimento: 'Seg a Sex • 08h00 às 19h30',
+        googleReviewUrl: 'https://g.page/r/odontolife-demo/review',
+        baseConhecimento: 'Atendimento particular com parcelamento em até 6x sem juros no cartão. Convênios atendidos mediante confirmação prévia de carteirinha.',
+      },
       destaqueEspecialidade: {
         titulo: 'Odontograma FDI & Plano de Tratamento',
         subtitulo: 'Visão clínica por dente com orçamento e alertas de anamnese.',
@@ -172,6 +230,18 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
         { id: 'ec3', nome: 'Renata Vieira', telefone: '(31) 99500-0032', etapa: 'atendido', visitas: 1, tags: ['Bioestimulador'], detalheNicho: 'Protocolo corporal em andamento' },
         { id: 'ec4', nome: 'Juliana Costa', telefone: '(31) 99500-0033', etapa: 'lead', visitas: 0, tags: ['WhatsApp IA'], detalheNicho: 'Tirou dúvidas sobre pré-procedimento' },
       ],
+      servicos: [
+        { id: 'es1', nome: 'Avaliação Facial / Corporal', duracaoMinutos: 30, intervaloMinutos: 10, preco: 180, ativo: true },
+        { id: 'es2', nome: 'Limpeza de Pele Profunda', duracaoMinutos: 60, intervaloMinutos: 15, preco: 210, ativo: true },
+        { id: 'es3', nome: 'Aplicação de Toxina Botulínica', duracaoMinutos: 45, intervaloMinutos: 15, preco: 950, ativo: true },
+        { id: 'es4', nome: 'Retoque / Revisão Fotográfica', duracaoMinutos: 15, intervaloMinutos: 5, preco: 0, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Helena',
+        horarioAtendimento: 'Seg a Sáb • 09h00 às 19h00',
+        googleReviewUrl: 'https://g.page/r/lumiere-estetica-demo/review',
+        baseConhecimento: 'Orientar pacientes a comparecerem sem maquiagem em limpezas de pele e evitar exposição solar intensa nas 48h anteriores.',
+      },
       destaqueEspecialidade: {
         titulo: 'Mapa Estético Facial & Corporal',
         subtitulo: 'Registro visual de áreas aplicadas, doses e orientações pós-atendimento.',
@@ -201,6 +271,17 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
         { id: 'psc3', nome: 'Paciente C. S.', telefone: '(31) 99400-0042', etapa: 'atendido', visitas: 1, tags: ['Primeira Sessão'], detalheNicho: 'Triagem estritamente administrativa' },
         { id: 'psc4', nome: 'Contato Novo', telefone: '(31) 99400-0043', etapa: 'lead', visitas: 0, tags: ['Online'], detalheNicho: 'Informou preferência por atendimento online' },
       ],
+      servicos: [
+        { id: 'pss1', nome: 'Sessão Individual Online', duracaoMinutos: 45, intervaloMinutos: 15, preco: 180, ativo: true },
+        { id: 'pss2', nome: 'Sessão Individual Presencial', duracaoMinutos: 45, intervaloMinutos: 15, preco: 180, ativo: true },
+        { id: 'pss3', nome: 'Primeira Sessão / Acolhimento', duracaoMinutos: 60, intervaloMinutos: 15, preco: 200, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Bia (Triagem Administrativa)',
+        horarioAtendimento: 'Seg a Sex • 08h00 às 20h00',
+        googleReviewUrl: '',
+        baseConhecimento: 'Triagem estritamente administrativa: informar apenas horários disponíveis, valores e modalidade (Online ou Presencial). Nunca solicitar relatos clínicos no WhatsApp.',
+      },
       destaqueEspecialidade: {
         titulo: 'Blindagem Ética & Sigilo LGPD (CRP)',
         subtitulo: 'A IA nunca solicita relatos emocionais no WhatsApp e o Google Review fica bloqueado.',
@@ -230,6 +311,18 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
         { id: 'ptc3', nome: 'Gabriel Lima', telefone: '(31) 99300-0052', etapa: 'atendido', visitas: 1, tags: ['Gato'], detalheNicho: 'Pet: Luna (Persa • Banho rápido)' },
         { id: 'ptc4', nome: 'Vanessa Alves', telefone: '(31) 99300-0053', etapa: 'lead', visitas: 0, tags: ['WhatsApp IA'], detalheNicho: 'Consultou vaga para sábado de manhã' },
       ],
+      servicos: [
+        { id: 'pts1', nome: 'Banho e Tosa Porte Pequeno', duracaoMinutos: 45, intervaloMinutos: 10, preco: 75, ativo: true },
+        { id: 'pts2', nome: 'Banho e Tosa Porte Grande', duracaoMinutos: 60, intervaloMinutos: 15, preco: 110, ativo: true },
+        { id: 'pts3', nome: 'Tosa Higiênica + Hidratação', duracaoMinutos: 30, intervaloMinutos: 10, preco: 85, ativo: true },
+        { id: 'pts4', nome: 'Corte de Unhas Rápido', duracaoMinutos: 15, intervaloMinutos: 5, preco: 35, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Mel',
+        horarioAtendimento: 'Ter a Sáb • 08h30 às 18h30',
+        googleReviewUrl: 'https://g.page/r/petcare-bichos-demo/review',
+        baseConhecimento: 'Perguntar porte e raça do pet antes de confirmar o tempo de banho. Informar que usamos shampoo hipoalergênico e enviamos aviso no WhatsApp quando o pet estiver pronto.',
+      },
       destaqueEspecialidade: {
         titulo: 'Cadastro de Pets do Tutor',
         subtitulo: 'Espécie, porte, docilidade e alergias prontos antes do banho e tosa.',
@@ -237,6 +330,88 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
           { label: 'Thor — Cachorro (Golden Retriever)', valor: 'Porte Grande • Dócil', status: 'ok' },
           { label: 'Mel — Cachorro (Shih-Tzu)', valor: 'Porte Pequeno • Sem perfume (alergia)', status: 'alerta' },
           { label: 'Aviso de retirada', valor: 'Mensagem automática quando o pet fica pronto', status: 'destaque' },
+        ],
+      },
+    },
+    salao_beleza: {
+      id: 'salao_beleza',
+      rotulo: 'Salão de Beleza',
+      nomeEstabelecimento: 'Studio Belle Femme (Demo)',
+      faturamentoMes: 22400,
+      agendamentosMes: 184,
+      comparecimentoPct: 95,
+      horasEconomizadas: 38,
+      agendamentosHoje: [
+        { id: 'sb1', clienteNome: 'Aline Tavares', servico: 'Escova Modelada + Hidratação', profissional: 'Camila Freitas', horario: '14:00', valor: 120, status: 'concluido' },
+        { id: 'sb2', clienteNome: 'Larissa Moura', servico: 'Corte Feminino + Finalização', profissional: 'Renata Dias', horario: '15:30', valor: 145, status: 'confirmado' },
+        { id: 'sb3', clienteNome: 'Bianca Rocha', servico: 'Design de Sobrancelhas', profissional: 'Camila Freitas', horario: '17:00', valor: 65, status: 'pendente_pin' },
+      ],
+      clientes: [
+        { id: 'sbc1', nome: 'Aline Tavares', telefone: '(31) 99200-0060', etapa: 'fidelizado', visitas: 8, tags: ['Cronograma Capilar'], detalheNicho: 'Retorno quinzenal de hidratação' },
+        { id: 'sbc2', nome: 'Larissa Moura', telefone: '(31) 99200-0061', etapa: 'agendado', visitas: 3, tags: ['Corte'], detalheNicho: 'Confirmou horário com código PIN' },
+        { id: 'sbc3', nome: 'Bianca Rocha', telefone: '(31) 99200-0062', etapa: 'lead', visitas: 0, tags: ['WhatsApp IA'], detalheNicho: 'Aguardando PIN para design de sobrancelhas' },
+        { id: 'sbc4', nome: 'Tatiana Ribeiro', telefone: '(31) 99200-0063', etapa: 'atendido', visitas: 1, tags: ['Escova'], detalheNicho: 'Primeiro atendimento concluído' },
+      ],
+      servicos: [
+        { id: 'sbs1', nome: 'Corte Feminino + Finalização', duracaoMinutos: 60, intervaloMinutos: 10, preco: 145, ativo: true },
+        { id: 'sbs2', nome: 'Escova Modelada + Hidratação', duracaoMinutos: 45, intervaloMinutos: 10, preco: 120, ativo: true },
+        { id: 'sbs3', nome: 'Design de Sobrancelhas', duracaoMinutos: 30, intervaloMinutos: 5, preco: 65, ativo: true },
+        { id: 'sbs4', nome: 'Manicure Express', duracaoMinutos: 30, intervaloMinutos: 5, preco: 45, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Bella',
+        horarioAtendimento: 'Ter a Sáb • 09h00 às 20h00',
+        googleReviewUrl: 'https://g.page/r/studio-belle-femme-demo/review',
+        baseConhecimento: 'Para colorações e mechas, orientar avaliação prévia de 15 minutos. Cancelamentos sem custo até 4 horas antes do horário.',
+      },
+      destaqueEspecialidade: {
+        titulo: 'Fidelização & Cronograma Capilar',
+        subtitulo: 'Controle de retorno por profissional e disparo automático de avaliações 5 estrelas.',
+        itens: [
+          { label: 'Preferência de atendimento', valor: 'Escolha livre de especialista ou primeiro horário', status: 'destaque' },
+          { label: 'Lembrete anti-falta', valor: 'Confirmação automática 2h antes via WhatsApp', status: 'ok' },
+          { label: 'Google Meu Negócio', valor: 'Convite automático pós-atendimento ativo', status: 'ok' },
+        ],
+      },
+    },
+    estudio_tatuagem: {
+      id: 'estudio_tatuagem',
+      rotulo: 'Tatuagem',
+      nomeEstabelecimento: 'BlackLine Tattoo Studio (Demo)',
+      faturamentoMes: 26800,
+      agendamentosMes: 74,
+      comparecimentoPct: 98,
+      horasEconomizadas: 29,
+      agendamentosHoje: [
+        { id: 'tt1', clienteNome: 'Igor Mendes', servico: 'Sessão Fine Line (Antebraço)', profissional: 'Lucas Ink', horario: '14:00', valor: 450, status: 'concluido' },
+        { id: 'tt2', clienteNome: 'Amanda Souza', servico: 'Orçamento & Alinhamento de Arte', profissional: 'Marina Art', horario: '15:30', valor: 80, status: 'confirmado' },
+        { id: 'tt3', clienteNome: 'Diego Farias', servico: 'Retoque de Cicatrização', profissional: 'Lucas Ink', horario: '17:00', valor: 120, status: 'confirmado' },
+      ],
+      clientes: [
+        { id: 'ttc1', nome: 'Igor Mendes', telefone: '(31) 99100-0070', etapa: 'fidelizado', visitas: 4, tags: ['Fine Line', 'Sinal Pix'], detalheNicho: 'Projeto em fechamento de antebraço' },
+        { id: 'ttc2', nome: 'Amanda Souza', telefone: '(31) 99100-0071', etapa: 'agendado', visitas: 1, tags: ['Primeira Tattoo'], detalheNicho: 'Horário reservado com sinal confirmado' },
+        { id: 'ttc3', nome: 'Diego Farias', telefone: '(31) 99100-0072', etapa: 'atendido', visitas: 2, tags: ['Retoque'], detalheNicho: 'Cicatrização acompanhada em 30 dias' },
+        { id: 'ttc4', nome: 'Caio Martins', telefone: '(31) 99100-0073', etapa: 'lead', visitas: 0, tags: ['WhatsApp IA'], detalheNicho: 'Enviou referência de tamanho e local' },
+      ],
+      servicos: [
+        { id: 'tts1', nome: 'Alinhamento de Arte / Orçamento', duracaoMinutos: 30, intervaloMinutos: 10, preco: 80, ativo: true },
+        { id: 'tts2', nome: 'Sessão Minimalista / Fine Line', duracaoMinutos: 60, intervaloMinutos: 15, preco: 450, ativo: true },
+        { id: 'tts3', nome: 'Retoque Pós-Cicatrização', duracaoMinutos: 30, intervaloMinutos: 10, preco: 120, ativo: true },
+        { id: 'tts4', nome: 'Avaliação Rápida de Pele', duracaoMinutos: 15, intervaloMinutos: 5, preco: 0, ativo: true },
+      ],
+      configIa: {
+        nomeAssistente: 'Ravena',
+        horarioAtendimento: 'Ter a Sáb • 10h00 às 20h00',
+        googleReviewUrl: 'https://g.page/r/blackline-tattoo-demo/review',
+        baseConhecimento: 'Solicitar ao cliente que informe parte do corpo e tamanho aproximado em centímetros. Atendimento exclusivo para maiores de 18 anos.',
+      },
+      destaqueEspecialidade: {
+        titulo: 'Reserva de Sessão & Retoque Programado',
+        subtitulo: 'Evite cadeira parada por falta em sessões longas com confirmação por PIN e retorno em 30 dias.',
+        itens: [
+          { label: 'Confirmação de Sessão', valor: 'Trava atômica de 10 min + PIN no WhatsApp', status: 'destaque' },
+          { label: 'Pré-atendimento IA', valor: 'Coleta local do corpo e tamanho antes do tatuador', status: 'ok' },
+          { label: 'Pós-tattoo 30 dias', valor: 'Lembrete automático de revisão e avaliação 5 estrelas', status: 'ok' },
         ],
       },
     },
