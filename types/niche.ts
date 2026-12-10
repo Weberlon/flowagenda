@@ -76,13 +76,18 @@ export interface DenteEstado {
   atualizado_em?: string;
 }
 
-export type VistaMapaEstetico = 'facial' | 'corporal_frente' | 'corporal_costas';
+export type VistaMapaEstetico =
+  | 'facial'
+  | 'sobrancelhas'
+  | 'corporal_frente'
+  | 'corporal_costas';
 
 export interface MarcadorEstetico {
   id: string;
   vista: VistaMapaEstetico;
   x: number;
   y: number;
+  regiao?: string;
   procedimento: string;
   produtoOuDose?: string;
   observacao?: string;
