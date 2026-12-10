@@ -16,12 +16,21 @@ import {
   History,
 } from 'lucide-react';
 
+export interface MapaEsteticoDemoData {
+  marcadores?: MarcadorEstetico[];
+  historico?: FichaHistoricoItem[];
+  observacoesGerais?: string;
+}
+
 interface MapaEsteticoModalProps {
   isOpen: boolean;
   onClose: () => void;
   lojistaId: string;
   clienteId: string;
   clienteNome: string;
+  demoMode?: boolean;
+  demoInitialData?: MapaEsteticoDemoData;
+  onDemoSave?: (payload: Required<MapaEsteticoDemoData>) => void;
 }
 
 const VISTAS: { id: VistaMapaEstetico; label: string }[] = [
@@ -105,6 +114,9 @@ export function MapaEsteticoModal({
   lojistaId,
   clienteId,
   clienteNome,
+  demoMode = false,
+  demoInitialData,
+  onDemoSave,
 }: MapaEsteticoModalProps) {
   const supabase = useMemo(() => createClient(), []);
 
@@ -126,6 +138,15 @@ export function MapaEsteticoModal({
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const loadFicha = useCallback(async () => {
+    if (demoMode) {
+      setErrorMessage(null);
+      setMarcadores(Array.isArray(demoInitialData?.marcadores) ? demoInitialData.marcadores : []);
+      setHistorico(Array.isArray(demoInitialData?.historico) ? demoInitialData.historico : []);
+      setObservacoesGerais(demoInitialData?.observacoesGerais || '');
+      setLoading(false);
+      return;
+    }
+
     if (!lojistaId || !clienteId) return;
     setLoading(true);
     setErrorMessage(null);
@@ -162,7 +183,7 @@ export function MapaEsteticoModal({
     } finally {
       setLoading(false);
     }
-  }, [supabase, lojistaId, clienteId]);
+  }, [supabase, lojistaId, clienteId, demoMode, demoInitialData]);
 
   useEffect(() => {
     if (isOpen) {
@@ -225,6 +246,18 @@ export function MapaEsteticoModal({
         resumo: `Mapa estético atualizado (${marcadores.length} ${marcadores.length === 1 ? 'marcador' : 'marcadores'})`,
       };
       const proximoHistorico = [novaEntradaHistorico, ...historico].slice(0, 20);
+
+      if (demoMode) {
+        onDemoSave?.({
+          marcadores,
+          historico: proximoHistorico,
+          observacoesGerais: observacoesGerais.trim(),
+        });
+        setHistorico(proximoHistorico);
+        setSuccessMessage('Mapa estético salvo apenas na simulação (Modo Demo).');
+        setTimeout(() => setSuccessMessage(null), 3500);
+        return;
+      }
 
       const { error } = await supabase
         .from('fichas_clinicas')

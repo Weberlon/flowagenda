@@ -18,12 +18,20 @@ import {
   Brain,
 } from 'lucide-react';
 
+export interface ProntuarioPsicoDemoData {
+  sessoes?: EvolucaoPsicologicaItem[];
+  observacoesGerais?: string;
+}
+
 interface ProntuarioPsicoModalProps {
   isOpen: boolean;
   onClose: () => void;
   lojistaId: string;
   clienteId: string;
   clienteNome: string;
+  demoMode?: boolean;
+  demoInitialData?: ProntuarioPsicoDemoData;
+  onDemoSave?: (payload: Required<ProntuarioPsicoDemoData>) => void;
 }
 
 export function ProntuarioPsicoModal({
@@ -32,6 +40,9 @@ export function ProntuarioPsicoModal({
   lojistaId,
   clienteId,
   clienteNome,
+  demoMode = false,
+  demoInitialData,
+  onDemoSave,
 }: ProntuarioPsicoModalProps) {
   const supabase = useMemo(() => createClient(), []);
 
@@ -51,6 +62,18 @@ export function ProntuarioPsicoModal({
   const [proximoPasso, setProximoPasso] = useState('');
 
   const loadProntuario = useCallback(async () => {
+    if (demoMode) {
+      setErrorMessage(null);
+      const lista = Array.isArray(demoInitialData?.sessoes)
+        ? [...demoInitialData.sessoes]
+        : [];
+      lista.sort((a, b) => (b.data_sessao || '').localeCompare(a.data_sessao || ''));
+      setSessoes(lista);
+      setObservacoesGerais(demoInitialData?.observacoesGerais || '');
+      setLoading(false);
+      return;
+    }
+
     if (!lojistaId || !clienteId) return;
     setLoading(true);
     setErrorMessage(null);
@@ -84,7 +107,7 @@ export function ProntuarioPsicoModal({
     } finally {
       setLoading(false);
     }
-  }, [supabase, lojistaId, clienteId]);
+  }, [supabase, lojistaId, clienteId, demoMode, demoInitialData]);
 
   useEffect(() => {
     if (isOpen) {
@@ -106,6 +129,17 @@ export function ProntuarioPsicoModal({
       const ordenadas = [...proximasSessoes].sort((a, b) =>
         (b.data_sessao || '').localeCompare(a.data_sessao || '')
       );
+
+      if (demoMode) {
+        onDemoSave?.({
+          sessoes: ordenadas,
+          observacoesGerais: obsGerais.trim(),
+        });
+        setSessoes(ordenadas);
+        setSuccessMessage(`${msgSucesso} (Modo Demo)`);
+        setTimeout(() => setSuccessMessage(null), 3500);
+        return true;
+      }
 
       const { error } = await supabase
         .from('fichas_clinicas')

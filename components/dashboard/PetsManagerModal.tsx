@@ -11,6 +11,9 @@ interface PetsManagerModalProps {
   lojistaId: string;
   clienteId: string;
   clienteNome: string;
+  demoMode?: boolean;
+  demoInitialPets?: Pet[];
+  onDemoChange?: (pets: Pet[]) => void;
 }
 
 const ESPECIE_OPTIONS: { value: EspeciePet; label: string }[] = [
@@ -41,6 +44,9 @@ export function PetsManagerModal({
   lojistaId,
   clienteId,
   clienteNome,
+  demoMode = false,
+  demoInitialPets,
+  onDemoChange,
 }: PetsManagerModalProps) {
   const supabase = React.useMemo(() => createClient(), []);
 
@@ -60,6 +66,13 @@ export function PetsManagerModal({
   const [alergiasObservacoes, setAlergiasObservacoes] = useState('');
 
   const fetchPets = useCallback(async () => {
+    if (demoMode) {
+      setErrorMessage(null);
+      setPets(Array.isArray(demoInitialPets) ? demoInitialPets : []);
+      setLoading(false);
+      return;
+    }
+
     if (!lojistaId || !clienteId) return;
     setLoading(true);
     setErrorMessage(null);
@@ -83,7 +96,7 @@ export function PetsManagerModal({
     } finally {
       setLoading(false);
     }
-  }, [supabase, lojistaId, clienteId]);
+  }, [supabase, lojistaId, clienteId, demoMode, demoInitialPets]);
 
   useEffect(() => {
     if (isOpen) {
@@ -113,6 +126,31 @@ export function PetsManagerModal({
 
     try {
       const parsedPeso = pesoKg.trim() ? Number(pesoKg.replace(',', '.')) : null;
+      const pesoValido = parsedPeso !== null && !Number.isNaN(parsedPeso) ? parsedPeso : null;
+
+      if (demoMode) {
+        const agora = new Date().toISOString();
+        const novoPet: Pet = {
+          id: `demo-pet-${Date.now()}`,
+          lojista_id: lojistaId,
+          cliente_id: clienteId,
+          nome: nome.trim(),
+          especie,
+          raca: raca.trim() || null,
+          porte,
+          peso_kg: pesoValido,
+          docilidade,
+          alergias_observacoes: alergiasObservacoes.trim() || null,
+          created_at: agora,
+          updated_at: agora,
+        };
+        const proximos = [novoPet, ...pets];
+        setPets(proximos);
+        onDemoChange?.(proximos);
+        resetForm();
+        return;
+      }
+
       const { data, error } = await supabase
         .from('pets')
         .insert({
@@ -122,7 +160,7 @@ export function PetsManagerModal({
           especie,
           raca: raca.trim() || null,
           porte,
-          peso_kg: parsedPeso !== null && !Number.isNaN(parsedPeso) ? parsedPeso : null,
+          peso_kg: pesoValido,
           docilidade,
           alergias_observacoes: alergiasObservacoes.trim() || null,
         })
@@ -152,6 +190,13 @@ export function PetsManagerModal({
     setErrorMessage(null);
 
     try {
+      if (demoMode) {
+        const proximos = pets.filter((p) => p.id !== petId);
+        setPets(proximos);
+        onDemoChange?.(proximos);
+        return;
+      }
+
       const { error } = await supabase
         .from('pets')
         .delete()

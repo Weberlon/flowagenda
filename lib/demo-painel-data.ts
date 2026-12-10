@@ -1,4 +1,9 @@
 import { getNicheDictionary, type NicheDictionary } from '@/lib/niche-dictionary';
+import type { Pet } from '@/types/niche';
+import type { OdontogramaDemoData } from '@/components/dashboard/OdontogramaModal';
+import type { MapaEsteticoDemoData } from '@/components/dashboard/MapaEsteticoModal';
+import type { ProntuarioPsicoDemoData } from '@/components/crm/ProntuarioPsicoModal';
+import type { FichaPodologicaDemoData } from '@/components/dashboard/FichaPodologicaModal';
 
 export type DemoNichoId =
   | 'barbearia'
@@ -239,3 +244,143 @@ export function obterPresetDemoNicho(nicho: DemoNichoId): {
 
   return { preset: presets[nicho], dict };
 }
+
+export const DEMO_MODULO_DADOS_INICIAIS: {
+  odontograma: OdontogramaDemoData;
+  mapaEstetico: MapaEsteticoDemoData;
+  prontuarioPsico: ProntuarioPsicoDemoData;
+  pets: Pet[];
+  fichaPodologica: FichaPodologicaDemoData;
+} = {
+  odontograma: {
+    dentes: {
+      '16': { numero: 16, status: 'tratamento', observacao: 'Restauração em resina composta agendada' },
+      '24': { numero: 24, status: 'atencao', observacao: 'Sensibilidade ao frio — avaliar cárie oclusal' },
+      '36': { numero: 36, status: 'concluido', observacao: 'Endodontia e coroa finalizadas' },
+      '46': { numero: 46, status: 'implante', observacao: 'Implante osseointegrado — revisão semestral' },
+    },
+    anamnese: {
+      alergias: 'Dipirona (relato prévio)',
+      condicoesMedicas: 'Bruxismo noturno leve',
+      medicacoesEmUso: 'Nenhuma contínua',
+      alertaCritico: true,
+    },
+    planoTratamento: [
+      { id: 'pl-1', denteOuRegiao: 'Dente 16', procedimento: 'Restauração Resina Composta', valorEstimado: 420, status: 'aprovado' },
+      { id: 'pl-2', denteOuRegiao: 'Arcada Sup/Inf', procedimento: 'Placa Miorrelaxante + Profilaxia', valorEstimado: 980, status: 'orcado' },
+      { id: 'pl-3', denteOuRegiao: 'Dente 36', procedimento: 'Revisão Endodôntica', valorEstimado: 250, status: 'concluido' },
+    ],
+    retornoPrevisto: '2026-12-28',
+    exames: [
+      { id: 'ex-1', titulo: 'Radiografia Panorâmica Digital', linkOuLocal: 'Arquivo Clínico Local', dataExame: '2026-11-18' },
+    ],
+    historico: [
+      { id: 'hd-1', data: '18/11/2026, 14:30', resumo: 'Avaliação inicial FDI + plano de tratamento aprovado (3 itens).' },
+    ],
+    observacoesGerais: 'Paciente prefere horários após as 14h e confirmação via WhatsApp.',
+  },
+  mapaEstetico: {
+    marcadores: [
+      { id: 'me-1', vista: 'facial', x: 50, y: 26, procedimento: 'Toxina Botulínica (Glabela/Frontal)', produtoOuDose: '32U aplicadas', observacao: 'Retoque previsto em 15 dias', dataRegistro: '20/11/2026' },
+      { id: 'me-2', vista: 'facial', x: 50, y: 59, procedimento: 'Preenchimento Labial (Ácido Hialurônico)', produtoOuDose: '1,0 ml', observacao: 'Hidratação e contorno natural', dataRegistro: '20/11/2026' },
+    ],
+    historico: [
+      { id: 'he-1', data: '20/11/2026, 16:00', resumo: 'Mapeamento facial registrado (2 pontos ativos).' },
+    ],
+    observacoesGerais: 'Sem intercorrências. Orientada proteção solar FPS 50 e retorno fotográfico em 15 dias.',
+  },
+  prontuarioPsico: {
+    sessoes: [
+      {
+        id: 'ps-1',
+        data_sessao: '2026-12-03',
+        modalidade: 'online',
+        queixa_demanda: 'Manejo de rotina profissional e qualidade do sono.',
+        evolucao_clinica: 'Paciente relata melhor organização semanal após ajustes de limites no trabalho.',
+        observacoes_privadas: 'Manter acompanhamento quinzenal de higiene do sono.',
+        proximo_passo: 'Revisar registro de pausas na próxima sessão.',
+        criado_em: '2026-12-03T18:00:00.000Z',
+      },
+      {
+        id: 'ps-2',
+        data_sessao: '2026-11-26',
+        modalidade: 'presencial',
+        queixa_demanda: 'Sobrecarga em prazos e tensão cervical.',
+        evolucao_clinica: 'Boa adesão às técnicas de respiração diafragmática entre sessões.',
+        proximo_passo: 'Continuar acompanhamento semanal às quartas-feiras.',
+        criado_em: '2026-11-26T18:00:00.000Z',
+      },
+    ],
+    observacoesGerais: 'Sessões regulares às quartas-feiras, 17h00 (sigilo profissional CRP/LGPD).',
+  },
+  pets: [
+    {
+      id: 'demo-pet-1',
+      lojista_id: 'demo-lojista',
+      cliente_id: 'demo-cliente',
+      nome: 'Thor',
+      especie: 'cachorro',
+      raca: 'Golden Retriever',
+      porte: 'grande',
+      peso_kg: 32.5,
+      docilidade: 'docil',
+      alergias_observacoes: 'Usar shampoo hipoalergênico neutro.',
+      created_at: '2026-11-01T10:00:00.000Z',
+      updated_at: '2026-11-01T10:00:00.000Z',
+    },
+    {
+      id: 'demo-pet-2',
+      lojista_id: 'demo-lojista',
+      cliente_id: 'demo-cliente',
+      nome: 'Mel',
+      especie: 'cachorro',
+      raca: 'Shih-Tzu',
+      porte: 'pequeno',
+      peso_kg: 5.8,
+      docilidade: 'agitado',
+      alergias_observacoes: 'Sensível a perfume forte — finalizar sem colônia.',
+      created_at: '2026-11-10T14:00:00.000Z',
+      updated_at: '2026-11-10T14:00:00.000Z',
+    },
+  ],
+  fichaPodologica: {
+    regioes: {
+      D_D1: {
+        codigo: 'D_D1',
+        pe: 'direito',
+        nomeRegiao: '1º Pododáctilo (Hálux)',
+        status: 'onicocriptose',
+        observacao: 'Espiculectomia realizada + curativo oclusivo; evolução satisfatória.',
+      },
+      E_D1: {
+        codigo: 'E_D1',
+        pe: 'esquerdo',
+        nomeRegiao: '1º Pododáctilo (Hálux)',
+        status: 'ortese',
+        observacao: 'Órtese de fibra aplicada para correção de curvatura ungueal.',
+      },
+      D_CALCANEO: {
+        codigo: 'D_CALCANEO',
+        pe: 'direito',
+        nomeRegiao: 'Calcâneo / Calcanhar',
+        status: 'calosidade',
+        observacao: 'Desbaste de hiperqueratose e hidratação com ureia 10%.',
+      },
+    },
+    anamnese: {
+      peDiabetico: true,
+      alteracaoVascular: false,
+      usoAnticoagulante: false,
+      alergias: 'Iodo',
+      tipoPisada: 'pronada',
+      calcadoHabitual: 'Tênis esportivo fechado',
+      alertaCritico: true,
+    },
+    historico: [
+      { id: 'fp-1', data: '22/11/2026', resumo: 'Podoprofilaxia completa + troca de órtese no Hálux esquerdo.' },
+      { id: 'fp-2', data: '22/10/2026', resumo: 'Atendimento inicial de onicocriptose no Hálux direito.' },
+    ],
+    retornoDias: 30,
+    cuidadosDomiciliares: 'Secar bem entre os dedos, aplicar creme hidratante apenas no dorso/planta e retornar em 30 dias.',
+  },
+};

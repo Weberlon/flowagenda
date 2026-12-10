@@ -16,12 +16,31 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import {
+  DEMO_MODULO_DADOS_INICIAIS,
   DEMO_NICHOS_LISTA,
   obterPresetDemoNicho,
   type DemoAgendamentoItem,
   type DemoClienteKanban,
   type DemoNichoId,
 } from '@/lib/demo-painel-data';
+import {
+  OdontogramaModal,
+  type OdontogramaDemoData,
+} from '@/components/dashboard/OdontogramaModal';
+import {
+  MapaEsteticoModal,
+  type MapaEsteticoDemoData,
+} from '@/components/dashboard/MapaEsteticoModal';
+import {
+  ProntuarioPsicoModal,
+  type ProntuarioPsicoDemoData,
+} from '@/components/crm/ProntuarioPsicoModal';
+import { PetsManagerModal } from '@/components/dashboard/PetsManagerModal';
+import {
+  FichaPodologicaModal,
+  type FichaPodologicaDemoData,
+} from '@/components/dashboard/FichaPodologicaModal';
+import type { Pet } from '@/types/niche';
 
 type AbaDemoPainel = 'agenda' | 'kanban' | 'especialidade';
 
@@ -51,12 +70,38 @@ export function DemoPainelClient() {
   );
   const [avisoSimulado, setAvisoSimulado] = useState<string | null>(null);
 
+  // Estado em memória dos módulos especializados por nicho
+  const [moduloClienteAtivo, setModuloClienteAtivo] = useState<DemoClienteKanban | null>(null);
+  const [odontoPorCliente, setOdontoPorCliente] = useState<Record<string, OdontogramaDemoData>>({});
+  const [esteticaPorCliente, setEsteticaPorCliente] = useState<Record<string, MapaEsteticoDemoData>>({});
+  const [psicoPorCliente, setPsicoPorCliente] = useState<Record<string, ProntuarioPsicoDemoData>>({});
+  const [petsPorCliente, setPetsPorCliente] = useState<Record<string, Pet[]>>({});
+  const [podologiaPorCliente, setPodologiaPorCliente] = useState<Record<string, FichaPodologicaDemoData>>({});
+
+  const rotuloBotaoModulo = useMemo(() => {
+    switch (nicho) {
+      case 'dentista':
+        return 'Abrir Odontograma FDI';
+      case 'clinica_estetica':
+        return 'Abrir Mapa Estético';
+      case 'psicologia':
+        return 'Abrir Prontuário Sigiloso';
+      case 'pet_shop':
+        return 'Gerenciar Pets do Tutor';
+      case 'podologia':
+        return 'Abrir Ficha Podológica';
+      default:
+        return null;
+    }
+  }, [nicho]);
+
   const trocarNicho = (novoNicho: DemoNichoId) => {
     const novo = obterPresetDemoNicho(novoNicho);
     setNicho(novoNicho);
     setDadosAtuais(novo);
     setAgendamentos(novo.preset.agendamentosHoje);
     setClientes(novo.preset.clientes);
+    setModuloClienteAtivo(null);
     setAvisoSimulado(
       `Simulação alternada para ${novo.preset.rotulo}. Todos os dados são fictícios e ficam apenas na memória.`
     );
@@ -186,11 +231,10 @@ export function DemoPainelClient() {
                   key={item.id}
                   type="button"
                   onClick={() => trocarNicho(item.id)}
-                  className={`rounded-xl px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                    ativo
+                  className={`rounded-xl px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${ativo
                       ? 'bg-[#88C0D0] text-[#2E3440]'
                       : 'border border-[#4C566A] bg-[#3B4252] text-[#ECEFF4] hover:bg-[#434C5E]'
-                  }`}
+                    }`}
                 >
                   {item.rotulo}
                 </button>
@@ -258,11 +302,10 @@ export function DemoPainelClient() {
                 key={item.id}
                 type="button"
                 onClick={() => setAba(item.id as AbaDemoPainel)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
-                  ativa
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${ativa
                     ? 'bg-[#88C0D0] text-[#2E3440]'
                     : 'border border-[#4C566A] bg-[#3B4252] text-[#ECEFF4] hover:bg-[#434C5E]'
-                }`}
+                  }`}
               >
                 <Icon className="h-4 w-4" />
                 <span>{item.label}</span>
@@ -298,19 +341,18 @@ export function DemoPainelClient() {
                       </span>
                       <span className="font-bold text-sm text-[#ECEFF4]">{ag.clienteNome}</span>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                          ag.status === 'concluido'
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${ag.status === 'concluido'
                             ? 'bg-[#A3BE8C]/20 text-[#A3BE8C]'
                             : ag.status === 'confirmado'
-                            ? 'bg-[#88C0D0]/20 text-[#88C0D0]'
-                            : 'bg-[#EBCB8B]/20 text-[#EBCB8B]'
-                        }`}
+                              ? 'bg-[#88C0D0]/20 text-[#88C0D0]'
+                              : 'bg-[#EBCB8B]/20 text-[#EBCB8B]'
+                          }`}
                       >
                         {ag.status === 'concluido'
                           ? 'Concluído'
                           : ag.status === 'confirmado'
-                          ? 'Confirmado c/ PIN'
-                          : 'Aguardando PIN (10 min)'}
+                            ? 'Confirmado c/ PIN'
+                            : 'Aguardando PIN (10 min)'}
                       </span>
                     </div>
                     <p className="text-xs text-[#D8DEE9]/80">
@@ -406,6 +448,17 @@ export function DemoPainelClient() {
                               </option>
                             ))}
                           </select>
+
+                          {rotuloBotaoModulo && (
+                            <button
+                              type="button"
+                              onClick={() => setModuloClienteAtivo(c)}
+                              className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#88C0D0]/40 bg-[#2E3440] px-2.5 py-1.5 text-[11px] font-bold text-[#88C0D0] hover:bg-[#434C5E] transition-colors cursor-pointer"
+                            >
+                              <Sparkles className="h-3 w-3" />
+                              <span>{rotuloBotaoModulo}</span>
+                            </button>
+                          )}
                         </div>
                       ))
                     )}
@@ -419,16 +472,29 @@ export function DemoPainelClient() {
         {/* Aba 3: Módulo Especializado do Nicho */}
         {aba === 'especialidade' && (
           <section className="rounded-2xl border border-[#4C566A] bg-[#2E3440] p-6 space-y-4">
-            <div>
-              <span className="inline-block rounded-full border border-[#B48EAD]/40 bg-[#B48EAD]/15 px-3 py-0.5 text-[11px] font-bold text-[#B48EAD] mb-2">
-                {dict.historicoLabel}
-              </span>
-              <h2 className="text-lg font-bold text-[#ECEFF4]">
-                {preset.destaqueEspecialidade.titulo}
-              </h2>
-              <p className="text-xs text-[#D8DEE9]/75 mt-0.5">
-                {preset.destaqueEspecialidade.subtitulo}
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="inline-block rounded-full border border-[#B48EAD]/40 bg-[#B48EAD]/15 px-3 py-0.5 text-[11px] font-bold text-[#B48EAD] mb-2">
+                  {dict.historicoLabel}
+                </span>
+                <h2 className="text-lg font-bold text-[#ECEFF4]">
+                  {preset.destaqueEspecialidade.titulo}
+                </h2>
+                <p className="text-xs text-[#D8DEE9]/75 mt-0.5">
+                  {preset.destaqueEspecialidade.subtitulo}
+                </p>
+              </div>
+
+              {rotuloBotaoModulo && clientes[0] && (
+                <button
+                  type="button"
+                  onClick={() => setModuloClienteAtivo(clientes[0])}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#88C0D0] px-4 py-2.5 text-xs font-black text-[#242933] hover:bg-[#88C0D0]/90 transition-colors cursor-pointer shrink-0"
+                >
+                  <Sparkles className="h-4 w-4" />
+                  <span>{rotuloBotaoModulo} ({clientes[0].nome})</span>
+                </button>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -439,13 +505,12 @@ export function DemoPainelClient() {
                 >
                   <p className="text-xs font-bold text-[#ECEFF4]">{item.label}</p>
                   <p
-                    className={`text-xs font-semibold ${
-                      item.status === 'alerta'
+                    className={`text-xs font-semibold ${item.status === 'alerta'
                         ? 'text-[#EBCB8B]'
                         : item.status === 'destaque'
-                        ? 'text-[#88C0D0]'
-                        : 'text-[#A3BE8C]'
-                    }`}
+                          ? 'text-[#88C0D0]'
+                          : 'text-[#A3BE8C]'
+                      }`}
                   >
                     {item.valor}
                   </p>
@@ -455,6 +520,108 @@ export function DemoPainelClient() {
           </section>
         )}
       </main>
+
+      {/* Modais Especializados Reais em Modo Demo Isolado (100% em memória) */}
+      {moduloClienteAtivo && nicho === 'dentista' && (
+        <OdontogramaModal
+          isOpen={true}
+          onClose={() => setModuloClienteAtivo(null)}
+          lojistaId="demo-lojista"
+          clienteId={moduloClienteAtivo.id}
+          clienteNome={moduloClienteAtivo.nome}
+          demoMode={true}
+          demoInitialData={
+            odontoPorCliente[moduloClienteAtivo.id] ?? DEMO_MODULO_DADOS_INICIAIS.odontograma
+          }
+          onDemoSave={(payload) => {
+            setOdontoPorCliente((prev) => ({ ...prev, [moduloClienteAtivo.id]: payload }));
+            setAvisoSimulado(
+              `Odontograma FDI de ${moduloClienteAtivo.nome} atualizado na simulação em memória.`
+            );
+          }}
+        />
+      )}
+
+      {moduloClienteAtivo && nicho === 'clinica_estetica' && (
+        <MapaEsteticoModal
+          isOpen={true}
+          onClose={() => setModuloClienteAtivo(null)}
+          lojistaId="demo-lojista"
+          clienteId={moduloClienteAtivo.id}
+          clienteNome={moduloClienteAtivo.nome}
+          demoMode={true}
+          demoInitialData={
+            esteticaPorCliente[moduloClienteAtivo.id] ?? DEMO_MODULO_DADOS_INICIAIS.mapaEstetico
+          }
+          onDemoSave={(payload) => {
+            setEsteticaPorCliente((prev) => ({ ...prev, [moduloClienteAtivo.id]: payload }));
+            setAvisoSimulado(
+              `Mapa estético de ${moduloClienteAtivo.nome} atualizado na simulação em memória.`
+            );
+          }}
+        />
+      )}
+
+      {moduloClienteAtivo && nicho === 'psicologia' && (
+        <ProntuarioPsicoModal
+          isOpen={true}
+          onClose={() => setModuloClienteAtivo(null)}
+          lojistaId="demo-lojista"
+          clienteId={moduloClienteAtivo.id}
+          clienteNome={moduloClienteAtivo.nome}
+          demoMode={true}
+          demoInitialData={
+            psicoPorCliente[moduloClienteAtivo.id] ?? DEMO_MODULO_DADOS_INICIAIS.prontuarioPsico
+          }
+          onDemoSave={(payload) => {
+            setPsicoPorCliente((prev) => ({ ...prev, [moduloClienteAtivo.id]: payload }));
+            setAvisoSimulado(
+              `Prontuário de ${moduloClienteAtivo.nome} atualizado apenas na simulação (sigilo LGPD).`
+            );
+          }}
+        />
+      )}
+
+      {moduloClienteAtivo && nicho === 'pet_shop' && (
+        <PetsManagerModal
+          isOpen={true}
+          onClose={() => setModuloClienteAtivo(null)}
+          lojistaId="demo-lojista"
+          clienteId={moduloClienteAtivo.id}
+          clienteNome={moduloClienteAtivo.nome}
+          demoMode={true}
+          demoInitialPets={
+            petsPorCliente[moduloClienteAtivo.id] ?? DEMO_MODULO_DADOS_INICIAIS.pets
+          }
+          onDemoChange={(pets) => {
+            setPetsPorCliente((prev) => ({ ...prev, [moduloClienteAtivo.id]: pets }));
+            setAvisoSimulado(
+              `Lista de pets de ${moduloClienteAtivo.nome} atualizada na simulação em memória.`
+            );
+          }}
+        />
+      )}
+
+      {moduloClienteAtivo && nicho === 'podologia' && (
+        <FichaPodologicaModal
+          isOpen={true}
+          onClose={() => setModuloClienteAtivo(null)}
+          lojistaId="demo-lojista"
+          clienteId={moduloClienteAtivo.id}
+          clienteNome={moduloClienteAtivo.nome}
+          demoMode={true}
+          demoInitialData={
+            podologiaPorCliente[moduloClienteAtivo.id] ??
+            DEMO_MODULO_DADOS_INICIAIS.fichaPodologica
+          }
+          onDemoSave={(payload) => {
+            setPodologiaPorCliente((prev) => ({ ...prev, [moduloClienteAtivo.id]: payload }));
+            setAvisoSimulado(
+              `Ficha podológica de ${moduloClienteAtivo.nome} atualizada na simulação em memória.`
+            );
+          }}
+        />
+      )}
     </div>
   );
 }

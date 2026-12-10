@@ -29,6 +29,16 @@ import {
   Paperclip,
 } from 'lucide-react';
 
+export interface OdontogramaDemoData {
+  dentes?: Record<string, DenteEstado>;
+  historico?: FichaHistoricoItem[];
+  anamnese?: AnamneseOdonto;
+  planoTratamento?: ItemPlanoTratamento[];
+  retornoPrevisto?: string;
+  exames?: ExameClinicoItem[];
+  observacoesGerais?: string;
+}
+
 interface OdontogramaModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -36,6 +46,9 @@ interface OdontogramaModalProps {
   clienteId: string;
   clienteNome: string;
   onSaved?: () => void;
+  demoMode?: boolean;
+  demoInitialData?: OdontogramaDemoData;
+  onDemoSave?: (payload: Required<OdontogramaDemoData>) => void;
 }
 
 type ModalTab = 'odontograma' | 'anamnese' | 'plano';
@@ -216,6 +229,9 @@ export function OdontogramaModal({
   clienteId,
   clienteNome,
   onSaved,
+  demoMode = false,
+  demoInitialData,
+  onDemoSave,
 }: OdontogramaModalProps) {
   const supabase = useMemo(() => createClient(), []);
 
@@ -255,6 +271,26 @@ export function OdontogramaModal({
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const loadFicha = useCallback(async () => {
+    if (demoMode) {
+      setErrorMessage(null);
+      setDentes(demoInitialData?.dentes || {});
+      setHistorico(Array.isArray(demoInitialData?.historico) ? demoInitialData.historico : []);
+      setAnamnese({
+        alergias: demoInitialData?.anamnese?.alergias || '',
+        condicoesMedicas: demoInitialData?.anamnese?.condicoesMedicas || '',
+        medicacoesEmUso: demoInitialData?.anamnese?.medicacoesEmUso || '',
+        alertaCritico: Boolean(demoInitialData?.anamnese?.alertaCritico),
+      });
+      setPlanoTratamento(
+        Array.isArray(demoInitialData?.planoTratamento) ? demoInitialData.planoTratamento : []
+      );
+      setRetornoPrevisto(demoInitialData?.retornoPrevisto || '');
+      setExames(Array.isArray(demoInitialData?.exames) ? demoInitialData.exames : []);
+      setObservacoesGerais(demoInitialData?.observacoesGerais || '');
+      setLoading(false);
+      return;
+    }
+
     if (!lojistaId || !clienteId) return;
     setLoading(true);
     setErrorMessage(null);
@@ -308,7 +344,7 @@ export function OdontogramaModal({
     } finally {
       setLoading(false);
     }
-  }, [supabase, lojistaId, clienteId]);
+  }, [supabase, lojistaId, clienteId, demoMode, demoInitialData]);
 
   useEffect(() => {
     if (isOpen) {
@@ -417,6 +453,23 @@ export function OdontogramaModal({
         }, ${planoTratamento.length} ${planoTratamento.length === 1 ? 'item no plano' : 'itens no plano'})`,
       };
       const proximoHistorico = [novaEntradaHistorico, ...historico].slice(0, 20);
+
+      if (demoMode) {
+        onDemoSave?.({
+          dentes,
+          historico: proximoHistorico,
+          anamnese,
+          planoTratamento,
+          retornoPrevisto,
+          exames,
+          observacoesGerais: observacoesGerais.trim(),
+        });
+        setHistorico(proximoHistorico);
+        setSuccessMessage('Prontuário odontológico salvo apenas na simulação (Modo Demo).');
+        if (onSaved) onSaved();
+        setTimeout(() => setSuccessMessage(null), 3500);
+        return;
+      }
 
       const { error } = await supabase
         .from('fichas_clinicas')

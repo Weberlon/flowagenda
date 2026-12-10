@@ -21,6 +21,14 @@ import {
   Trash2,
 } from 'lucide-react';
 
+export interface FichaPodologicaDemoData {
+  regioes?: Record<string, RegiaoPodalEstado>;
+  anamnese?: AnamnesePodologica;
+  historico?: FichaHistoricoItem[];
+  retornoDias?: number;
+  cuidadosDomiciliares?: string;
+}
+
 interface FichaPodologicaModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -28,6 +36,9 @@ interface FichaPodologicaModalProps {
   clienteId: string;
   clienteNome: string;
   onSaved?: () => void;
+  demoMode?: boolean;
+  demoInitialData?: FichaPodologicaDemoData;
+  onDemoSave?: (payload: Required<FichaPodologicaDemoData>) => void;
 }
 
 type AbaPodologia = 'mapeamento' | 'anamnese' | 'evolucao';
@@ -107,6 +118,9 @@ export function FichaPodologicaModal({
   clienteId,
   clienteNome,
   onSaved,
+  demoMode = false,
+  demoInitialData,
+  onDemoSave,
 }: FichaPodologicaModalProps) {
   const supabase = useMemo(() => createClient(), []);
   const [aba, setAba] = useState<AbaPodologia>('mapeamento');
@@ -132,7 +146,29 @@ export function FichaPodologicaModal({
   const [cuidadosDomiciliares, setCuidadosDomiciliares] = useState('');
 
   const carregarFicha = useCallback(async () => {
-    if (!isOpen || !lojistaId || !clienteId) return;
+    if (!isOpen) return;
+
+    if (demoMode) {
+      setErro(null);
+      setSucesso(null);
+      setRegioes(demoInitialData?.regioes || {});
+      setAnamnese({
+        peDiabetico: Boolean(demoInitialData?.anamnese?.peDiabetico),
+        alteracaoVascular: Boolean(demoInitialData?.anamnese?.alteracaoVascular),
+        usoAnticoagulante: Boolean(demoInitialData?.anamnese?.usoAnticoagulante),
+        alergias: demoInitialData?.anamnese?.alergias || '',
+        tipoPisada: demoInitialData?.anamnese?.tipoPisada || '',
+        calcadoHabitual: demoInitialData?.anamnese?.calcadoHabitual || '',
+        alertaCritico: Boolean(demoInitialData?.anamnese?.alertaCritico),
+      });
+      setHistorico(Array.isArray(demoInitialData?.historico) ? demoInitialData.historico : []);
+      setRetornoDias(Number(demoInitialData?.retornoDias) || 30);
+      setCuidadosDomiciliares(demoInitialData?.cuidadosDomiciliares || '');
+      setCarregando(false);
+      return;
+    }
+
+    if (!lojistaId || !clienteId) return;
     setCarregando(true);
     setErro(null);
 
@@ -169,7 +205,7 @@ export function FichaPodologicaModal({
     } finally {
       setCarregando(false);
     }
-  }, [clienteId, isOpen, lojistaId, supabase]);
+  }, [clienteId, isOpen, lojistaId, supabase, demoMode, demoInitialData]);
 
   useEffect(() => {
     carregarFicha();
@@ -218,6 +254,26 @@ export function FichaPodologicaModal({
     setSucesso(null);
 
     try {
+      const anamneseFinal: AnamnesePodologica = {
+        ...anamnese,
+        alertaCritico: Boolean(
+          anamnese.alertaCritico || anamnese.peDiabetico || anamnese.usoAnticoagulante
+        ),
+      };
+
+      if (demoMode) {
+        onDemoSave?.({
+          regioes,
+          anamnese: anamneseFinal,
+          historico,
+          retornoDias,
+          cuidadosDomiciliares,
+        });
+        setSucesso('Ficha podológica salva apenas na simulação (Modo Demo).');
+        onSaved?.();
+        return;
+      }
+
       const { error } = await supabase.from('fichas_clinicas').upsert(
         {
           lojista_id: lojistaId,
