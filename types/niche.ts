@@ -78,9 +78,13 @@ export interface DenteEstado {
 
 export type VistaMapaEstetico =
   | 'facial'
+  | 'perfil'
   | 'sobrancelhas'
+  | 'unhas'
   | 'corporal_frente'
   | 'corporal_costas';
+
+export type StatusMarcadorEstetico = 'concluido' | 'em_andamento' | 'agendado';
 
 export interface MarcadorEstetico {
   id: string;
@@ -90,6 +94,7 @@ export interface MarcadorEstetico {
   regiao?: string;
   procedimento: string;
   produtoOuDose?: string;
+  status?: StatusMarcadorEstetico;
   observacao?: string;
   dataRegistro: string;
 }

@@ -29,12 +29,14 @@
 
 ## 2. Módulos Especializados por Nicho (`lib/niche-dictionary.ts`)
 
-1. **Odontologia (`dentista`):** `OdontogramaModal.tsx` com arcada em notação FDI, anamnese clínica, plano de tratamento/orçamento em BRL (`R$`), controle de retornos e exames.
-2. **Estética e Biomedicina (`clinica_estetica`):** `MapaEsteticoModal.tsx` com desenho anatômico facial proporcionado em Nord Dark (linhas guias de referência para testa, glabela, região periorbital, malar/zigomático, sulco nasolabial, lábios e mento), vista dedicada **Sobrancelhas (Visagismo)** em close-up com guias geométricas (início, ponto alto, cauda e simetria), marcação livre por coordenadas percentuais (`x`, `y` de 0 a 100%), classificação por região/zona, painel lateral de inspeção/edição, reposicionamento (clique ou arraste) e vistas corporais anatômicas (frente e costas).
+Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação contextual (formulários de criação abertos sob demanda via `+ Novo ...`), 1 CTA primário (`#A3BE8C`) no rodapé/drawer e paridade responsiva entre PC, celular, Produção e Demo Mode:
+
+1. **Odontologia (`dentista`):** `OdontogramaModal.tsx` com arcada em notação FDI (aviso de rolagem horizontal no mobile), anamnese clínica, plano de tratamento/orçamento em BRL (`R$`), controle de retornos e exames.
+2. **Estética, Sobrancelhas & Nail Design (`clinica_estetica`):** `MapaEsteticoModal.tsx` (e `MapaEsteticoSvgs.tsx`) em Nord Dark com **6 vistas anatômicas em alta definição** (`Facial`, `Perfil Lateral`, `Sobrancelhas` para Design/Visagismo, `Unhas` para Nail Design & Alongamento, `Corporal (Frente)` e `Corporal (Costas)`), toolbar compacta (`Zonas`, `Legendas`, `Grade`, `Zoom`, `Desfazer`, `Limpar`), legendas clicáveis no desenho, marcadores numerados arrastáveis e lista accordion sincronizada com campos editáveis, persistindo em `fichas_clinicas` (produção) e em memória (Demo Mode).
 3. **Podologia (`podologia`):** `FichaPodologicaModal.tsx` com mapeamento Pé Direito/Esquerdo, protocolo **Pé Diabético**, órteses, histórico de sessões podológicas, retorno periódico (15/30/45 dias) e lembretes.
 4. **Psicologia (`psicologia`):** `ProntuarioPsicoModal.tsx` com registro discreto de evolução (`evolucao_psicologica`), triagem estritamente administrativa no WhatsApp (modalidade e horário, sem relatos clínicos) e **bloqueio automático** de convite público de avaliação no Google por ética/sigilo (CRP/LGPD).
 5. **Pet Shop (`pet_shop`):** `PetsManagerModal.tsx` com cadastro completo de pets vinculados ao tutor (espécie, raça, porte, peso, docilidade e alergias) e histórico/retornos.
-6. **Barbearia, Salão de Beleza e Tatuagem:** fluxo ágil de escolha de profissional ("Qualquer um" com alocação determinística), serviço, confirmação via PIN e métricas de recorrência.
+6. **Barbearia, Salão de Beleza e Tatuagem:** fluxo ágil de escolha de profissional ("Qualquer um" com alocação determinística), serviço, confirmação via PIN (com `/demo?nicho=...` dinâmico no Demo Mode e galeria temática por `business_niche` na produção) e métricas de recorrência.
 
 ---
 
@@ -42,7 +44,7 @@
 
 - **Isolamento Absoluto:** Funciona 100% em memória com dados fictícios (`lib/demo-painel-data.ts`), sem nenhuma leitura ou gravação no Supabase de produção e sem nenhum disparo real na Evolution API ou Asaas.
 - **Estética Nord Dark Estrita:** Fundo `#2E3440`, superfícies `#3B4252`, barra de comando `#242933`, hover `#434C5E`, bordas `#4C566A`, texto primário `#ECEFF4`, destaques `#88C0D0`, `#A3BE8C` e `#EBCB8B`, com tipografia tabular (`tabular-nums`) em horários e valores.
-- **Módulos Reais Conectados:** Todos os 5 modais especializados (`OdontogramaModal`, `MapaEsteticoModal`, `FichaPodologicaModal`, `ProntuarioPsicoModal` e `PetsManagerModal`) aceitam `demoMode={true}` com dados iniciais realistas (incluindo 5 pontos faciais anatômicos pré-carregados no `MapaEsteticoModal`) e salvamento local em memória, além de atalhos 1-clique na barra superior **"Ambiente Interativo de Demonstração"**.
+- **Módulos Reais Conectados:** Todos os 5 modais especializados (`OdontogramaModal`, `MapaEsteticoModal`, `FichaPodologicaModal`, `ProntuarioPsicoModal` e `PetsManagerModal`) aceitam `demoMode={true}` com dados iniciais realistas (incluindo pontos pré-carregados nas 6 vistas de `MapaEsteticoModal`: Facial, Perfil Lateral, Sobrancelhas, Unhas e Corporal) e salvamento local em memória, além de atalhos 1-clique na barra superior **"Ambiente Interativo de Demonstração"**.
 
 ---
 

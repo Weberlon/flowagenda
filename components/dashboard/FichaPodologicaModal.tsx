@@ -141,6 +141,7 @@ export function FichaPodologicaModal({
     alertaCritico: false,
   });
   const [historico, setHistorico] = useState<FichaHistoricoItem[]>([]);
+  const [showNovoRegistro, setShowNovoRegistro] = useState(false);
   const [novoProcedimento, setNovoProcedimento] = useState('');
   const [retornoDias, setRetornoDias] = useState<number>(30);
   const [cuidadosDomiciliares, setCuidadosDomiciliares] = useState('');
@@ -394,7 +395,7 @@ export function FichaPodologicaModal({
         </div>
 
         {/* Abas */}
-        <div className="flex gap-2 border-b border-[#4C566A] bg-[#2E3440] px-6 py-3">
+        <div className="flex gap-2 border-b border-[#4C566A] bg-[#2E3440] px-4 sm:px-6 py-3 overflow-x-auto">
           {[
             { id: 'mapeamento', label: 'Mapeamento Podal', icon: Footprints },
             { id: 'anamnese', label: 'Anamnese & Pé Diabético', icon: FileText },
@@ -615,26 +616,43 @@ export function FichaPodologicaModal({
                   </div>
 
                   <div className="rounded-2xl border border-[#4C566A] bg-[#3B4252] p-4 space-y-3">
-                    <label className="block text-xs font-bold text-[#ECEFF4]">
-                      Registrar Procedimento / Evolução
-                    </label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={novoProcedimento}
-                        onChange={(e) => setNovoProcedimento(e.target.value)}
-                        placeholder="Ex.: Podoprofilaxia completa + desbastamento plantar + alta frequência"
-                        className="flex-1 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4]"
-                      />
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="block text-xs font-bold text-[#ECEFF4]">
+                        Histórico de Procedimentos ({historico.length})
+                      </label>
                       <button
                         type="button"
-                        onClick={adicionarEvolucao}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#A3BE8C] px-4 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 cursor-pointer"
+                        onClick={() => setShowNovoRegistro((p) => !p)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#4C566A] bg-[#2E3440] hover:bg-[#434C5E] px-2.5 py-1 text-[11px] font-semibold text-[#ECEFF4] transition cursor-pointer"
                       >
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>Adicionar</span>
+                        <Plus className="h-3 w-3 text-[#88C0D0]" />
+                        <span>{showNovoRegistro ? 'Fechar' : 'Novo Registro'}</span>
                       </button>
                     </div>
+
+                    {showNovoRegistro && (
+                      <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                        <input
+                          type="text"
+                          autoFocus
+                          value={novoProcedimento}
+                          onChange={(e) => setNovoProcedimento(e.target.value)}
+                          placeholder="Ex.: Podoprofilaxia completa + desbastamento plantar + alta frequência"
+                          className="flex-1 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            adicionarEvolucao();
+                            setShowNovoRegistro(false);
+                          }}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#A3BE8C] px-4 py-2 text-xs font-bold text-[#242933] hover:bg-[#A3BE8C]/90 cursor-pointer"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>Adicionar</span>
+                        </button>
+                      </div>
+                    )}
 
                     <div className="space-y-2 pt-2">
                       {historico.length === 0 ? (
@@ -700,7 +718,7 @@ export function FichaPodologicaModal({
             type="button"
             disabled={salvando}
             onClick={salvarFicha}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#88C0D0] px-5 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#88C0D0]/90 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] px-5 py-2 text-xs font-bold text-[#242933] hover:bg-[#A3BE8C]/90 disabled:opacity-50 cursor-pointer"
           >
             {salvando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             <span>{salvando ? 'Salvando...' : 'Salvar Ficha Podológica'}</span>

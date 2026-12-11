@@ -1194,7 +1194,7 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
               </div>
 
               {/* Métricas de Fidelidade */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="rounded-xl border border-[#4C566A]/30 bg-[#242933] p-3 text-center">
                   <span className="text-[10px] text-[#D8DEE9]/60 uppercase tracking-wider block">
                     LTV Acumulado
@@ -1283,7 +1283,7 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
                   <button
                     type="button"
                     onClick={() => setOdontogramaModalCliente(activeCliente)}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#88C0D0]/50 bg-[#88C0D0]/15 px-3 py-2.5 text-xs font-bold text-[#88C0D0] hover:bg-[#88C0D0] hover:text-[#2E3440] transition"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3 py-2.5 text-xs font-bold text-[#242933] transition"
                   >
                     <Stethoscope className="w-4 h-4" />
                     <span>Abrir Odontograma ({dict.clienteSingular})</span>
@@ -1295,7 +1295,7 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
                 <button
                   type="button"
                   onClick={() => setMapaEsteticoModalCliente(activeCliente)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#B48EAD]/50 bg-[#B48EAD]/15 px-3 py-2.5 text-xs font-bold text-[#B48EAD] hover:bg-[#B48EAD] hover:text-[#2E3440] transition"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3 py-2.5 text-xs font-bold text-[#242933] transition"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Abrir Mapa Estético do Paciente</span>
@@ -1306,7 +1306,7 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
                 <button
                   type="button"
                   onClick={() => setProntuarioPsicoModalCliente(activeCliente)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#B48EAD]/50 bg-[#B48EAD]/15 px-3 py-2.5 text-xs font-bold text-[#B48EAD] hover:bg-[#B48EAD] hover:text-[#2E3440] transition"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3 py-2.5 text-xs font-bold text-[#242933] transition"
                 >
                   <Brain className="w-4 h-4" />
                   <span>Abrir Prontuário de Sessões</span>
@@ -1317,7 +1317,7 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
                 <button
                   type="button"
                   onClick={() => setFichaPodologicaModalCliente(activeCliente)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#88C0D0]/50 bg-[#88C0D0]/15 px-3 py-2.5 text-xs font-bold text-[#88C0D0] hover:bg-[#88C0D0] hover:text-[#2E3440] transition"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3 py-2.5 text-xs font-bold text-[#242933] transition"
                 >
                   <Footprints className="w-4 h-4" />
                   <span>Abrir Ficha Podológica ({dict.clienteSingular})</span>
@@ -1694,7 +1694,7 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold text-[#D8DEE9] block mb-1">
                     Etapa Inicial

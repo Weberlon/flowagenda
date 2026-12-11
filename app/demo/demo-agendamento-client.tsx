@@ -14,41 +14,64 @@ import {
   Scissors,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
-
-interface ServicoDemo {
-  id: string;
-  nome: string;
-  duracaoMinutos: 15 | 30 | 45 | 60;
-  preco: string;
-}
-
-const SERVICOS_DEMO: ServicoDemo[] = [
-  { id: 'corte', nome: 'Corte Masculino Clássico', duracaoMinutos: 30, preco: 'R$ 55,00' },
-  { id: 'barba', nome: 'Barba & Navalha Terapêutica', duracaoMinutos: 30, preco: 'R$ 45,00' },
-  { id: 'combo', nome: 'Combo Corte + Barba', duracaoMinutos: 60, preco: 'R$ 90,00' },
-  { id: 'pezinho', nome: 'Acabamento Rápido', duracaoMinutos: 15, preco: 'R$ 30,00' },
-];
-
-const PROFISSIONAIS_DEMO = [
-  { id: 'qualquer', nome: 'Qualquer profissional disponível' },
-  { id: 'carlos', nome: 'Carlos Henrique' },
-  { id: 'felipe', nome: 'Felipe Duarte' },
-];
+import {
+  DEMO_NICHOS_LISTA,
+  obterPresetDemoNicho,
+  type DemoNichoId,
+} from '@/lib/demo-painel-data';
 
 const HORARIOS_DEMO = ['09:30', '10:30', '14:00', '15:30', '17:00', '18:30'];
 
-export function DemoAgendamentoClient() {
-  const [servicoId, setServicoId] = useState<string>(SERVICOS_DEMO[0].id);
-  const [profissionalId, setProfissionalId] = useState<string>(PROFISSIONAIS_DEMO[0].id);
+function formatarPrecoBRL(valor: number): string {
+  if (valor <= 0) return 'Gratuito';
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+export function DemoAgendamentoClient({
+  nichoInicial = 'barbearia',
+}: {
+  nichoInicial?: DemoNichoId;
+}) {
+  const [nicho, setNicho] = useState<DemoNichoId>(nichoInicial);
+  const { preset, dict } = obterPresetDemoNicho(nicho);
+
+  const servicosDemo = preset.servicos.map((s) => ({
+    id: s.id,
+    nome: s.nome,
+    duracaoMinutos: s.duracaoMinutos,
+    preco: formatarPrecoBRL(s.preco),
+  }));
+
+  const profissionaisUnicos = Array.from(
+    new Set(preset.agendamentosHoje.map((a) => a.profissional))
+  );
+  const profissionaisDemo = [
+    { id: 'qualquer', nome: `Qualquer ${dict.profissionalSingular.toLowerCase()} disponível` },
+    ...profissionaisUnicos.map((nome, idx) => ({ id: `prof-${idx}`, nome })),
+  ];
+
+  const [servicoId, setServicoId] = useState<string>(servicosDemo[0]?.id || '');
+  const [profissionalId, setProfissionalId] = useState<string>(profissionaisDemo[0].id);
   const [horario, setHorario] = useState<string>('15:30');
-  const [nomeCliente, setNomeCliente] = useState<string>('João Silva');
+  const [nomeCliente, setNomeCliente] = useState<string>(
+    preset.clientes[0]?.nome || 'João Silva'
+  );
   const [etapa, setEtapa] = useState<'selecao' | 'pin' | 'confirmado'>('selecao');
   const [pinDigitado, setPinDigitado] = useState<string>('849210');
   const [segundosLock, setSegundosLock] = useState<number>(598);
 
-  const servicoAtual = SERVICOS_DEMO.find((s) => s.id === servicoId) || SERVICOS_DEMO[0];
+  const trocarNichoDemo = (novo: DemoNichoId) => {
+    const prox = obterPresetDemoNicho(novo);
+    setNicho(novo);
+    setServicoId(prox.preset.servicos[0]?.id || '');
+    setProfissionalId('qualquer');
+    setNomeCliente(prox.preset.clientes[0]?.nome || 'Cliente Demo');
+    setEtapa('selecao');
+  };
+
+  const servicoAtual = servicosDemo.find((s) => s.id === servicoId) || servicosDemo[0];
   const profissionalAtual =
-    PROFISSIONAIS_DEMO.find((p) => p.id === profissionalId) || PROFISSIONAIS_DEMO[0];
+    profissionaisDemo.find((p) => p.id === profissionalId) || profissionaisDemo[0];
 
   useEffect(() => {
     if (etapa !== 'pin') return;
@@ -87,10 +110,10 @@ export function DemoAgendamentoClient() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/demo/painel"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3.5 py-2 text-xs font-bold text-[#ECEFF4] hover:bg-[#3B4252] transition-colors"
+              href={`/demo/painel?nicho=${nicho}`}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-[#ECEFF4] hover:bg-[#3B4252] transition-colors"
             >
-              <span>Ver Painel do Lojista</span>
+              <span>Painel do Lojista</span>
             </Link>
             <Link
               href="/#planos"
@@ -103,25 +126,46 @@ export function DemoAgendamentoClient() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 sm:px-6 py-10 space-y-6">
+      <main className="mx-auto max-w-3xl px-4 sm:px-6 py-8 sm:py-10 space-y-5">
+        {/* Seletor rápido de nicho na Visão do Cliente */}
+        <div className="flex flex-wrap items-center gap-1.5 justify-center">
+          {DEMO_NICHOS_LISTA.map((item) => {
+            const ativo = nicho === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => trocarNichoDemo(item.id)}
+                className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  ativo
+                    ? 'border-[#88C0D0] bg-[#3B4252] text-[#88C0D0]'
+                    : 'border-[#3B4252] bg-[#2E3440] text-[#D8DEE9]/75 hover:bg-[#3B4252]/70'
+                }`}
+              >
+                {item.rotulo}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Cartão do estabelecimento fictício */}
         <div className="rounded-3xl border border-[#3B4252] bg-[#2E3440] p-6 sm:p-8 shadow-2xl space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#3B4252] pb-5">
             <div className="flex items-center gap-3.5">
-              <div className="h-12 w-12 rounded-2xl bg-[#88C0D0] text-[#242933] flex items-center justify-center font-black text-base shadow-md">
+              <div className="h-12 w-12 rounded-2xl bg-[#88C0D0] text-[#242933] flex items-center justify-center font-black text-base shadow-md shrink-0">
                 <Scissors className="h-6 w-6" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-lg sm:text-xl font-black text-[#ECEFF4]">
-                    Barbearia Vintage Club (Demo)
+                    {preset.nomeEstabelecimento}
                   </h1>
                   <span className="rounded-full bg-[#A3BE8C]/15 border border-[#A3BE8C]/35 px-2.5 py-0.5 text-[10px] font-bold text-[#A3BE8C]">
                     5.0 ★ Google
                   </span>
                 </div>
                 <p className="text-xs text-[#D8DEE9]/70 mt-0.5">
-                  Agendamento online com trava de 10 minutos e validação por PIN
+                  {dict.agendamentoSingular} online com trava de 10 minutos e validação por PIN ({preset.rotulo})
                 </p>
               </div>
             </div>
@@ -135,7 +179,7 @@ export function DemoAgendamentoClient() {
                   1. Escolha o serviço
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {SERVICOS_DEMO.map((s) => {
+                  {servicosDemo.map((s) => {
                     const ativo = s.id === servicoId;
                     return (
                       <button
@@ -166,10 +210,10 @@ export function DemoAgendamentoClient() {
               {/* 2. Profissional */}
               <div className="space-y-2.5">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#88C0D0]">
-                  2. Profissional
+                  2. {dict.profissionalSingular}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {PROFISSIONAIS_DEMO.map((p) => {
+                  {profissionaisDemo.map((p) => {
                     const ativo = p.id === profissionalId;
                     return (
                       <button

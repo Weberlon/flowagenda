@@ -53,7 +53,8 @@ export function ProntuarioPsicoModal({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Nova sessão
+  // Nova sessão (revelação contextual)
+  const [showNovaSessao, setShowNovaSessao] = useState(false);
   const [dataSessao, setDataSessao] = useState(() => new Date().toISOString().split('T')[0]);
   const [modalidade, setModalidade] = useState<'online' | 'presencial'>('online');
   const [queixaDemanda, setQueixaDemanda] = useState('');
@@ -258,10 +259,28 @@ export function ProntuarioPsicoModal({
             </div>
           )}
 
-          {/* Formulário: Registrar Nova Evolução de Sessão */}
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#88C0D0]">
+              Histórico de Sessões ({sessoes.length})
+            </h3>
+            <button
+              type="button"
+              onClick={() => setShowNovaSessao((p) => !p)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3.5 py-2 text-xs font-bold text-[#242933] transition cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>{showNovaSessao ? 'Cancelar' : 'Nova Sessão'}</span>
+            </button>
+          </div>
+
+          {/* Formulário: Registrar Nova Evolução de Sessão (Revelação Contextual) */}
+          {showNovaSessao && (
           <form
-            onSubmit={handleRegistrarSessao}
-            className="rounded-2xl border border-[#4C566A]/60 bg-[#3B4252] p-5 space-y-4"
+            onSubmit={async (e) => {
+              await handleRegistrarSessao(e);
+              setShowNovaSessao(false);
+            }}
+            className="rounded-2xl border border-[#88C0D0]/50 bg-[#3B4252] p-5 space-y-4"
           >
             <div className="flex items-center gap-2 border-b border-[#4C566A]/40 pb-2.5">
               <Plus className="w-4 h-4 text-[#88C0D0]" />
@@ -359,7 +378,7 @@ export function ProntuarioPsicoModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#88C0D0] hover:bg-[#88C0D0]/90 px-4 py-2 text-xs font-bold text-[#2E3440] transition disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-4 py-2 text-xs font-bold text-[#242933] transition disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -375,12 +394,10 @@ export function ProntuarioPsicoModal({
               </button>
             </div>
           </form>
+          )}
 
           {/* Histórico de Sessões Anteriores */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#88C0D0]">
-              Histórico de Sessões ({sessoes.length})
-            </h3>
 
             {loading ? (
               <div className="flex items-center justify-center gap-2 py-8 text-xs text-[#88C0D0]">

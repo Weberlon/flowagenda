@@ -91,20 +91,24 @@ function getNicheIcon(nicho: DemoNichoId) {
   }
 }
 
-export function DemoPainelClient() {
-  const [nicho, setNicho] = useState<DemoNichoId>('dentista');
+export function DemoPainelClient({
+  nichoInicial = 'dentista',
+}: {
+  nichoInicial?: DemoNichoId;
+}) {
+  const [nicho, setNicho] = useState<DemoNichoId>(nichoInicial);
   const [aba, setAba] = useState<AbaDemoPainel>('agenda');
   const [{ preset, dict }, setDadosAtuais] = useState(() =>
-    obterPresetDemoNicho('dentista')
+    obterPresetDemoNicho(nichoInicial)
   );
   const [agendamentos, setAgendamentos] = useState<DemoAgendamentoItem[]>(
-    () => obterPresetDemoNicho('dentista').preset.agendamentosHoje
+    () => obterPresetDemoNicho(nichoInicial).preset.agendamentosHoje
   );
   const [clientes, setClientes] = useState<DemoClienteKanban[]>(
-    () => obterPresetDemoNicho('dentista').preset.clientes
+    () => obterPresetDemoNicho(nichoInicial).preset.clientes
   );
   const [servicos, setServicos] = useState<DemoServicoItem[]>(
-    () => obterPresetDemoNicho('dentista').preset.servicos
+    () => obterPresetDemoNicho(nichoInicial).preset.servicos
   );
   const [novoServicoNome, setNovoServicoNome] = useState('');
   const [novoServicoDuracao, setNovoServicoDuracao] = useState<15 | 30 | 45 | 60>(30);
@@ -112,7 +116,7 @@ export function DemoPainelClient() {
   const [novoServicoPreco, setNovoServicoPreco] = useState('120');
 
   const [configIa, setConfigIa] = useState<DemoConfigIa>(
-    () => obterPresetDemoNicho('dentista').preset.configIa
+    () => obterPresetDemoNicho(nichoInicial).preset.configIa
   );
   const [avisoSimulado, setAvisoSimulado] = useState<string | null>(null);
 
@@ -177,9 +181,7 @@ export function DemoPainelClient() {
     setServicos(novo.preset.servicos);
     setConfigIa(novo.preset.configIa);
     setModuloClienteAtivo(null);
-    setAvisoSimulado(
-      `Ambiente alternado para ${novo.preset.rotulo}. Dados fictícios carregados em memória.`
-    );
+    setAvisoSimulado(null);
   };
 
   const adicionarServicoDemo = (e: React.FormEvent) => {
@@ -285,84 +287,53 @@ export function DemoPainelClient() {
 
   return (
     <div className="min-h-screen bg-[#2E3440] text-[#ECEFF4] font-sans antialiased">
-      {/* Barra Superior: Ambiente Interativo de Demonstração */}
-      <div className="border-b border-[#4C566A] bg-[#242933]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 text-xs text-[#D8DEE9]">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[#A3BE8C] shrink-0" />
-            <span className="font-semibold text-[#ECEFF4]">
-              Ambiente Interativo de Demonstração
-            </span>
-            <span className="hidden sm:inline text-[#D8DEE9]/75">
-              — Dados em memória, sem gravação no banco e sem envios reais no WhatsApp.
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {atalhoPrincipalNicho.tipo === 'modal' && clienteDestaque ? (
-              <button
-                type="button"
-                onClick={() => setModuloClienteAtivo(clienteDestaque)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#A3BE8C] px-3 py-1.5 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors cursor-pointer"
-              >
-                <NicheIcon className="h-3.5 w-3.5" />
-                <span>{atalhoPrincipalNicho.rotulo}</span>
-              </button>
-            ) : (
-              <Link
-                href="/demo"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#A3BE8C] px-3 py-1.5 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors"
-              >
-                <NicheIcon className="h-3.5 w-3.5" />
-                <span>{atalhoPrincipalNicho.rotulo}</span>
-              </Link>
-            )}
-
-            <a
-              href={whatsAppComercialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
-            >
-              <MessageCircle className="h-3.5 w-3.5 text-[#88C0D0]" />
-              <span>Falar no WhatsApp (31) 98413-9736</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Cabeçalho do Painel */}
-      <header className="border-b border-[#4C566A] bg-[#2E3440]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+      {/* Cabeçalho Único Compacto */}
+      <header className="border-b border-[#4C566A] bg-[#242933]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs font-semibold text-[#D8DEE9] hover:bg-[#434C5E] transition-colors shrink-0"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#4C566A] bg-[#3B4252] px-2.5 py-1.5 text-xs font-semibold text-[#D8DEE9] hover:bg-[#434C5E] transition-colors shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Site</span>
+              <span className="hidden sm:inline">Site</span>
             </Link>
             <BrandLogo variant="sm" showText={false} />
             <div className="min-w-0">
-              <p className="text-sm font-bold text-[#ECEFF4] truncate">
-                {preset.nomeEstabelecimento}
-              </p>
-              <p className="text-[11px] text-[#D8DEE9]/75 truncate">
-                Painel Operacional • Segmento {preset.rotulo}
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-bold text-[#ECEFF4] truncate">
+                  {preset.nomeEstabelecimento}
+                </p>
+                <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#A3BE8C]/40 bg-[#A3BE8C]/12 px-2 py-0.5 text-[10px] font-semibold text-[#A3BE8C] shrink-0">
+                  ● Demo em memória
+                </span>
+              </div>
+              <p className="text-[11px] text-[#D8DEE9]/70 truncate">
+                Segmento: {preset.rotulo} • Sem gravação no banco
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/demo"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={whatsAppComercialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
             >
-              <span>Visão do Cliente (PIN)</span>
+              <MessageCircle className="h-3.5 w-3.5 text-[#88C0D0]" />
+              <span>(31) 98413-9736</span>
+            </a>
+            <Link
+              href={`/demo?nicho=${nicho}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
+            >
+              <span className="sm:hidden">Visão PIN</span>
+              <span className="hidden sm:inline">Visão do Cliente (PIN)</span>
             </Link>
             <Link
               href="/#planos"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#A3BE8C] px-3.5 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#A3BE8C] px-3 sm:px-3.5 py-1.5 text-xs font-bold text-[#242933] hover:bg-[#A3BE8C]/90 transition-colors"
             >
               <span>Ativar Plano</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -371,25 +342,25 @@ export function DemoPainelClient() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {/* Barra de Seleção de Nicho */}
-        <section className="rounded-xl border border-[#4C566A] bg-[#3B4252] p-4 sm:p-5 space-y-3.5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="space-y-0.5">
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-[#ECEFF4]">
-                Painel Administrativo Multi-Nicho
-              </h1>
-              <p className="text-xs text-[#D8DEE9]/80">
-                Alterne o segmento para inspecionar agenda, CRM Kanban e os módulos clínicos ou de atendimento em tempo real.
-              </p>
-            </div>
-            <div className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-lg border border-[#4C566A] bg-[#2E3440] px-2.5 py-1 text-xs font-medium text-[#88C0D0]">
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>Segmento: {preset.rotulo}</span>
-            </div>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+        {/* Seletor de Nicho Enxuto */}
+        <section className="rounded-xl border border-[#4C566A] bg-[#3B4252] p-3.5 sm:p-4 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="text-xs sm:text-sm font-bold text-[#ECEFF4]">
+              Escolha o segmento para testar:
+            </h1>
+            <a
+              href={whatsAppComercialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:hidden inline-flex items-center gap-1 text-[11px] font-semibold text-[#88C0D0]"
+            >
+              <MessageCircle className="h-3 w-3" />
+              <span>WhatsApp</span>
+            </a>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2">
             {DEMO_NICHOS_LISTA.map((item) => {
               const ativo = nicho === item.id;
               const ItemIcon = getNicheIcon(item.id);
@@ -398,10 +369,10 @@ export function DemoPainelClient() {
                   key={item.id}
                   type="button"
                   onClick={() => trocarNicho(item.id)}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer active:scale-[0.98] ${
                     ativo
-                      ? 'border border-[#88C0D0] bg-[#2E3440] text-[#88C0D0]'
-                      : 'border border-[#4C566A] bg-[#2E3440]/60 text-[#D8DEE9] hover:bg-[#434C5E]'
+                      ? 'border border-[#88C0D0] bg-[#2E3440] text-[#88C0D0] ring-1 ring-[#88C0D0]/35 shadow-sm'
+                      : 'border border-[#4C566A] bg-[#2E3440]/60 text-[#D8DEE9] hover:border-[#88C0D0]/50 hover:bg-[#434C5E]'
                   }`}
                 >
                   <ItemIcon className="h-3.5 w-3.5 shrink-0" />
@@ -410,59 +381,94 @@ export function DemoPainelClient() {
               );
             })}
           </div>
+
+          <div className="pt-2.5 border-t border-[#4C566A]/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <span className="text-xs text-[#D8DEE9]/80">
+              Ferramenta principal de <strong className="text-[#ECEFF4]">{preset.rotulo}</strong>:
+            </span>
+
+            {atalhoPrincipalNicho.tipo === 'modal' && clienteDestaque ? (
+              <button
+                type="button"
+                onClick={() => setModuloClienteAtivo(clienteDestaque)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] px-4 py-2 text-xs sm:text-sm font-bold text-[#242933] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all cursor-pointer shadow-sm shrink-0"
+              >
+                <NicheIcon className="h-4 w-4" />
+                <span>{atalhoPrincipalNicho.rotulo}</span>
+              </button>
+            ) : (
+              <Link
+                href={`/demo?nicho=${nicho}`}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] px-4 py-2 text-xs sm:text-sm font-bold text-[#242933] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all shadow-sm shrink-0"
+              >
+                <NicheIcon className="h-4 w-4" />
+                <span>{atalhoPrincipalNicho.rotulo}</span>
+              </Link>
+            )}
+          </div>
         </section>
 
         {avisoSimulado && (
           <div
             role="status"
-            className="flex items-center gap-2 rounded-xl border border-[#88C0D0]/50 bg-[#3B4252] px-4 py-2.5 text-xs font-medium text-[#88C0D0]"
+            className="flex items-center justify-between gap-2 rounded-xl border border-[#88C0D0]/50 bg-[#3B4252] px-4 py-2 text-xs font-medium text-[#88C0D0]"
           >
-            <ShieldCheck className="h-4 w-4 shrink-0" />
-            <span>{avisoSimulado}</span>
+            <span className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <span>{avisoSimulado}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setAvisoSimulado(null)}
+              className="text-[#D8DEE9]/70 hover:text-[#ECEFF4] text-xs"
+              aria-label="Fechar aviso"
+            >
+              ✕
+            </button>
           </div>
         )}
 
-        {/* Grade Unificada de KPIs */}
+        {/* Grade Unificada de KPIs Compacta */}
         <section
           aria-label="Indicadores simulados"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-[#4C566A] bg-[#3B4252] divide-y sm:divide-y-0 sm:divide-x divide-[#4C566A]"
+          className="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-[#4C566A] bg-[#3B4252] divide-y sm:divide-y-0 sm:divide-x divide-[#4C566A]"
         >
-          <div className="p-4 sm:p-5 space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#D8DEE9]/80">
-              <span>Faturamento Previsto (Mês)</span>
-              <DollarSign className="h-4 w-4 text-[#A3BE8C]" />
+          <div className="p-3 sm:px-4 sm:py-3 space-y-1">
+            <div className="flex items-center justify-between text-[11px] text-[#D8DEE9]/75">
+              <span>Faturamento (Mês)</span>
+              <DollarSign className="h-3.5 w-3.5 text-[#A3BE8C]" />
             </div>
-            <p className="text-2xl font-bold tracking-tight tabular-nums text-[#ECEFF4]">
+            <p className="text-lg sm:text-xl font-bold tracking-tight tabular-nums text-[#ECEFF4]">
               {formatBRL(preset.faturamentoMes)}
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#D8DEE9]/80">
-              <span>{dict.agendamentoPlural} no Mês</span>
-              <Calendar className="h-4 w-4 text-[#88C0D0]" />
+          <div className="p-3 sm:px-4 sm:py-3 space-y-1">
+            <div className="flex items-center justify-between text-[11px] text-[#D8DEE9]/75">
+              <span>{dict.agendamentoPlural} / Mês</span>
+              <Calendar className="h-3.5 w-3.5 text-[#88C0D0]" />
             </div>
-            <p className="text-2xl font-bold tracking-tight tabular-nums text-[#ECEFF4]">
+            <p className="text-lg sm:text-xl font-bold tracking-tight tabular-nums text-[#ECEFF4]">
               {preset.agendamentosMes}
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#D8DEE9]/80">
-              <span>Taxa de Comparecimento</span>
-              <TrendingUp className="h-4 w-4 text-[#A3BE8C]" />
+          <div className="p-3 sm:px-4 sm:py-3 space-y-1">
+            <div className="flex items-center justify-between text-[11px] text-[#D8DEE9]/75">
+              <span>Comparecimento</span>
+              <TrendingUp className="h-3.5 w-3.5 text-[#A3BE8C]" />
             </div>
-            <p className="text-2xl font-bold tracking-tight tabular-nums text-[#A3BE8C]">
+            <p className="text-lg sm:text-xl font-bold tracking-tight tabular-nums text-[#A3BE8C]">
               {preset.comparecimentoPct}%
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#D8DEE9]/80">
-              <span>Horas Economizadas (IA)</span>
-              <Clock className="h-4 w-4 text-[#EBCB8B]" />
+          <div className="p-3 sm:px-4 sm:py-3 space-y-1">
+            <div className="flex items-center justify-between text-[11px] text-[#D8DEE9]/75">
+              <span>Horas IA / Mês</span>
+              <Clock className="h-3.5 w-3.5 text-[#EBCB8B]" />
             </div>
-            <p className="text-2xl font-bold tracking-tight tabular-nums text-[#ECEFF4]">
+            <p className="text-lg sm:text-xl font-bold tracking-tight tabular-nums text-[#ECEFF4]">
               {preset.horasEconomizadas}h
             </p>
           </div>

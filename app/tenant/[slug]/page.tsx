@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { createClient } from '@/utils/supabase/server';
 import { notFound } from 'next/navigation';
 import AgendamentoClient from './agendamento-client';
+import { getNicheDictionary } from '@/lib/niche-dictionary';
 import { 
   Calendar, 
   Clock, 
@@ -83,7 +84,7 @@ export default async function TenantPage({ params }: TenantPageProps) {
   const resolvedParams = await Promise.resolve(params);
   const slug = resolvedParams.slug;
 
-  const baseFields = 'id, nome_estabelecimento, whatsapp_notificacao, cor_primaria, logo_url, tipo_site, status_pagamento, google_review_url, tier';
+  const baseFields = 'id, nome_estabelecimento, business_niche, whatsapp_notificacao, cor_primaria, logo_url, tipo_site, status_pagamento, google_review_url, tier';
 
   let query = supabase
     .from('lojistas')
@@ -152,22 +153,57 @@ export default async function TenantPage({ params }: TenantPageProps) {
 
   const anoAtual = new Date().getFullYear();
 
-  // Fotos de alta resolução curadas como fallback temático profissional
-  const isOdonto = lojista.nome_estabelecimento.toLowerCase().includes('odonto') || 
-                  lojista.nome_estabelecimento.toLowerCase().includes('clínica') || 
-                  lojista.nome_estabelecimento.toLowerCase().includes('dent');
+  // Fotos de alta resolução curadas como fallback temático por nicho real
+  const nicheDict = getNicheDictionary(
+    (lojista as { business_niche?: string | null }).business_niche || lojista.nome_estabelecimento
+  );
 
-  const galeriaFotos = isOdonto ? [
-    { url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80', titulo: 'Consultório Moderno' },
-    { url: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80', titulo: 'Biossegurança & Conforto' },
-    { url: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80', titulo: 'Equipamentos de Ponta' },
-    { url: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80', titulo: 'Atendimento Humanizado' },
-  ] : [
-    { url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80', titulo: 'Cortes Clássicos & Modernos' },
-    { url: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80', titulo: 'Barba Terapia com Toalha Quente' },
-    { url: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80', titulo: 'Ambiente Climatizado & Café' },
-    { url: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80', titulo: 'Produtos Profissionais' },
-  ];
+  const GALERIA_POR_NICHO: Record<string, Array<{ url: string; titulo: string }>> = {
+    dentista: [
+      { url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80', titulo: 'Consultório Moderno' },
+      { url: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80', titulo: 'Biossegurança & Conforto' },
+      { url: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80', titulo: 'Equipamentos de Ponta' },
+      { url: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80', titulo: 'Atendimento Humanizado' },
+    ],
+    tatuagem: [
+      { url: 'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=600&q=80', titulo: 'Arte Autoral & Fine Line' },
+      { url: 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=600&q=80', titulo: 'Estúdio Esterilizado' },
+      { url: 'https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=600&q=80', titulo: 'Materiais Descartáveis' },
+      { url: 'https://images.unsplash.com/photo-1590246814883-57c511e76523?auto=format&fit=crop&w=600&q=80', titulo: 'Sessões com Hora Marcada' },
+    ],
+    estetica_beleza: [
+      { url: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80', titulo: 'Protocolos Faciais & Corporais' },
+      { url: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80', titulo: 'Ambiente Acolhedor' },
+      { url: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=600&q=80', titulo: 'Tecnologia Estética' },
+      { url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80', titulo: 'Beleza & Bem-Estar' },
+    ],
+    podologia: [
+      { url: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80', titulo: 'Atendimento Podológico Clínico' },
+      { url: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80', titulo: 'Biossegurança & Esterilização' },
+      { url: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80', titulo: 'Cuidado Especializado' },
+      { url: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80', titulo: 'Conforto ao Paciente' },
+    ],
+    psicologia: [
+      { url: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=600&q=80', titulo: 'Atendimento Presencial e Online' },
+      { url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80', titulo: 'Consultório Reservado' },
+      { url: 'https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=600&q=80', titulo: 'Escuta Ética e Sigilosa' },
+      { url: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=600&q=80', titulo: 'Acolhimento Terapêutico' },
+    ],
+    pet_shop: [
+      { url: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80', titulo: 'Banho & Tosa Especializada' },
+      { url: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80', titulo: 'Cuidado e Bem-Estar Pet' },
+      { url: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80', titulo: 'Produtos Hipoalergênicos' },
+      { url: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=600&q=80', titulo: 'Atendimento sem Estresse' },
+    ],
+    barbearia: [
+      { url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80', titulo: 'Cortes Clássicos & Modernos' },
+      { url: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80', titulo: 'Barba Terapia com Toalha Quente' },
+      { url: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80', titulo: 'Ambiente Climatizado & Café' },
+      { url: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80', titulo: 'Produtos Profissionais' },
+    ],
+  };
+
+  const galeriaFotos = GALERIA_POR_NICHO[nicheDict.nicheKey] || GALERIA_POR_NICHO.estetica_beleza;
 
   return (
     <main 

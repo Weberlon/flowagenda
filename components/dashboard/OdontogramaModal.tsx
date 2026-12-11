@@ -251,12 +251,14 @@ export function OdontogramaModal({
   });
   const [retornoPrevisto, setRetornoPrevisto] = useState('');
   const [exames, setExames] = useState<ExameClinicoItem[]>([]);
+  const [showNovoExame, setShowNovoExame] = useState(false);
   const [novoExameTitulo, setNovoExameTitulo] = useState('');
   const [novoExameLink, setNovoExameLink] = useState('');
   const [novoExameData, setNovoExameData] = useState(() => new Date().toISOString().split('T')[0]);
 
   // Plano / Orçamento
   const [planoTratamento, setPlanoTratamento] = useState<ItemPlanoTratamento[]>([]);
+  const [showNovoPlanoItem, setShowNovoPlanoItem] = useState(false);
   const [novoItemRegiao, setNovoItemRegiao] = useState('');
   const [novoItemProc, setNovoItemProc] = useState('');
   const [novoItemValor, setNovoItemValor] = useState('');
@@ -680,6 +682,9 @@ export function OdontogramaModal({
 
                   {/* Arcadas FDI */}
                   <div className="rounded-2xl border border-[#4C566A]/60 bg-[#242933] p-4 sm:p-6 space-y-6 overflow-x-auto">
+                    <p className="sm:hidden text-[11px] font-medium text-[#88C0D0] text-center">
+                      ← Deslize horizontalmente para visualizar os 32 dentes →
+                    </p>
                     <div>
                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#81A1C1] mb-2 px-2">
                         <span>Quadrante 1 (Sup. Direito)</span>
@@ -942,44 +947,63 @@ export function OdontogramaModal({
                   </div>
 
                   {/* Exames e Radiografias */}
-                  <div className="rounded-2xl border border-[#4C566A]/60 bg-[#3B4252] p-4 space-y-4">
-                    <div className="flex items-center gap-2">
-                      <Paperclip className="w-4 h-4 text-[#88C0D0]" />
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#ECEFF4]">
-                        Exames e Radiografias ({exames.length})
-                      </h3>
+                  <div className="rounded-2xl border border-[#4C566A]/60 bg-[#3B4252] p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Paperclip className="w-4 h-4 text-[#88C0D0]" />
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#ECEFF4]">
+                          Exames e Radiografias ({exames.length})
+                        </h3>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowNovoExame((p) => !p)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#4C566A] bg-[#2E3440] hover:bg-[#434C5E] px-2.5 py-1 text-[11px] font-semibold text-[#ECEFF4] transition"
+                      >
+                        <Plus className="w-3 h-3 text-[#88C0D0]" />
+                        <span>{showNovoExame ? 'Fechar' : 'Novo Exame'}</span>
+                      </button>
                     </div>
 
-                    <form onSubmit={handleAddExame} className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                      <input
-                        type="text"
-                        required
-                        value={novoExameTitulo}
-                        onChange={(e) => setNovoExameTitulo(e.target.value)}
-                        placeholder="Título (ex: Panorâmica, Periapical 36)"
-                        className="sm:col-span-5 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
-                      />
-                      <input
-                        type="text"
-                        value={novoExameLink}
-                        onChange={(e) => setNovoExameLink(e.target.value)}
-                        placeholder="Link ou local do arquivo"
-                        className="sm:col-span-4 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
-                      />
-                      <input
-                        type="date"
-                        value={novoExameData}
-                        onChange={(e) => setNovoExameData(e.target.value)}
-                        className="sm:col-span-2 rounded-xl border border-[#4C566A] bg-[#2E3440] px-2.5 py-2 text-xs text-[#ECEFF4] font-mono focus:border-[#88C0D0] focus:outline-none"
-                      />
-                      <button
-                        type="submit"
-                        className="sm:col-span-1 inline-flex items-center justify-center rounded-xl bg-[#88C0D0] hover:bg-[#88C0D0]/90 text-[#2E3440] font-bold p-2 transition"
-                        title="Adicionar exame"
+                    {showNovoExame && (
+                      <form
+                        onSubmit={(e) => {
+                          handleAddExame(e);
+                          setShowNovoExame(false);
+                        }}
+                        className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1"
                       >
-                        <Plus className="w-4 h-4" />
-                      </button>
-                    </form>
+                        <input
+                          type="text"
+                          required
+                          autoFocus
+                          value={novoExameTitulo}
+                          onChange={(e) => setNovoExameTitulo(e.target.value)}
+                          placeholder="Título (ex: Panorâmica, Periapical 36)"
+                          className="sm:col-span-5 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                        />
+                        <input
+                          type="text"
+                          value={novoExameLink}
+                          onChange={(e) => setNovoExameLink(e.target.value)}
+                          placeholder="Link ou local do arquivo"
+                          className="sm:col-span-4 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                        />
+                        <input
+                          type="date"
+                          value={novoExameData}
+                          onChange={(e) => setNovoExameData(e.target.value)}
+                          className="sm:col-span-2 rounded-xl border border-[#4C566A] bg-[#2E3440] px-2.5 py-2 text-xs text-[#ECEFF4] font-mono focus:border-[#88C0D0] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          className="sm:col-span-1 inline-flex items-center justify-center rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 text-[#242933] font-bold p-2 transition"
+                          title="Adicionar exame"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </form>
+                    )}
 
                     {exames.length === 0 ? (
                       <p className="text-xs text-[#D8DEE9]/60 italic text-center py-2">
@@ -1055,10 +1079,29 @@ export function OdontogramaModal({
                     </div>
                   </div>
 
-                  {/* Formulário Novo Item */}
+                  {/* Botão + Novo Item no Plano */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#D8DEE9]">
+                      Procedimentos do Plano ({planoTratamento.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowNovoPlanoItem((p) => !p)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#4C566A] bg-[#3B4252] hover:bg-[#434C5E] px-3 py-1.5 text-xs font-semibold text-[#ECEFF4] transition"
+                    >
+                      <Plus className="w-3.5 h-3.5 text-[#88C0D0]" />
+                      <span>{showNovoPlanoItem ? 'Fechar formulário' : 'Novo Item no Plano'}</span>
+                    </button>
+                  </div>
+
+                  {/* Formulário Novo Item (Revelação Contextual) */}
+                  {showNovoPlanoItem && (
                   <form
-                    onSubmit={handleAddPlanoItem}
-                    className="rounded-2xl border border-[#4C566A]/60 bg-[#3B4252] p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+                    onSubmit={(e) => {
+                      handleAddPlanoItem(e);
+                      setShowNovoPlanoItem(false);
+                    }}
+                    className="rounded-2xl border border-[#88C0D0]/50 bg-[#3B4252] p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
                   >
                     <div className="sm:col-span-3">
                       <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
@@ -1120,13 +1163,14 @@ export function OdontogramaModal({
                     <div className="sm:col-span-1">
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center rounded-xl bg-[#88C0D0] hover:bg-[#88C0D0]/90 text-[#2E3440] font-bold py-2 transition"
+                        className="w-full inline-flex items-center justify-center rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 text-[#242933] font-bold py-2 transition"
                         title="Adicionar item ao plano"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
                     </div>
                   </form>
+                  )}
 
                   {/* Lista do Plano */}
                   {planoTratamento.length === 0 ? (
@@ -1198,7 +1242,7 @@ export function OdontogramaModal({
               type="button"
               disabled={saving || loading}
               onClick={handleSave}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#88C0D0] hover:bg-[#88C0D0]/90 px-5 py-2.5 text-xs font-bold text-[#2E3440] transition disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-5 py-2.5 text-xs font-bold text-[#242933] transition disabled:opacity-50"
             >
               {saving ? (
                 <>

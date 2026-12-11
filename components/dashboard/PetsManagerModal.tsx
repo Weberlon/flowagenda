@@ -57,6 +57,7 @@ export function PetsManagerModal({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Campos do formulário de criação
+  const [showNovoPet, setShowNovoPet] = useState(false);
   const [nome, setNome] = useState('');
   const [especie, setEspecie] = useState<EspeciePet>('cachorro');
   const [raca, setRaca] = useState('');
@@ -265,10 +266,18 @@ export function PetsManagerModal({
 
           {/* Lista de Pets Cadastrados */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#88C0D0]">
                 Pets Cadastrados ({pets.length})
               </h3>
+              <button
+                type="button"
+                onClick={() => setShowNovoPet((p) => !p)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3.5 py-2 text-xs font-bold text-[#242933] transition cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>{showNovoPet ? 'Fechar' : 'Novo Pet'}</span>
+              </button>
             </div>
 
             {loading ? (
@@ -382,10 +391,14 @@ export function PetsManagerModal({
             )}
           </div>
 
-          {/* Formulário de Novo Pet */}
+          {/* Formulário de Novo Pet (Revelação Contextual) */}
+          {(showNovoPet || (!loading && pets.length === 0)) && (
           <form
-            onSubmit={handleCreatePet}
-            className="rounded-2xl border border-[#4C566A]/60 bg-[#3B4252] p-5 space-y-4"
+            onSubmit={async (e) => {
+              await handleCreatePet(e);
+              setShowNovoPet(false);
+            }}
+            className="rounded-2xl border border-[#88C0D0]/50 bg-[#3B4252] p-5 space-y-4"
           >
             <div className="flex items-center gap-2 border-b border-[#4C566A]/40 pb-2.5">
               <Plus className="w-4 h-4 text-[#88C0D0]" />
@@ -439,7 +452,7 @@ export function PetsManagerModal({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
                   <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
                     Porte
@@ -508,7 +521,7 @@ export function PetsManagerModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#88C0D0] hover:bg-[#88C0D0]/90 px-4 py-2.5 text-xs font-bold text-[#2E3440] transition disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-4 py-2.5 text-xs font-bold text-[#242933] transition disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -524,6 +537,7 @@ export function PetsManagerModal({
               </button>
             </div>
           </form>
+          )}
         </div>
       </div>
     </div>
