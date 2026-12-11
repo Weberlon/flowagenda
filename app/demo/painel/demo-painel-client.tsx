@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,6 +11,7 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
   DollarSign,
   Footprints,
@@ -32,6 +34,7 @@ import {
   DEMO_MODULO_DADOS_INICIAIS,
   DEMO_NICHOS_LISTA,
   obterPresetDemoNicho,
+  resolverNichoDemo,
   type DemoAgendamentoItem,
   type DemoClienteKanban,
   type DemoConfigIa,
@@ -96,7 +99,11 @@ export function DemoPainelClient({
 }: {
   nichoInicial?: DemoNichoId;
 }) {
+  const searchParams = useSearchParams();
+  const nichoUrlRaw = searchParams.get('nicho');
   const [nicho, setNicho] = useState<DemoNichoId>(nichoInicial);
+  const [popoverAberto, setPopoverAberto] = useState(false);
+  const popoverRef = useRef<HTMLDivElement | null>(null);
   const [aba, setAba] = useState<AbaDemoPainel>('agenda');
   const [{ preset, dict }, setDadosAtuais] = useState(() =>
     obterPresetDemoNicho(nichoInicial)
@@ -172,7 +179,7 @@ export function DemoPainelClient({
     }
   }, [nicho]);
 
-  const trocarNicho = (novoNicho: DemoNichoId) => {
+  const trocarNicho = (novoNicho: DemoNichoId, atualizarUrl = true) => {
     const novo = obterPresetDemoNicho(novoNicho);
     setNicho(novoNicho);
     setDadosAtuais(novo);
@@ -182,7 +189,42 @@ export function DemoPainelClient({
     setConfigIa(novo.preset.configIa);
     setModuloClienteAtivo(null);
     setAvisoSimulado(null);
+    setPopoverAberto(false);
+    if (atualizarUrl && typeof window !== 'undefined') {
+      window.history.replaceState(null, '', `/demo/painel?nicho=${novoNicho}`);
+    }
   };
+
+  useEffect(() => {
+    if (!nichoUrlRaw) return;
+    const { nicho: resolvido, foiInformado } = resolverNichoDemo(nichoUrlRaw, nichoInicial);
+    if (foiInformado && resolvido !== nicho) {
+      trocarNicho(resolvido, false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nichoUrlRaw, nichoInicial]);
+
+  useEffect(() => {
+    if (!popoverAberto) return;
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
+        setPopoverAberto(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setPopoverAberto(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [popoverAberto]);
 
   const adicionarServicoDemo = (e: React.FormEvent) => {
     e.preventDefault();
@@ -286,9 +328,9 @@ export function DemoPainelClient({
   const clienteDestaque = clientes[0] ?? null;
 
   return (
-    <div className="min-h-screen bg-[#2E3440] text-[#ECEFF4] font-sans antialiased">
+    <div className="min-h-screen bg-[#2E3440] text-[#ECEFF4] font-sans antialiased overflow-x-hidden">
       {/* Cabeçalho Único Compacto */}
-      <header className="border-b border-[#4C566A] bg-[#242933]">
+      <header className="border-b border-[#4C566A] bg-[#242933] sticky top-0 z-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
@@ -300,13 +342,65 @@ export function DemoPainelClient({
             </Link>
             <BrandLogo variant="sm" showText={false} />
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm font-bold text-[#ECEFF4] truncate">
                   {preset.nomeEstabelecimento}
                 </p>
                 <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#A3BE8C]/40 bg-[#A3BE8C]/12 px-2 py-0.5 text-[10px] font-semibold text-[#A3BE8C] shrink-0">
                   ● Demo em memória
                 </span>
+
+                {/* Seletor Discreto de Nicho com Popover Flutuante */}
+                <div ref={popoverRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setPopoverAberto((prev) => !prev)}
+                    aria-expanded={popoverAberto}
+                    aria-haspopup="menu"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-2.5 py-1 text-[11px] font-semibold text-[#88C0D0] hover:bg-[#434C5E] transition-colors cursor-pointer"
+                  >
+                    <NicheIcon className="h-3 w-3 shrink-0" />
+                    <span className="hidden sm:inline text-[#D8DEE9]/75 font-medium">Nicho:</span>
+                    <span>{preset.rotulo}</span>
+                    <ChevronDown
+                      className={`h-3 w-3 transition-transform ${popoverAberto ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  {popoverAberto && (
+                    <div
+                      role="menu"
+                      aria-label="Selecionar segmento de demonstração"
+                      className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-[#4C566A] bg-[#3B4252] p-2 shadow-2xl"
+                    >
+                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#D8DEE9]/70">
+                        Trocar segmento
+                      </div>
+                      <div className="mt-1 grid grid-cols-2 gap-1.5">
+                        {DEMO_NICHOS_LISTA.map((item) => {
+                          const ativo = nicho === item.id;
+                          const ItemIcon = getNicheIcon(item.id);
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              role="menuitem"
+                              onClick={() => trocarNicho(item.id)}
+                              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                                ativo
+                                  ? 'border border-[#88C0D0] bg-[#2E3440] text-[#88C0D0]'
+                                  : 'border border-transparent bg-[#2E3440]/60 text-[#ECEFF4] hover:bg-[#434C5E]'
+                              }`}
+                            >
+                              <ItemIcon className="h-3.5 w-3.5 shrink-0" />
+                              <span className="truncate">{item.rotulo}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
               <p className="text-[11px] text-[#D8DEE9]/70 truncate">
                 Segmento: {preset.rotulo} • Sem gravação no banco
@@ -343,71 +437,6 @@ export function DemoPainelClient({
       </header>
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-4">
-        {/* Seletor de Nicho Enxuto */}
-        <section className="rounded-xl border border-[#4C566A] bg-[#3B4252] p-3.5 sm:p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h1 className="text-xs sm:text-sm font-bold text-[#ECEFF4]">
-              Escolha o segmento para testar:
-            </h1>
-            <a
-              href={whatsAppComercialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lg:hidden inline-flex items-center gap-1 text-[11px] font-semibold text-[#88C0D0]"
-            >
-              <MessageCircle className="h-3 w-3" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2">
-            {DEMO_NICHOS_LISTA.map((item) => {
-              const ativo = nicho === item.id;
-              const ItemIcon = getNicheIcon(item.id);
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => trocarNicho(item.id)}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer active:scale-[0.98] ${
-                    ativo
-                      ? 'border border-[#88C0D0] bg-[#2E3440] text-[#88C0D0] ring-1 ring-[#88C0D0]/35 shadow-sm'
-                      : 'border border-[#4C566A] bg-[#2E3440]/60 text-[#D8DEE9] hover:border-[#88C0D0]/50 hover:bg-[#434C5E]'
-                  }`}
-                >
-                  <ItemIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{item.rotulo}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="pt-2.5 border-t border-[#4C566A]/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <span className="text-xs text-[#D8DEE9]/80">
-              Ferramenta principal de <strong className="text-[#ECEFF4]">{preset.rotulo}</strong>:
-            </span>
-
-            {atalhoPrincipalNicho.tipo === 'modal' && clienteDestaque ? (
-              <button
-                type="button"
-                onClick={() => setModuloClienteAtivo(clienteDestaque)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] px-4 py-2 text-xs sm:text-sm font-bold text-[#242933] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all cursor-pointer shadow-sm shrink-0"
-              >
-                <NicheIcon className="h-4 w-4" />
-                <span>{atalhoPrincipalNicho.rotulo}</span>
-              </button>
-            ) : (
-              <Link
-                href={`/demo?nicho=${nicho}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] px-4 py-2 text-xs sm:text-sm font-bold text-[#242933] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all shadow-sm shrink-0"
-              >
-                <NicheIcon className="h-4 w-4" />
-                <span>{atalhoPrincipalNicho.rotulo}</span>
-              </Link>
-            )}
-          </div>
-        </section>
-
         {avisoSimulado && (
           <div
             role="status"
@@ -523,6 +552,26 @@ export function DemoPainelClient({
               );
             })}
           </div>
+
+          {/* Ação Destaque do Nicho na Mesma Linha das Abas */}
+          {atalhoPrincipalNicho.tipo === 'modal' && clienteDestaque ? (
+            <button
+              type="button"
+              onClick={() => setModuloClienteAtivo(clienteDestaque)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#A3BE8C] px-3.5 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all cursor-pointer shadow-sm shrink-0"
+            >
+              <NicheIcon className="h-3.5 w-3.5" />
+              <span>{atalhoPrincipalNicho.rotulo}</span>
+            </button>
+          ) : (
+            <Link
+              href={`/demo?nicho=${nicho}`}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#A3BE8C] px-3.5 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all shadow-sm shrink-0"
+            >
+              <NicheIcon className="h-3.5 w-3.5" />
+              <span>{atalhoPrincipalNicho.rotulo}</span>
+            </Link>
+          )}
         </div>
 
         {/* Aba 1: Agenda de Hoje */}

@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { DemoPainelClient } from './demo-painel-client';
-import { DEMO_NICHOS_LISTA, type DemoNichoId } from '@/lib/demo-painel-data';
+import { resolverNichoDemo } from '@/lib/demo-painel-data';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Painel do Lojista (Modo Demo) | FlowAgenda',
@@ -14,10 +17,11 @@ interface DemoPainelPageProps {
 
 export default async function DemoPainelPage({ searchParams }: DemoPainelPageProps) {
   const resolved = await Promise.resolve(searchParams ?? {});
-  const nichoParam = resolved.nicho;
-  const nichoValido = DEMO_NICHOS_LISTA.some((item) => item.id === nichoParam)
-    ? (nichoParam as DemoNichoId)
-    : 'dentista';
+  const { nicho } = resolverNichoDemo(resolved.nicho, 'dentista');
 
-  return <DemoPainelClient nichoInicial={nichoValido} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#2E3440]" />}>
+      <DemoPainelClient nichoInicial={nicho} />
+    </Suspense>
+  );
 }

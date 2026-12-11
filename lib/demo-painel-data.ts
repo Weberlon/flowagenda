@@ -81,6 +81,64 @@ export const DEMO_NICHOS_LISTA: Array<{ id: DemoNichoId; rotulo: string }> = [
   { id: 'estudio_tatuagem', rotulo: 'Tatuagem' },
 ];
 
+const NICHO_ALIASES: Record<string, DemoNichoId> = {
+  barbearia: 'barbearia',
+  barbeiro: 'barbearia',
+  barber: 'barbearia',
+  salao_beleza: 'salao_beleza',
+  salao: 'salao_beleza',
+  salao_de_beleza: 'salao_beleza',
+  cabeleireiro: 'salao_beleza',
+  podologia: 'podologia',
+  podologo: 'podologia',
+  podologa: 'podologia',
+  dentista: 'dentista',
+  odontologia: 'dentista',
+  odonto: 'dentista',
+  clinica_odontologica: 'dentista',
+  clinica_estetica: 'clinica_estetica',
+  estetica: 'clinica_estetica',
+  biomedicina: 'clinica_estetica',
+  sobrancelha: 'clinica_estetica',
+  sobrancelhas: 'clinica_estetica',
+  unhas: 'clinica_estetica',
+  nail: 'clinica_estetica',
+  psicologia: 'psicologia',
+  psicologo: 'psicologia',
+  psicologa: 'psicologia',
+  terapia: 'psicologia',
+  pet_shop: 'pet_shop',
+  pet: 'pet_shop',
+  petshop: 'pet_shop',
+  banho_e_tosa: 'pet_shop',
+  veterinaria: 'pet_shop',
+  estudio_tatuagem: 'estudio_tatuagem',
+  tatuagem: 'estudio_tatuagem',
+  tattoo: 'estudio_tatuagem',
+  tatuador: 'estudio_tatuagem',
+};
+
+export function resolverNichoDemo(
+  rawParam?: string | null,
+  fallback: DemoNichoId = 'barbearia'
+): { nicho: DemoNichoId; foiInformado: boolean } {
+  if (!rawParam || !rawParam.trim()) {
+    return { nicho: fallback, foiInformado: false };
+  }
+  const normalizado = rawParam
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s-]+/g, '_');
+
+  const resolvido = NICHO_ALIASES[normalizado];
+  if (resolvido) {
+    return { nicho: resolvido, foiInformado: true };
+  }
+  return { nicho: fallback, foiInformado: false };
+}
+
 export function obterPresetDemoNicho(nicho: DemoNichoId): {
   preset: DemoNichoPreset;
   dict: NicheDictionary;

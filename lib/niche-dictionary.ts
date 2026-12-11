@@ -195,7 +195,7 @@ export function getNicheDictionary(businessNiche?: string | null): NicheDictiona
   if (
     normalized.includes('dent') ||
     normalized.includes('odonto') ||
-    normalized.includes('clinica') ||
+    (normalized.includes('clinica') && !normalized.includes('estetica')) ||
     normalized.includes('medico') ||
     normalized.includes('saude') ||
     normalized.includes('fisio')
@@ -382,8 +382,8 @@ export function getNicheDictionary(businessNiche?: string | null): NicheDictiona
       nicheKey: 'estetica_beleza',
       clienteSingular: 'Cliente',
       clientePlural: 'Clientes',
-      profissionalSingular: 'Especialista',
-      profissionalPlural: 'Especialistas',
+      profissionalSingular: 'Biomédica / Esteticista',
+      profissionalPlural: 'Biomédicas / Esteticistas',
       agendamentoSingular: 'Sessão',
       agendamentoPlural: 'Sessões',
       visitaSingular: 'sessão',

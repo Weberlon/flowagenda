@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { DemoAgendamentoClient } from './demo-agendamento-client';
-import { DEMO_NICHOS_LISTA, type DemoNichoId } from '@/lib/demo-painel-data';
+import { resolverNichoDemo } from '@/lib/demo-painel-data';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Demonstração ao Vivo | FlowAgenda',
@@ -14,10 +17,11 @@ interface DemoPageProps {
 
 export default async function DemoPage({ searchParams }: DemoPageProps) {
   const resolved = await Promise.resolve(searchParams ?? {});
-  const nichoParam = resolved.nicho;
-  const nichoValido = DEMO_NICHOS_LISTA.some((item) => item.id === nichoParam)
-    ? (nichoParam as DemoNichoId)
-    : 'barbearia';
+  const { nicho, foiInformado } = resolverNichoDemo(resolved.nicho, 'dentista');
 
-  return <DemoAgendamentoClient nichoInicial={nichoValido} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#ECEFF4]" />}>
+      <DemoAgendamentoClient nichoInicial={nicho} modoFocadoInicial={foiInformado} />
+    </Suspense>
+  );
 }

@@ -20,9 +20,9 @@
   - Pipeline progressivo (`lead` → `agendado` → `atendido` → `no_show` → `fidelizado`) com transição automática ao concluir atendimentos.
   - Solicitação idempotente de avaliação no Google Meu Negócio após conclusão (`avaliacao_enviada`, `avaliacao_enviada_at`, `google_review_url`), com **bloqueio ético automático** no nicho `psicologia`.
 - **Roteamento Multi-Tenant e Sites Dedicados:**
-  - `https://www.flowagenda.online` → Landing Page comercial (`/`), Demo Mode (`/demo` e `/demo/painel`) e páginas institucionais de lojistas (`/p/[slug]`).
-  - `app.flowagenda.online` / `/dashboard` → Painel operacional do lojista.
-  - `{slug}.flowagenda.online` / `/loja/[slug]` → Vitrine pública de agendamento com bloqueio de `RESERVED_SLUGS`.
+  - `https://www.flowagenda.online` → Landing Page comercial (`/`), Demo Mode (`/demo` em Modo Claro Nord Snow Storm e `/demo/painel` em Nord Dark) e páginas institucionais de lojistas (`/p/[slug]`).
+  - `app.flowagenda.online` / `/dashboard` → Painel operacional do lojista (Nord Dark).
+  - `{slug}.flowagenda.online` / `/loja/[slug]` → Vitrine pública de agendamento do cliente final em **Modo Claro (Nord Snow Storm)** (`#ECEFF4`, `#FFFFFF`, `#D8DEE9`, `#5E81AC`, `#A3BE8C`, `#2E3440` / `#4C566A`) com bloqueio de `RESERVED_SLUGS`.
   - `/superadmin` → Central executiva com impersonação segura, analytics SaaS, gestão de cobranças Asaas, publicação de sites `/p/[slug]` e painel de manutenção/cortesia.
 
 ---
@@ -43,7 +43,10 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 ## 3. Demo Mode Isolado (`/demo` e `/demo/painel`)
 
 - **Isolamento Absoluto:** Funciona 100% em memória com dados fictícios (`lib/demo-painel-data.ts`), sem nenhuma leitura ou gravação no Supabase de produção e sem nenhum disparo real na Evolution API ou Asaas.
-- **Estética Nord Dark Estrita:** Fundo `#2E3440`, superfícies `#3B4252`, barra de comando `#242933`, hover `#434C5E`, bordas `#4C566A`, texto primário `#ECEFF4`, destaques `#88C0D0`, `#A3BE8C` e `#EBCB8B`, com tipografia tabular (`tabular-nums`) em horários e valores.
+- **Estética e Paridade Visual:**
+  - **Visão do Cliente (`/demo`):** **Modo Claro (Nord Snow Storm)** com fundo `#ECEFF4`, cards `#FFFFFF` (`border-[#D8DEE9]`), hover `#E5E9F0`, seleção `#5E81AC` (`#FFFFFF`), confirmação/PIN `#A3BE8C` (`#2E3440`), alertas `#EBCB8B` / `#D08770`, `tabular-nums` e botões `min-h-[44px]`, em paridade integral com `{slug}.flowagenda.online`.
+  - **Demo Mode Focado por Nicho (`?nicho=`):** Suporta query param `?nicho=` com aliases amigáveis (ex.: `odontologia`/`dentista`, `estetica`, `podologia`, `psicologia`, `pet`/`petshop`, `barbearia`, `salao`, `tatuagem`), sincronizando ícones, vocabulário (`Paciente`/`Procedimento`, `Tutor e Pet`, `Cliente`/`Serviço`) e ocultando a barra de múltiplos nichos quando acessado via link comercial direcionado (exibindo apenas botão discreto `"Trocar segmento"` ou seletor compacto quando acessado sem `?nicho=`).
+  - **Painel do Lojista (`/demo/painel`):** **Nord Dark Estrita** (fundo `#2E3440`, superfícies `#3B4252`, barra de comando `#242933`, hover `#434C5E`, bordas `#4C566A`, texto primário `#ECEFF4`, destaques `#88C0D0`, `#A3BE8C` e `#EBCB8B`, com tipografia tabular `tabular-nums`), utilizando seletor discreto no cabeçalho com **popover flutuante** (`z-50`, grade 2 colunas para os 8 nichos), botão de ação destaque do nicho alinhado na linha das abas principais e rótulos específicos por segmento (ex.: `Biomédica / Esteticista` em Estética).
 - **Módulos Reais Conectados:** Todos os 5 modais especializados (`OdontogramaModal`, `MapaEsteticoModal`, `FichaPodologicaModal`, `ProntuarioPsicoModal` e `PetsManagerModal`) aceitam `demoMode={true}` com dados iniciais realistas (incluindo pontos pré-carregados nas 6 vistas de `MapaEsteticoModal`: Facial, Perfil Lateral, Sobrancelhas, Unhas e Corporal) e salvamento local em memória, além de atalhos 1-clique na barra superior **"Ambiente Interativo de Demonstração"**.
 
 ---

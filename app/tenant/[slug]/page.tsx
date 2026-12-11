@@ -207,7 +207,7 @@ export default async function TenantPage({ params }: TenantPageProps) {
 
   return (
     <main 
-      className="min-h-screen bg-[#242933] text-[#ECEFF4] font-sans flex flex-col justify-between selection:bg-[#88C0D0]/30 selection:text-[#ECEFF4]" 
+      className="min-h-screen bg-[#ECEFF4] text-[#2E3440] font-sans flex flex-col justify-between selection:bg-[#5E81AC]/20 selection:text-[#2E3440] overflow-x-hidden" 
       style={{ 
         '--tenant-primary': corPrimaria,
         '--tenant-secondary': corSecundaria,
@@ -215,27 +215,27 @@ export default async function TenantPage({ params }: TenantPageProps) {
     >
       <div>
         {/* Header Público com Identidade do Lojista */}
-        <header className="w-full bg-[#2E3440]/90 backdrop-blur-md border-b border-[#3B4252] sticky top-0 z-40 shadow-lg">
+        <header className="w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#D8DEE9] sticky top-0 z-40 shadow-sm">
           <div className="mx-auto max-w-5xl px-4 py-3.5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               {lojista.logo_url ? (
                 <img 
                   src={lojista.logo_url} 
                   alt={lojista.nome_estabelecimento} 
-                  className="h-11 w-11 rounded-2xl object-cover bg-[#3B4252] p-0.5 border border-[#4C566A] shadow-md shrink-0" 
+                  className="h-11 w-11 rounded-2xl object-cover bg-[#ECEFF4] p-0.5 border border-[#D8DEE9] shadow-sm shrink-0" 
                 />
               ) : (
-                <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-[#88C0D0] to-[#5E81AC] flex items-center justify-center font-black text-[#242933] text-lg shadow-md shrink-0">
+                <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-[#5E81AC] to-[#81A1C1] flex items-center justify-center font-black text-white text-lg shadow-sm shrink-0">
                   {lojista.nome_estabelecimento.charAt(0)}
                 </div>
               )}
               <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-bold text-white tracking-tight truncate leading-tight">
+                <h1 className="text-base sm:text-lg font-bold text-[#2E3440] tracking-tight truncate leading-tight">
                   {lojista.nome_estabelecimento}
                 </h1>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#A3BE8C] font-semibold">
-                    <span className="h-2 w-2 rounded-full bg-[#A3BE8C] animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#2F6F4E] font-semibold">
+                    <span className="h-2 w-2 rounded-full bg-[#2F6F4E] animate-pulse" />
                     Aberto para Agendamentos
                   </span>
                 </div>
@@ -248,17 +248,17 @@ export default async function TenantPage({ params }: TenantPageProps) {
                   href={`https://wa.me/${lojista.whatsapp_notificacao.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá! Tenho dúvidas sobre agendamentos no ${lojista.nome_estabelecimento}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#242933] hover:bg-[#3B4252] border border-[#434C5E] text-[#ECEFF4] text-xs font-semibold transition"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#E5E9F0] hover:bg-[#D8DEE9] border border-[#D8DEE9] text-[#2E3440] text-xs font-semibold transition"
                   title="Tirar dúvidas no WhatsApp"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#A3BE8C]" />
+                  <MessageCircle className="w-3.5 h-3.5 text-[#2F6F4E]" />
                   <span>WhatsApp</span>
                 </a>
               )}
 
               <a 
                 href="#agendamento"
-                className="rounded-xl bg-[#88C0D0] hover:bg-[#9cd4e4] px-4 py-2 text-xs font-black text-[#242933] shadow-md transition flex items-center gap-1.5 active:scale-95"
+                className="rounded-xl bg-[#5E81AC] hover:bg-[#4C6E96] px-4 py-2 text-xs font-bold text-white shadow-sm transition flex items-center gap-1.5 active:scale-95 min-h-[40px]"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Agendar Horário</span>
@@ -271,24 +271,24 @@ export default async function TenantPage({ params }: TenantPageProps) {
         {lojista.tipo_site === 'institucional_completo' && (
           <div>
             {/* Hero Institucional */}
-            <section className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-b from-[#2E3440] via-[#2E3440]/80 to-[#242933] border-b border-[#3B4252] text-center px-4">
-              <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#88C0D0_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+            <section className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-b from-[#FFFFFF] via-[#ECEFF4] to-[#ECEFF4] border-b border-[#D8DEE9] text-center px-4">
+              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#5E81AC_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
               
               <div className="relative mx-auto max-w-3xl space-y-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#3B4252] border border-[#4C566A] px-3.5 py-1 text-xs font-semibold text-[#88C0D0]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#88C0D0]" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#E5E9F0] border border-[#D8DEE9] px-3.5 py-1 text-xs font-semibold text-[#5E81AC]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#5E81AC]" />
                   Experiência Premium & Conforto
                 </span>
-                <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                <h2 className="text-3xl sm:text-5xl font-black text-[#2E3440] tracking-tight leading-tight">
                   Atendimento profissional com pontualidade garantida
                 </h2>
-                <p className="text-sm sm:text-base text-[#D8DEE9]/80 max-w-xl mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base text-[#4C566A] max-w-xl mx-auto leading-relaxed">
                   Trabalhamos com profissionais experientes, horários agendados sem filas e um ambiente planejado para o seu bem-estar.
                 </p>
                 <div className="pt-3">
                   <a 
                     href="#agendamento"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#88C0D0] hover:bg-[#9cd4e4] px-6 py-3.5 text-xs font-black text-[#242933] shadow-lg transition active:scale-95"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#5E81AC] hover:bg-[#4C6E96] px-6 py-3.5 text-xs font-bold text-white shadow-md transition active:scale-95"
                   >
                     <span>Ver Horários Disponíveis</span>
                     <ChevronRight className="w-4 h-4" />
@@ -298,20 +298,20 @@ export default async function TenantPage({ params }: TenantPageProps) {
             </section>
 
             {/* Prova Social: Google Meu Negócio & Avaliações */}
-            <section className="py-10 border-b border-[#3B4252] bg-[#2E3440]/40">
+            <section className="py-10 border-b border-[#D8DEE9] bg-[#FFFFFF]">
               <div className="mx-auto max-w-5xl px-4 flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#3B4252] border border-[#4C566A] shadow-inner text-2xl font-black text-[#EBCB8B]">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#EBCB8B]/25 border border-[#EBCB8B] shadow-sm text-2xl font-black text-[#2E3440] tabular-nums">
                     5.0
                   </div>
                   <div>
-                    <div className="flex items-center gap-1 text-[#EBCB8B]">
+                    <div className="flex items-center gap-1 text-[#D08770]">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className="w-4 h-4 fill-current" />
                       ))}
                     </div>
-                    <h3 className="text-sm font-bold text-white mt-1">Excelente no Google Meu Negócio</h3>
-                    <p className="text-xs text-[#81A1C1]">Avaliado com satisfação máxima pelos clientes da região</p>
+                    <h3 className="text-sm font-bold text-[#2E3440] mt-1">Excelente no Google Meu Negócio</h3>
+                    <p className="text-xs text-[#4C566A]">Avaliado com satisfação máxima pelos clientes da região</p>
                   </div>
                 </div>
 
@@ -320,9 +320,9 @@ export default async function TenantPage({ params }: TenantPageProps) {
                     href={lojista.google_review_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-xl border border-[#4C566A] bg-[#2E3440] px-4 py-2.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#3B4252] transition shadow-sm shrink-0 flex items-center gap-2"
+                    className="rounded-xl border border-[#D8DEE9] bg-[#E5E9F0] px-4 py-2.5 text-xs font-semibold text-[#2E3440] hover:bg-[#D8DEE9] transition shadow-sm shrink-0 flex items-center gap-2"
                   >
-                    <Star className="w-3.5 h-3.5 text-[#EBCB8B]" />
+                    <Star className="w-3.5 h-3.5 text-[#D08770]" />
                     <span>Ver Avaliações no Google Maps &rarr;</span>
                   </a>
                 )}
@@ -332,19 +332,19 @@ export default async function TenantPage({ params }: TenantPageProps) {
             {/* Galeria de Fotos / Estrutura */}
             <section className="py-14 mx-auto max-w-5xl px-4">
               <div className="text-center max-w-xl mx-auto mb-8 space-y-1.5">
-                <h3 className="text-2xl font-black text-white tracking-tight">Nosso Espaço</h3>
-                <p className="text-xs text-[#81A1C1]">Ambiente climatizado, equipamentos modernos e total foco no seu conforto.</p>
+                <h3 className="text-2xl font-black text-[#2E3440] tracking-tight">Nosso Espaço</h3>
+                <p className="text-xs text-[#4C566A]">Ambiente climatizado, equipamentos modernos e total foco no seu conforto.</p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                 {galeriaFotos.map((item, idx) => (
-                  <div key={idx} className="group relative aspect-4/3 rounded-2xl overflow-hidden shadow-md border border-[#434C5E] bg-[#2E3440]">
+                  <div key={idx} className="group relative aspect-4/3 rounded-2xl overflow-hidden shadow-sm border border-[#D8DEE9] bg-[#FFFFFF]">
                     <img
                       src={item.url}
                       alt={item.titulo}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#242933]/90 via-transparent to-transparent flex items-end p-3">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2E3440]/85 via-transparent to-transparent flex items-end p-3">
                       <span className="text-[11px] font-semibold text-white drop-shadow-sm">{item.titulo}</span>
                     </div>
                   </div>
@@ -357,12 +357,12 @@ export default async function TenantPage({ params }: TenantPageProps) {
         {/* Container Principal do Agendamento */}
         <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12" id="agendamento">
           {isSuspenso ? (
-            <div className="bg-[#2E3440] p-8 sm:p-12 rounded-3xl shadow-xl border border-[#BF616A]/40 text-center space-y-4">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#BF616A]/20 border border-[#BF616A]/40 text-[#BF616A]">
+            <div className="bg-[#FFFFFF] p-8 sm:p-12 rounded-3xl shadow-sm border border-[#D08770]/60 text-center space-y-4">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D08770]/15 border border-[#D08770]/40 text-[#D08770]">
                 <AlertCircle className="w-8 h-8" />
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white">Agendamentos Online Temporariamente Indisponíveis</h2>
-              <p className="text-xs sm:text-sm text-[#D8DEE9]/80 max-w-md mx-auto leading-relaxed">
+              <h2 className="text-xl sm:text-2xl font-black text-[#2E3440]">Agendamentos Online Temporariamente Indisponíveis</h2>
+              <p className="text-xs sm:text-sm text-[#4C566A] max-w-md mx-auto leading-relaxed">
                 O sistema de agendamento online deste estabelecimento está passando por ajustes. Entre em contato diretamente pelo WhatsApp para marcar seu horário.
               </p>
               {lojista.whatsapp_notificacao && (
@@ -371,7 +371,7 @@ export default async function TenantPage({ params }: TenantPageProps) {
                     href={`https://wa.me/${lojista.whatsapp_notificacao.replace(/\D/g, '')}?text=${encodeURIComponent('Olá, gostaria de agendar um horário diretamente pelo WhatsApp.')}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#b0c89a] px-6 py-3 text-xs font-black text-[#242933] transition shadow-md"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#93b379] px-6 py-3 text-xs font-bold text-[#2E3440] transition shadow-sm"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Agendar pelo WhatsApp</span>
@@ -390,15 +390,15 @@ export default async function TenantPage({ params }: TenantPageProps) {
       </div>
 
       {/* Rodapé Dinâmico White Label */}
-      <footer className="w-full border-t border-[#3B4252] bg-[#242933] py-8 mt-12">
-        <div className="mx-auto max-w-5xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#81A1C1]">
+      <footer className="w-full border-t border-[#D8DEE9] bg-[#FFFFFF] py-8 mt-12">
+        <div className="mx-auto max-w-5xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4C566A]">
           <div>
-            &copy; {anoAtual} <strong className="text-white font-semibold">{lojista.nome_estabelecimento}</strong>. Todos os direitos reservados.
+            &copy; {anoAtual} <strong className="text-[#2E3440] font-semibold">{lojista.nome_estabelecimento}</strong>. Todos os direitos reservados.
           </div>
 
           {mostrarBadgePlataforma ? (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2E3440] text-[#D8DEE9] font-medium text-[11px] border border-[#3B4252] shadow-sm">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#88C0D0]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECEFF4] text-[#4C566A] font-medium text-[11px] border border-[#D8DEE9] shadow-sm">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#5E81AC]" />
               <span>Agendamento protegido e verificado via FlowAgenda</span>
             </div>
           ) : null}

@@ -322,16 +322,16 @@ export default function AgendamentoClient({
   const stepNumber = getStepNumber();
 
   return (
-    <div className="w-full max-w-2xl mx-auto rounded-3xl bg-[#2E3440] border border-[#3B4252] p-5 sm:p-8 text-[#ECEFF4] shadow-2xl transition-all">
+    <div className="w-full max-w-2xl mx-auto rounded-3xl bg-[#FFFFFF] border border-[#D8DEE9] p-5 sm:p-8 text-[#2E3440] shadow-sm transition-all">
       {/* STEPPER INDICATOR (APP NATIVO FEEL) */}
       {step !== 'sucesso' && (
-        <div className="mb-6 pb-5 border-b border-[#3B4252]">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-[#81A1C1] mb-2.5">
-            <span className="flex items-center gap-1.5 text-[#88C0D0]">
+        <div className="mb-6 pb-5 border-b border-[#D8DEE9]">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#4C566A] mb-2.5">
+            <span className="flex items-center gap-1.5 text-[#5E81AC]">
               <Sparkles className="w-3.5 h-3.5" />
               Etapa {stepNumber} de 4
             </span>
-            <span className="text-[#ECEFF4] font-medium">
+            <span className="text-[#2E3440] font-semibold">
               {step === 'servico' && '1. Escolha do Serviço'}
               {step === 'profissional' && '2. Escolha do Profissional'}
               {step === 'data_hora' && '3. Data & Horário'}
@@ -340,23 +340,23 @@ export default function AgendamentoClient({
           </div>
           {/* Segmented Progress Bar */}
           <div className="grid grid-cols-4 gap-1.5 h-1.5 w-full">
-            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 1 ? 'bg-[#88C0D0]' : 'bg-[#3B4252]'}`} />
-            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 2 ? 'bg-[#88C0D0]' : 'bg-[#3B4252]'}`} />
-            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 3 ? 'bg-[#88C0D0]' : 'bg-[#3B4252]'}`} />
-            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 4 ? 'bg-[#88C0D0]' : 'bg-[#3B4252]'}`} />
+            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 1 ? 'bg-[#5E81AC]' : 'bg-[#E5E9F0]'}`} />
+            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 2 ? 'bg-[#5E81AC]' : 'bg-[#E5E9F0]'}`} />
+            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 3 ? 'bg-[#5E81AC]' : 'bg-[#E5E9F0]'}`} />
+            <div className={`rounded-full transition-all duration-300 ${stepNumber >= 4 ? 'bg-[#5E81AC]' : 'bg-[#E5E9F0]'}`} />
           </div>
         </div>
       )}
 
       {/* MENSAGEM DE ERRO COM ALERTA VISUAL */}
       {errorMessage && (
-        <div className="mb-6 rounded-2xl bg-[#BF616A]/15 border border-[#BF616A]/50 p-4 text-xs font-medium text-[#ECEFF4] flex items-start gap-3 shadow-lg">
+        <div className="mb-6 rounded-2xl bg-[#D08770]/15 border border-[#D08770]/60 p-4 text-xs font-medium text-[#2E3440] flex items-start gap-3 shadow-sm">
           <AlertCircle className="w-5 h-5 text-[#BF616A] shrink-0 mt-0.5" />
           <span className="flex-1 leading-relaxed">{errorMessage}</span>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-xs text-[#D8DEE9]/70 hover:text-white p-1 rounded-lg hover:bg-[#BF616A]/20 transition"
+            className="text-xs text-[#4C566A] hover:text-[#2E3440] p-1 rounded-lg hover:bg-[#D08770]/20 transition"
           >
             ✕
           </button>
@@ -369,10 +369,10 @@ export default function AgendamentoClient({
       {step === 'servico' && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-2xl font-black text-white tracking-tight">
+            <h2 className="text-2xl font-black text-[#2E3440] tracking-tight">
               Escolha o serviço
             </h2>
-            <p className="text-xs text-[#81A1C1] mt-1">
+            <p className="text-xs text-[#4C566A] mt-1">
               Selecione o procedimento que deseja realizar no {lojista.nome_estabelecimento}.
             </p>
           </div>
@@ -392,37 +392,37 @@ export default function AgendamentoClient({
                     setStep('data_hora');
                   }
                 }}
-                className="text-left rounded-2xl border border-[#434C5E] bg-[#242933] p-4.5 hover:border-[#88C0D0] hover:bg-[#3B4252]/50 active:scale-[0.99] transition-all group flex flex-col justify-between shadow-md"
+                className="text-left rounded-2xl border border-[#D8DEE9] bg-[#FFFFFF] p-4.5 hover:border-[#5E81AC] hover:bg-[#E5E9F0]/60 active:scale-[0.99] transition-all group flex flex-col justify-between shadow-sm"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-bold text-sm text-[#ECEFF4] group-hover:text-[#88C0D0] transition-colors leading-snug">
+                    <h3 className="font-bold text-sm text-[#2E3440] group-hover:text-[#5E81AC] transition-colors leading-snug">
                       {s.nome_servico}
                     </h3>
-                    <span className="text-sm font-black text-[#A3BE8C] font-mono whitespace-nowrap shrink-0">
+                    <span className="text-sm font-black text-[#2F6F4E] font-mono tabular-nums whitespace-nowrap shrink-0">
                       R$ {Number(s.preco).toFixed(2).replace('.', ',')}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 mt-2.5 text-[11px] text-[#81A1C1]">
+                  <div className="flex items-center gap-2 mt-2.5 text-[11px] text-[#4C566A] tabular-nums">
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#88C0D0]" />
+                      <Clock className="w-3 h-3 text-[#5E81AC]" />
                       {s.duracao_minutos} min
                     </span>
                     {s.intervalo_minutos && s.intervalo_minutos > 0 ? (
-                      <span className="text-[#D8DEE9]/50">• +{s.intervalo_minutos}m intervalo</span>
+                      <span className="text-[#4C566A]/70">• +{s.intervalo_minutos}m intervalo</span>
                     ) : null}
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#3B4252]/60 flex items-center justify-between">
+                <div className="mt-4 pt-3 border-t border-[#D8DEE9] flex items-center justify-between">
                   {s.exige_sinal && s.valor_sinal && Number(s.valor_sinal) > 0 ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EBCB8B]/15 text-[#EBCB8B] text-[10px] font-bold border border-[#EBCB8B]/30">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EBCB8B]/30 text-[#2E3440] text-[10px] font-bold border border-[#EBCB8B] tabular-nums">
                       ⭐ Sinal Pix R$ {Number(s.valor_sinal).toFixed(2).replace('.', ',')}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-[#81A1C1] font-medium">Pagamento no local</span>
+                    <span className="text-[10px] text-[#4C566A] font-medium">Pagamento no local</span>
                   )}
-                  <span className="text-xs font-semibold text-[#88C0D0] group-hover:translate-x-0.5 transition-transform flex items-center">
+                  <span className="text-xs font-semibold text-[#5E81AC] group-hover:translate-x-0.5 transition-transform flex items-center">
                     Selecionar &rarr;
                   </span>
                 </div>
@@ -440,18 +440,18 @@ export default function AgendamentoClient({
           <button
             type="button"
             onClick={() => setStep('servico')}
-            className="text-xs font-semibold text-[#81A1C1] hover:text-[#88C0D0] flex items-center gap-1.5 transition-colors"
+            className="text-xs font-semibold text-[#4C566A] hover:text-[#5E81AC] flex items-center gap-1.5 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Trocar de Serviço</span>
           </button>
 
           <div>
-            <h2 className="text-2xl font-black text-white tracking-tight">
+            <h2 className="text-2xl font-black text-[#2E3440] tracking-tight">
               Selecione o profissional
             </h2>
-            <p className="text-xs text-[#81A1C1] mt-1">
-              Serviço: <strong className="text-white">{selectedServico?.nome_servico}</strong> • R$ {Number(selectedServico?.preco).toFixed(2).replace('.', ',')}
+            <p className="text-xs text-[#4C566A] mt-1 tabular-nums">
+              Serviço: <strong className="text-[#2E3440]">{selectedServico?.nome_servico}</strong> • R$ {Number(selectedServico?.preco).toFixed(2).replace('.', ',')}
             </p>
           </div>
 
@@ -464,21 +464,21 @@ export default function AgendamentoClient({
                 setSelectedProfissional(null);
                 setStep('data_hora');
               }}
-              className="text-left rounded-2xl border-2 border-dashed border-[#88C0D0]/60 bg-[#242933] p-4.5 hover:border-[#88C0D0] hover:bg-[#3B4252]/50 active:scale-[0.99] transition-all flex items-center gap-4 sm:col-span-2 group shadow-md"
+              className="text-left rounded-2xl border-2 border-dashed border-[#5E81AC]/60 bg-[#ECEFF4]/70 p-4.5 hover:border-[#5E81AC] hover:bg-[#E5E9F0] active:scale-[0.99] transition-all flex items-center gap-4 sm:col-span-2 group shadow-sm"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#88C0D0]/20 text-[#88C0D0] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform border border-[#88C0D0]/40 shrink-0">
-                <Users className="w-6 h-6 text-[#88C0D0]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#5E81AC]/15 text-[#5E81AC] flex items-center justify-center text-xl font-bold group-hover:scale-105 transition-transform border border-[#5E81AC]/30 shrink-0">
+                <Users className="w-6 h-6 text-[#5E81AC]" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-bold text-sm text-white group-hover:text-[#88C0D0] transition-colors truncate">
+                  <h3 className="font-bold text-sm text-[#2E3440] group-hover:text-[#5E81AC] transition-colors truncate">
                     Qualquer Profissional Disponível
                   </h3>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A3BE8C]/20 text-[#A3BE8C] border border-[#A3BE8C]/40 shrink-0">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A3BE8C]/35 text-[#2E3440] border border-[#A3BE8C] shrink-0">
                     Mais Rápido
                   </span>
                 </div>
-                <p className="text-xs text-[#81A1C1] mt-1 line-clamp-1">
+                <p className="text-xs text-[#4C566A] mt-1 line-clamp-1">
                   Encontre a maior variedade de horários livres com qualquer membro da equipe.
                 </p>
               </div>
@@ -494,29 +494,29 @@ export default function AgendamentoClient({
                   setSelectedProfissional(prof);
                   setStep('data_hora');
                 }}
-                className="text-left rounded-2xl border border-[#434C5E] bg-[#242933] p-4 hover:border-[#88C0D0] hover:bg-[#3B4252]/50 active:scale-[0.99] transition-all flex items-center gap-3.5 group shadow-md"
+                className="text-left rounded-2xl border border-[#D8DEE9] bg-[#FFFFFF] p-4 hover:border-[#5E81AC] hover:bg-[#E5E9F0]/60 active:scale-[0.99] transition-all flex items-center gap-3.5 group shadow-sm"
               >
                 {prof.foto_url ? (
                   <img
                     src={prof.foto_url}
                     alt={prof.nome}
-                    className="w-12 h-12 rounded-2xl object-cover border border-[#4C566A] shrink-0"
+                    className="w-12 h-12 rounded-2xl object-cover border border-[#D8DEE9] shrink-0"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5E81AC] to-[#4C566A] text-white flex items-center justify-center font-bold text-base shadow-inner shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5E81AC] to-[#81A1C1] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
                     {prof.nome.charAt(0)}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <h3 className="font-bold text-sm text-[#ECEFF4] group-hover:text-[#88C0D0] transition-colors truncate">
+                  <h3 className="font-bold text-sm text-[#2E3440] group-hover:text-[#5E81AC] transition-colors truncate">
                     {prof.nome}
                   </h3>
                   {prof.bio ? (
-                    <p className="text-[11px] text-[#81A1C1] line-clamp-1 mt-0.5">
+                    <p className="text-[11px] text-[#4C566A] line-clamp-1 mt-0.5">
                       {prof.bio}
                     </p>
                   ) : (
-                    <p className="text-[11px] text-[#81A1C1]/70 mt-0.5">Especialista</p>
+                    <p className="text-[11px] text-[#4C566A]/80 mt-0.5">Especialista</p>
                   )}
                 </div>
               </button>
@@ -539,7 +539,7 @@ export default function AgendamentoClient({
                 setStep('servico');
               }
             }}
-            className="text-xs font-semibold text-[#81A1C1] hover:text-[#88C0D0] flex items-center gap-1.5 transition-colors"
+            className="text-xs font-semibold text-[#4C566A] hover:text-[#5E81AC] flex items-center gap-1.5 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar</span>
@@ -547,21 +547,21 @@ export default function AgendamentoClient({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-2xl font-black text-white tracking-tight">
+              <h2 className="text-2xl font-black text-[#2E3440] tracking-tight">
                 Escolha o dia e horário
               </h2>
-              <p className="text-xs text-[#81A1C1] mt-1">
+              <p className="text-xs text-[#4C566A] mt-1">
                 {selectedServico?.nome_servico} • {isQualquerProfissional ? 'Qualquer Profissional' : selectedProfissional?.nome}
               </p>
             </div>
-            <div className="text-lg font-black text-[#A3BE8C] font-mono">
+            <div className="text-lg font-black text-[#2F6F4E] font-mono tabular-nums">
               R$ {Number(selectedServico?.preco).toFixed(2).replace('.', ',')}
             </div>
           </div>
 
           {/* Carrossel de Datas Próximas */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-[#81A1C1] mb-2.5 block">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#4C566A] mb-2.5 block">
               Próximos Dias Disponíveis
             </label>
             <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-thin">
@@ -574,12 +574,12 @@ export default function AgendamentoClient({
                     onClick={() => setSelectedDate(d.iso)}
                     className={`shrink-0 flex flex-col items-center justify-center h-21 w-16 rounded-2xl border transition-all ${
                       isSelected
-                        ? 'border-[#88C0D0] bg-[#5E81AC] text-white shadow-lg scale-102'
-                        : 'border-[#434C5E] text-[#D8DEE9] bg-[#242933] hover:bg-[#3B4252] hover:border-[#4C566A]'
+                        ? 'border-[#5E81AC] bg-[#5E81AC] text-white shadow-sm scale-102'
+                        : 'border-[#D8DEE9] text-[#2E3440] bg-[#E5E9F0] hover:bg-[#D8DEE9]'
                     }`}
                   >
                     <span className="text-[10px] font-bold uppercase tracking-wider">{d.diaSemana}</span>
-                    <span className="text-2xl font-black leading-tight my-0.5">{d.diaNumero}</span>
+                    <span className="text-2xl font-black leading-tight my-0.5 tabular-nums">{d.diaNumero}</span>
                     <span className="text-[9px] uppercase opacity-80">{d.mes}</span>
                   </button>
                 );
@@ -589,18 +589,18 @@ export default function AgendamentoClient({
 
           {/* Grade de Horários */}
           <div className="space-y-3 pt-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#81A1C1] block">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#4C566A] block">
               Horários Livres
             </label>
 
             {loadingHorarios && (
-              <div className="py-12 text-center text-xs text-[#88C0D0] animate-pulse rounded-2xl border border-[#3B4252] bg-[#242933]">
+              <div className="py-12 text-center text-xs text-[#5E81AC] font-medium animate-pulse rounded-2xl border border-[#D8DEE9] bg-[#ECEFF4]">
                 Consultando grade de atendimento em tempo real...
               </div>
             )}
 
             {!loadingHorarios && horarios.length === 0 && (
-              <div className="rounded-2xl border border-[#434C5E] bg-[#242933] p-8 text-center text-xs text-[#81A1C1]">
+              <div className="rounded-2xl border border-[#D8DEE9] bg-[#ECEFF4] p-8 text-center text-xs text-[#4C566A]">
                 Não há horários disponíveis para esta data. Por favor, escolha outro dia acima.
               </div>
             )}
@@ -614,10 +614,10 @@ export default function AgendamentoClient({
                       key={slot.inicio}
                       type="button"
                       onClick={() => setSelectedHorario(slot)}
-                      className={`min-h-[46px] py-2.5 px-3 rounded-xl border text-xs font-bold transition-all font-mono active:scale-95 ${
+                      className={`min-h-[44px] py-2.5 px-3 rounded-xl border text-xs font-bold transition-all font-mono tabular-nums active:scale-95 ${
                         isSelected
-                          ? 'border-[#A3BE8C] bg-[#A3BE8C] text-[#242933] shadow-md scale-105 font-black'
-                          : 'border-[#434C5E] bg-[#242933] text-[#ECEFF4] hover:border-[#88C0D0] hover:bg-[#3B4252]'
+                          ? 'border-[#5E81AC] bg-[#5E81AC] text-white shadow-sm font-black'
+                          : 'border-[#D8DEE9] bg-[#E5E9F0] text-[#2E3440] hover:bg-[#D8DEE9] hover:border-[#5E81AC]/50'
                       }`}
                     >
                       {slot.horaFormatada}
@@ -629,18 +629,18 @@ export default function AgendamentoClient({
           </div>
 
           {selectedHorario && (
-            <div className="pt-4 border-t border-[#3B4252] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#242933] p-4 rounded-2xl border">
-              <div className="text-xs text-[#D8DEE9]">
+            <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#ECEFF4] p-4 rounded-2xl border border-[#D8DEE9]">
+              <div className="text-xs text-[#4C566A]">
                 <span>Horário selecionado: </span>
-                <strong className="text-white font-mono text-sm">{selectedHorario.horaFormatada}</strong>
-                <span className="text-[#81A1C1] block text-[11px] mt-0.5">
+                <strong className="text-[#2E3440] font-mono tabular-nums text-sm">{selectedHorario.horaFormatada}</strong>
+                <span className="text-[#4C566A] block text-[11px] mt-0.5 tabular-nums">
                   {selectedDate.split('-').reverse().join('/')}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setStep('identificacao')}
-                className="px-6 py-3 rounded-xl bg-[#88C0D0] hover:bg-[#9cd4e4] text-[#242933] text-xs font-black transition shadow-md flex items-center justify-center gap-1.5 active:scale-95"
+                className="min-h-[44px] px-6 py-3 rounded-xl bg-[#5E81AC] hover:bg-[#4C6E96] text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 active:scale-95"
               >
                 <span>Prosseguir para Dados</span>
                 <ChevronRight className="w-4 h-4" />
@@ -658,49 +658,49 @@ export default function AgendamentoClient({
           <button
             type="button"
             onClick={() => setStep('data_hora')}
-            className="text-xs font-semibold text-[#81A1C1] hover:text-[#88C0D0] flex items-center gap-1.5 transition-colors"
+            className="text-xs font-semibold text-[#4C566A] hover:text-[#5E81AC] flex items-center gap-1.5 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar para Horários</span>
           </button>
 
           <div>
-            <h2 className="text-2xl font-black text-white tracking-tight">
+            <h2 className="text-2xl font-black text-[#2E3440] tracking-tight">
               Seus Dados de Contato
             </h2>
-            <p className="text-xs text-[#81A1C1] mt-1">
+            <p className="text-xs text-[#4C566A] mt-1">
               Informe seu WhatsApp para receber a confirmação e lembretes automáticos.
             </p>
           </div>
 
           {/* Resumo Card */}
-          <div className="p-4.5 rounded-2xl bg-[#242933] border border-[#434C5E] space-y-2.5 text-xs shadow-inner">
-            <div className="flex justify-between items-center text-[#D8DEE9]">
-              <span className="text-[#81A1C1]">Serviço:</span>
-              <strong className="text-white font-semibold">{selectedServico?.nome_servico}</strong>
+          <div className="p-4.5 rounded-2xl bg-[#ECEFF4] border border-[#D8DEE9] space-y-2.5 text-xs">
+            <div className="flex justify-between items-center text-[#2E3440]">
+              <span className="text-[#4C566A]">Serviço:</span>
+              <strong className="text-[#2E3440] font-semibold">{selectedServico?.nome_servico}</strong>
             </div>
-            <div className="flex justify-between items-center text-[#D8DEE9]">
-              <span className="text-[#81A1C1]">Profissional:</span>
-              <strong className="text-white font-semibold">
+            <div className="flex justify-between items-center text-[#2E3440]">
+              <span className="text-[#4C566A]">Profissional:</span>
+              <strong className="text-[#2E3440] font-semibold">
                 {isQualquerProfissional ? 'Qualquer Profissional Disponível' : selectedProfissional?.nome}
               </strong>
             </div>
-            <div className="flex justify-between items-center text-[#D8DEE9]">
-              <span className="text-[#81A1C1]">Data e Horário:</span>
-              <strong className="text-[#88C0D0] font-mono font-bold">
+            <div className="flex justify-between items-center text-[#2E3440]">
+              <span className="text-[#4C566A]">Data e Horário:</span>
+              <strong className="text-[#5E81AC] font-mono tabular-nums font-bold">
                 {selectedDate.split('-').reverse().join('/')} às {selectedHorario?.horaFormatada}
               </strong>
             </div>
-            <div className="flex justify-between items-center text-[#D8DEE9] pt-2.5 border-t border-[#3B4252]">
-              <span className="text-[#81A1C1]">Valor do Serviço:</span>
-              <strong className="text-[#A3BE8C] font-mono text-sm">
+            <div className="flex justify-between items-center text-[#2E3440] pt-2.5 border-t border-[#D8DEE9]">
+              <span className="text-[#4C566A]">Valor do Serviço:</span>
+              <strong className="text-[#2F6F4E] font-mono tabular-nums text-sm">
                 R$ {Number(selectedServico?.preco).toFixed(2).replace('.', ',')}
               </strong>
             </div>
             {selectedServico?.exige_sinal && Number(selectedServico.valor_sinal) > 0 && (
-              <div className="flex justify-between items-center text-[#EBCB8B] font-bold pt-1">
+              <div className="flex justify-between items-center text-[#2E3440] bg-[#EBCB8B]/30 border border-[#EBCB8B] rounded-xl px-3 py-2 font-bold">
                 <span>Sinal Necessário (Pix):</span>
-                <span className="font-mono">
+                <span className="font-mono tabular-nums">
                   R$ {Number(selectedServico.valor_sinal).toFixed(2).replace('.', ',')}
                 </span>
               </div>
@@ -709,11 +709,11 @@ export default function AgendamentoClient({
 
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-[#D8DEE9] block mb-1.5 uppercase tracking-wider">
+              <label className="text-xs font-bold text-[#2E3440] block mb-1.5 uppercase tracking-wider">
                 Seu Nome Completo *
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#81A1C1]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#4C566A]">
                   <User className="w-4 h-4" />
                 </div>
                 <input
@@ -722,17 +722,17 @@ export default function AgendamentoClient({
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
                   placeholder="Ex: Carlos Oliveira"
-                  className="w-full rounded-xl border border-[#4C566A] bg-[#242933] pl-10 pr-3.5 py-3 text-xs text-[#ECEFF4] placeholder-[#81A1C1]/60 focus:outline-none focus:border-[#88C0D0] transition"
+                  className="w-full rounded-xl border border-[#D8DEE9] bg-[#FFFFFF] pl-10 pr-3.5 py-3 text-xs text-[#2E3440] placeholder-[#4C566A]/60 focus:outline-none focus:border-[#5E81AC] focus:ring-2 focus:ring-[#5E81AC]/20 transition"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#D8DEE9] block mb-1.5 uppercase tracking-wider">
+              <label className="text-xs font-bold text-[#2E3440] block mb-1.5 uppercase tracking-wider">
                 WhatsApp com DDD *
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#81A1C1]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#4C566A]">
                   <Phone className="w-4 h-4" />
                 </div>
                 <input
@@ -741,10 +741,10 @@ export default function AgendamentoClient({
                   value={telefone}
                   onChange={(e) => setTelefone(e.target.value.replace(/\D/g, ''))}
                   placeholder="DDD + Celular (ex: 31 99999-8888)"
-                  className="w-full rounded-xl border border-[#4C566A] bg-[#242933] pl-10 pr-3.5 py-3 text-xs text-[#ECEFF4] font-mono placeholder-[#81A1C1]/60 focus:outline-none focus:border-[#88C0D0] transition"
+                  className="w-full rounded-xl border border-[#D8DEE9] bg-[#FFFFFF] pl-10 pr-3.5 py-3 text-xs text-[#2E3440] font-mono tabular-nums placeholder-[#4C566A]/60 focus:outline-none focus:border-[#5E81AC] focus:ring-2 focus:ring-[#5E81AC]/20 transition"
                 />
               </div>
-              <span className="text-[11px] text-[#81A1C1] mt-1.5 block">
+              <span className="text-[11px] text-[#4C566A] mt-1.5 block">
                 {selectedServico?.exige_sinal && Number(selectedServico.valor_sinal) > 0
                   ? 'Você pagará o sinal via Pix na próxima tela para garantir a vaga.'
                   : 'Enviaremos um código PIN de 6 dígitos no seu WhatsApp para confirmar a reserva.'}
@@ -755,7 +755,7 @@ export default function AgendamentoClient({
           <button
             type="submit"
             disabled={isPendingReserve}
-            className="w-full py-4 rounded-2xl bg-[#88C0D0] text-[#242933] font-black text-xs uppercase tracking-wider hover:bg-[#9cd4e4] disabled:opacity-50 transition shadow-xl active:scale-98 flex items-center justify-center gap-2"
+            className="w-full min-h-[48px] py-4 rounded-2xl bg-[#A3BE8C] text-[#2E3440] font-bold text-xs uppercase tracking-wider hover:bg-[#93b379] disabled:opacity-50 transition shadow-sm active:scale-98 flex items-center justify-center gap-2"
           >
             {isPendingReserve ? (
               <span>Processando Trava de Horário...</span>
@@ -773,38 +773,38 @@ export default function AgendamentoClient({
       {/* ==================================================== */}
       {step === 'checkout_pix' && (
         <div className="space-y-6 text-center">
-          <div className="bg-[#EBCB8B]/10 border border-[#EBCB8B]/30 rounded-3xl p-6 space-y-2 shadow-lg">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBCB8B]/20 px-3 py-1 text-xs font-semibold text-[#EBCB8B] border border-[#EBCB8B]/40">
-              <span className="h-2 w-2 rounded-full bg-[#EBCB8B] animate-ping" />
+          <div className="bg-[#EBCB8B]/20 border border-[#EBCB8B] rounded-3xl p-6 space-y-2 shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2E3440] border border-[#D08770]/50">
+              <span className="h-2 w-2 rounded-full bg-[#D08770] animate-ping" />
               Horário Travado no Pix
             </span>
 
-            <h2 className="text-xl font-bold text-white pt-2">
+            <h2 className="text-xl font-bold text-[#2E3440] pt-2">
               Pague o Sinal via Pix para Confirmar
             </h2>
 
-            <p className="text-xs text-[#D8DEE9]">
+            <p className="text-xs text-[#4C566A]">
               Seu horário está bloqueado temporariamente. O pagamento deve ser concluído em:
             </p>
 
-            <div className="text-4xl font-black text-[#EBCB8B] tabular-nums font-mono py-1">
+            <div className="text-4xl font-black text-[#2E3440] tabular-nums font-mono py-1">
               {timeLeft}
             </div>
 
-            <p className="text-xs text-[#81A1C1]">
+            <p className="text-xs text-[#4C566A]">
               Assim que o Pix for compensado, sua reserva será confirmada automaticamente.
             </p>
           </div>
 
           {/* QR Code Pix */}
           {pixQrCode && (
-            <div className="flex flex-col items-center justify-center p-5 bg-white rounded-2xl max-w-xs mx-auto shadow-xl">
+            <div className="flex flex-col items-center justify-center p-5 bg-white border border-[#D8DEE9] rounded-2xl max-w-xs mx-auto shadow-sm">
               <img
                 src={`data:image/png;base64,${pixQrCode}`}
                 alt="QR Code Pix"
                 className="w-48 h-48 object-contain"
               />
-              <span className="text-[11px] text-slate-700 font-bold mt-2">
+              <span className="text-[11px] text-[#4C566A] font-bold mt-2">
                 Abra o app do seu banco e aponte a câmera
               </span>
             </div>
@@ -813,7 +813,7 @@ export default function AgendamentoClient({
           {/* Código Copia e Cola */}
           {pixCopiaECola && (
             <div className="space-y-2 max-w-md mx-auto text-left">
-              <label className="text-xs font-bold text-[#D8DEE9] block text-center uppercase tracking-wider">
+              <label className="text-xs font-bold text-[#2E3440] block text-center uppercase tracking-wider">
                 Ou utilize o Pix Copia e Cola
               </label>
               <div className="flex items-center gap-2">
@@ -821,12 +821,12 @@ export default function AgendamentoClient({
                   type="text"
                   readOnly
                   value={pixCopiaECola}
-                  className="flex-1 px-3.5 py-2.5 bg-[#242933] border border-[#4C566A] rounded-xl text-xs text-[#ECEFF4] font-mono truncate focus:outline-none"
+                  className="flex-1 px-3.5 py-2.5 bg-[#ECEFF4] border border-[#D8DEE9] rounded-xl text-xs text-[#2E3440] font-mono truncate focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleCopiarPix}
-                  className="px-4 py-2.5 bg-[#88C0D0] text-[#242933] text-xs font-black rounded-xl hover:bg-[#9cd4e4] transition whitespace-nowrap flex items-center gap-1.5 active:scale-95"
+                  className="min-h-[42px] px-4 py-2.5 bg-[#5E81AC] text-white text-xs font-bold rounded-xl hover:bg-[#4C6E96] transition whitespace-nowrap flex items-center gap-1.5 active:scale-95"
                 >
                   {copiadoPix ? (
                     <>
@@ -844,8 +844,8 @@ export default function AgendamentoClient({
             </div>
           )}
 
-          <div className="text-xs text-[#88C0D0] animate-pulse flex items-center justify-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#88C0D0] animate-ping" />
+          <div className="text-xs text-[#5E81AC] font-medium animate-pulse flex items-center justify-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#5E81AC] animate-ping" />
             <span>Aguardando compensação do banco... A tela avançará automaticamente.</span>
           </div>
         </div>
@@ -856,31 +856,31 @@ export default function AgendamentoClient({
       {/* ==================================================== */}
       {step === 'lock_pin' && (
         <form onSubmit={handleConfirmarPin} className="space-y-6 text-center">
-          <div className="bg-[#5E81AC]/15 border border-[#5E81AC]/30 rounded-3xl p-6 space-y-2 shadow-lg">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5E81AC]/25 px-3 py-1 text-xs font-semibold text-[#88C0D0] border border-[#88C0D0]/40">
-              <span className="h-2 w-2 rounded-full bg-[#88C0D0] animate-ping" />
+          <div className="bg-[#EBCB8B]/20 border border-[#EBCB8B] rounded-3xl p-6 space-y-2 shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#2E3440] border border-[#D08770]/50">
+              <span className="h-2 w-2 rounded-full bg-[#D08770] animate-ping" />
               Horário Bloqueado Exclusivamente para Você
             </span>
 
-            <h2 className="text-xl font-bold text-white pt-2">
+            <h2 className="text-xl font-bold text-[#2E3440] pt-2">
               Confirme seu Agendamento
             </h2>
 
-            <p className="text-xs text-[#D8DEE9]">
+            <p className="text-xs text-[#4C566A]">
               O horário permanecerá reservado exclusivamente para você durante:
             </p>
 
-            <div className="text-4xl font-black text-[#88C0D0] tabular-nums font-mono py-1">
+            <div className="text-4xl font-black text-[#2E3440] tabular-nums font-mono py-1">
               {timeLeft}
             </div>
 
-            <p className="text-xs text-[#81A1C1]">
+            <p className="text-xs text-[#4C566A]">
               Enviamos um código PIN de 6 dígitos no seu WhatsApp. Digite abaixo para confirmar:
             </p>
           </div>
 
           <div className="space-y-2 max-w-xs mx-auto text-left">
-            <label className="text-xs font-bold text-[#D8DEE9] block text-center uppercase tracking-wider">
+            <label className="text-xs font-bold text-[#2E3440] block text-center uppercase tracking-wider">
               Código PIN de Confirmação
             </label>
             <input
@@ -890,14 +890,14 @@ export default function AgendamentoClient({
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
               placeholder="000000"
-              className="w-full rounded-2xl border border-[#4C566A] bg-[#242933] p-3.5 text-center tracking-widest font-mono font-bold text-2xl text-white focus:border-[#88C0D0] focus:outline-none transition shadow-inner"
+              className="w-full rounded-2xl border border-[#D8DEE9] bg-[#FFFFFF] p-3.5 text-center tracking-widest font-mono tabular-nums font-bold text-2xl text-[#2E3440] focus:border-[#5E81AC] focus:ring-2 focus:ring-[#5E81AC]/20 focus:outline-none transition shadow-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={isPendingPin || pin.length < 6}
-            className="w-full py-4 rounded-2xl bg-[#A3BE8C] hover:bg-[#b0c89a] text-[#242933] text-xs font-black uppercase tracking-wider disabled:opacity-50 transition shadow-xl active:scale-98 flex items-center justify-center gap-2"
+            className="w-full min-h-[48px] py-4 rounded-2xl bg-[#A3BE8C] hover:bg-[#93b379] text-[#2E3440] text-xs font-bold uppercase tracking-wider disabled:opacity-50 transition shadow-sm active:scale-98 flex items-center justify-center gap-2"
           >
             {isPendingPin ? (
               <span>Validando PIN...</span>
@@ -916,47 +916,47 @@ export default function AgendamentoClient({
       {/* ==================================================== */}
       {step === 'sucesso' && (
         <div className="py-6 space-y-6 text-center">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#A3BE8C]/20 border border-[#A3BE8C]/40 text-[#A3BE8C] shadow-2xl animate-in zoom-in-50 duration-300">
-            <CheckCircle2 className="w-10 h-10 text-[#A3BE8C]" />
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#A3BE8C]/25 border border-[#A3BE8C] text-[#2F6F4E] shadow-sm animate-in zoom-in-50 duration-300">
+            <CheckCircle2 className="w-10 h-10 text-[#2F6F4E]" />
           </div>
 
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A3BE8C]/15 text-[#A3BE8C] text-xs font-bold border border-[#A3BE8C]/30">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A3BE8C]/25 text-[#2E3440] text-xs font-bold border border-[#A3BE8C]">
               Reserva 100% Confirmada
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#2E3440] tracking-tight">
               Tudo pronto, {nome.split(' ')[0]}!
             </h2>
-            <p className="text-xs sm:text-sm text-[#81A1C1] max-w-md mx-auto leading-relaxed">
-              Seu agendamento foi registrado com sucesso na agenda do <strong className="text-white">{lojista.nome_estabelecimento}</strong>.
+            <p className="text-xs sm:text-sm text-[#4C566A] max-w-md mx-auto leading-relaxed">
+              Seu agendamento foi registrado com sucesso na agenda do <strong className="text-[#2E3440]">{lojista.nome_estabelecimento}</strong>.
             </p>
           </div>
 
           {/* CARD DE RESUMO DA RESERVA */}
-          <div className="p-5 rounded-2xl bg-[#242933] border border-[#3B4252] text-left space-y-3 text-xs max-w-md mx-auto shadow-lg">
-            <div className="flex justify-between items-center text-[#81A1C1]">
+          <div className="p-5 rounded-2xl bg-[#ECEFF4] border border-[#D8DEE9] text-left space-y-3 text-xs max-w-md mx-auto shadow-sm">
+            <div className="flex justify-between items-center text-[#4C566A]">
               <span>Estabelecimento:</span>
-              <strong className="text-white font-semibold">{lojista.nome_estabelecimento}</strong>
+              <strong className="text-[#2E3440] font-semibold">{lojista.nome_estabelecimento}</strong>
             </div>
-            <div className="flex justify-between items-center text-[#81A1C1]">
+            <div className="flex justify-between items-center text-[#4C566A]">
               <span>Serviço:</span>
-              <strong className="text-[#88C0D0] font-semibold">{selectedServico?.nome_servico}</strong>
+              <strong className="text-[#5E81AC] font-semibold">{selectedServico?.nome_servico}</strong>
             </div>
-            <div className="flex justify-between items-center text-[#81A1C1]">
+            <div className="flex justify-between items-center text-[#4C566A]">
               <span>Profissional:</span>
-              <strong className="text-white font-semibold">
+              <strong className="text-[#2E3440] font-semibold">
                 {isQualquerProfissional ? 'Qualquer Disponível' : selectedProfissional?.nome}
               </strong>
             </div>
-            <div className="flex justify-between items-center text-[#81A1C1]">
+            <div className="flex justify-between items-center text-[#4C566A]">
               <span>Data & Horário:</span>
-              <strong className="text-[#A3BE8C] font-mono text-sm">
+              <strong className="text-[#2F6F4E] font-mono tabular-nums text-sm">
                 {selectedDate.split('-').reverse().join('/')} às {selectedHorario?.horaFormatada}
               </strong>
             </div>
-            <div className="flex justify-between items-center text-[#81A1C1] pt-2.5 border-t border-[#3B4252]">
+            <div className="flex justify-between items-center text-[#4C566A] pt-2.5 border-t border-[#D8DEE9]">
               <span>Valor Total:</span>
-              <strong className="text-white font-mono text-sm">
+              <strong className="text-[#2E3440] font-mono tabular-nums text-sm">
                 R$ {Number(selectedServico?.preco).toFixed(2).replace('.', ',')}
               </strong>
             </div>
@@ -969,11 +969,11 @@ export default function AgendamentoClient({
               href={gerarLinkGoogleCalendar()}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 rounded-xl bg-[#88C0D0] hover:bg-[#9cd4e4] text-[#242933] font-black text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 active:scale-98"
+              className="w-full min-h-[44px] py-3.5 px-4 rounded-xl bg-[#5E81AC] hover:bg-[#4C6E96] text-white font-bold text-xs uppercase tracking-wider transition shadow-sm flex items-center justify-center gap-2 active:scale-98"
             >
               <Calendar className="w-4 h-4" />
               <span>Adicionar ao Google Agenda</span>
-              <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-70" />
+              <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-80" />
             </a>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -983,9 +983,9 @@ export default function AgendamentoClient({
                   href={`https://wa.me/${lojista.whatsapp_notificacao.replace(/\D/g, '')}?text=${encodeURIComponent(`Olá! Acabei de agendar um horário para ${selectedServico?.nome_servico} no dia ${selectedDate.split('-').reverse().join('/')} às ${selectedHorario?.horaFormatada}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3 px-3 rounded-xl bg-[#3B4252] hover:bg-[#434C5E] text-[#ECEFF4] font-bold text-xs transition border border-[#4C566A] flex items-center justify-center gap-1.5"
+                  className="min-h-[44px] py-3 px-3 rounded-xl bg-[#E5E9F0] hover:bg-[#D8DEE9] text-[#2E3440] font-bold text-xs transition border border-[#D8DEE9] flex items-center justify-center gap-1.5"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#A3BE8C]" />
+                  <MessageCircle className="w-4 h-4 text-[#2F6F4E]" />
                   <span>Falar no WhatsApp</span>
                 </a>
               )}
@@ -995,9 +995,9 @@ export default function AgendamentoClient({
                 href={lojista.google_review_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lojista.nome_estabelecimento)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 px-3 rounded-xl bg-[#3B4252] hover:bg-[#434C5E] text-[#ECEFF4] font-bold text-xs transition border border-[#4C566A] flex items-center justify-center gap-1.5"
+                className="min-h-[44px] py-3 px-3 rounded-xl bg-[#E5E9F0] hover:bg-[#D8DEE9] text-[#2E3440] font-bold text-xs transition border border-[#D8DEE9] flex items-center justify-center gap-1.5"
               >
-                <MapPin className="w-4 h-4 text-[#88C0D0]" />
+                <MapPin className="w-4 h-4 text-[#5E81AC]" />
                 <span>Ver Localização</span>
               </a>
             </div>
@@ -1015,7 +1015,7 @@ export default function AgendamentoClient({
                   setErrorMessage(null);
                   setStep('servico');
                 }}
-                className="text-xs font-semibold text-[#81A1C1] hover:text-[#88C0D0] transition underline underline-offset-4"
+                className="text-xs font-semibold text-[#4C566A] hover:text-[#5E81AC] transition underline underline-offset-4"
               >
                 Fazer outro agendamento
               </button>

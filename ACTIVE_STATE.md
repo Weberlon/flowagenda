@@ -21,9 +21,11 @@
   - Suporte a fatura dupla (`setupInvoiceUrl` + `invoiceUrl`) em `components/landing/CheckoutModal.tsx`, preservando redirecionamento direto quando há apenas 1 fatura.
   - Deduplicação persistente em `webhook_eventos_processados` (`instance_name: 'asaas_webhook'`), isolamento de pagamentos `setup_` e proteção integral de `is_founder` em `app/api/webhooks/asaas/route.ts`.
   - Upsells alinhados no checkout: **Profissional Extra (`R$ 20,00/mês`)** e **Módulo Avulso Google Meu Negócio (`R$ 247,00` taxa única nos Tiers 1 e 2)**.
-- **Demo Mode Completo e Isolado (`/demo` e `/demo/painel`):**
+- **Demo Mode Completo e Isolado (`/demo` e `/demo/painel`) + Vitrine Pública (Nord Snow Storm):**
   - `100%` em memória (`lib/demo-painel-data.ts`), zero gravações no Supabase e zero disparos na Evolution API/Asaas.
-  - Visual ERP/CRM **Nord Dark** (`tabular-nums`, atalhos 1-clique na barra superior, CTA WhatsApp `(31) 98413-9736`).
+  - **Modo Claro (Nord Snow Storm)** aplicado exclusivamente na vitrine pública de agendamento (`{slug}.flowagenda.online` / `app/tenant/[slug]`) e na prévia correspondente (`/demo`), com `#ECEFF4`, `#FFFFFF`, `#D8DEE9`, `#5E81AC`, `#A3BE8C`, alertas `#EBCB8B`/`#D08770`, `tabular-nums` e alvos `min-h-[44px]`.
+  - **Demo Mode Focado por Nicho (`?nicho=`):** Resolução com aliases amigáveis (`resolverNichoDemo`), ícones e vocabulário dedicados por segmento, modo exclusivo em `/demo` sem barra de 8 botões quando `?nicho=` está presente, e seletor discreto com **popover flutuante Nord Dark** (grade 2 colunas) no cabeçalho de `/demo/painel` com CTA principal do nicho alinhado às abas.
+  - Visual ERP/CRM **Nord Dark** mantido intacto no `/dashboard`, `/demo/painel` e landing page comercial (`/`), com CTA WhatsApp `(31) 98413-9736`.
   - Todos os **8 nichos** disponíveis (`barbearia`, `salao_beleza`, `podologia`, `dentista`, `clinica_estetica`, `psicologia`, `pet_shop`, `estudio_tatuagem`).
   - Todos os **5 modais reais** conectados com `demoMode={true}`: `OdontogramaModal`, `MapaEsteticoModal`, `FichaPodologicaModal`, `ProntuarioPsicoModal` e `PetsManagerModal`.
   - **5 abas completas:** `Agenda de Hoje`, `CRM & Kanban`, `Módulo do Nicho`, `Serviços & Durações` (`[15, 30, 45, 60]` min) e `Secretária IA & Config` (com bloqueio ético de avaliação Google para `psicologia`).
