@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { createClient } from '@/utils/supabase/server';
+import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import {
   normalizarSlugSite,
   validarSiteBlueprint,
@@ -197,6 +198,7 @@ export default async function PaginaPublicaLojista({
           '--site-texto': bp.corTexto,
           backgroundColor: bp.corFundo,
           color: bp.corTexto,
+          fontFamily: OPCAO2_TOKENS.typography.sans,
         } as React.CSSProperties
       }
     >
@@ -222,7 +224,12 @@ export default async function PaginaPublicaLojista({
               </div>
             )}
             <div className="min-w-0">
-              <p className="font-bold text-sm sm:text-base truncate">{bp.nome}</p>
+              <p
+                className="font-bold text-sm sm:text-base truncate"
+                style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+              >
+                {bp.nome}
+              </p>
               <p className="text-[11px] opacity-75 truncate">{bp.nicho}</p>
             </div>
           </div>

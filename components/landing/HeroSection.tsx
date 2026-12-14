@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Eye, ShieldCheck, CheckCircle2, Star, Lock } from 'lucide-react';
 import HeroInteractiveMockup from './HeroInteractiveMockup';
+import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import { CONTACT_CONFIG } from '@/config/contact';
 
 interface HeroSectionProps {
@@ -94,13 +95,14 @@ export default function HeroSection({
 
             {/* Headline Principal */}
             <motion.h1 
-              className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight text-[#ECEFF4] leading-[1.12]"
+              className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-[#ECEFF4] leading-[1.12]"
+              style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
               A Secretária IA que lota sua agenda no WhatsApp.{' '}
-              <span className="bg-gradient-to-r from-[#ECEFF4] via-[#88C0D0] to-[#A3BE8C] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#FCE9D8] via-[#F4D3B8] to-[#88C0D0] bg-clip-text text-transparent">
                 24h por dia, sem você largar o atendimento.
               </span>
             </motion.h1>
@@ -126,7 +128,7 @@ export default function HeroSection({
                 href="#planos"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-full bg-[#88C0D0] px-8 py-4 text-xs sm:text-sm font-black text-[#242933] shadow-xl shadow-[#88C0D0]/25 hover:bg-[#88C0D0]/90 transition-colors text-center cursor-pointer"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-full border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] px-8 py-4 text-xs sm:text-sm font-bold text-[#2E3440] shadow-xl shadow-[#FCE9D8]/15 hover:brightness-[0.98] transition-all text-center cursor-pointer whitespace-nowrap"
               >
                 <span>Quero Lotar Minha Agenda</span>
                 <ArrowRight className="h-4 w-4" />

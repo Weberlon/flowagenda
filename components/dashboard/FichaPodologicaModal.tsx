@@ -359,16 +359,19 @@ export function FichaPodologicaModal({
       aria-modal="true"
       aria-label={`Ficha Podológica de ${clienteNome}`}
     >
-      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-[#4C566A] bg-[#2E3440] text-[#ECEFF4] shadow-2xl overflow-hidden">
+      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-[#D99B72]/45 bg-gradient-to-b from-[#2E3440] to-[#262C37] text-[#ECEFF4] shadow-2xl overflow-hidden">
         {/* Cabeçalho */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#4C566A] bg-[#3B4252] px-6 py-4">
+        <div className="flex items-center justify-between gap-4 border-b border-[#D99B72]/30 bg-[#3B4252] px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2E3440] border border-[#4C566A] text-[#88C0D0]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FCE9D8]/15 border border-[#D99B72]/40 text-[#F4D3B8]">
               <Footprints className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold truncate">
+                <h2
+                  className="text-base sm:text-lg font-bold truncate"
+                  style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                >
                   Ficha Podológica — {clienteNome}
                 </h2>
                 {anamnese.peDiabetico && (

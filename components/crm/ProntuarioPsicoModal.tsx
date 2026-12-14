@@ -215,15 +215,18 @@ export function ProntuarioPsicoModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-      <div className="w-full max-w-4xl rounded-2xl border border-[#4C566A] bg-[#2E3440] text-[#ECEFF4] shadow-2xl overflow-hidden my-auto">
+      <div className="w-full max-w-4xl rounded-2xl border border-[#D99B72]/45 bg-gradient-to-b from-[#2E3440] to-[#262C37] text-[#ECEFF4] shadow-2xl overflow-hidden my-auto">
         {/* Cabeçalho com Aviso de Sigilo */}
-        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#4C566A]/60 bg-[#3B4252]">
+        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#D99B72]/30 bg-[#3B4252]">
           <div className="flex items-start gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[#B48EAD]/20 border border-[#B48EAD]/40 flex items-center justify-center text-[#B48EAD] shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#FCE9D8]/15 border border-[#D99B72]/40 flex items-center justify-center text-[#F4D3B8] shrink-0">
               <Brain className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#ECEFF4]">
+              <h2
+                className="text-base sm:text-lg font-bold text-[#ECEFF4]"
+                style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+              >
                 Prontuário de Evolução Psicológica — {clienteNome}
               </h2>
               <div className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[#2E3440] border border-[#4C566A] px-2.5 py-0.5 text-[10px] font-semibold text-[#88C0D0]">

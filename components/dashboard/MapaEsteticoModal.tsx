@@ -664,15 +664,18 @@ export function MapaEsteticoModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
-      <div className="w-full max-w-[1220px] rounded-2xl border border-[#4C566A] bg-[#242933] text-[#ECEFF4] shadow-2xl overflow-hidden my-auto">
+      <div className="w-full max-w-[1220px] rounded-2xl border border-[#D99B72]/45 bg-gradient-to-b from-[#2E3440] to-[#262C37] text-[#ECEFF4] shadow-2xl overflow-hidden my-auto">
         {/* Top Bar estilo FlowAgenda */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-[#4C566A]/80 bg-[#242933] gap-3">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[#D99B72]/30 bg-[#3B4252] gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="h-8 w-8 rounded-lg bg-[#88C0D0]/20 border border-[#88C0D0]/40 flex items-center justify-center text-[#88C0D0] shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-[#FCE9D8]/15 border border-[#D99B72]/40 flex items-center justify-center text-[#F4D3B8] shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-[#ECEFF4] truncate">
+              <div
+                className="text-xs sm:text-sm font-bold text-[#ECEFF4] truncate"
+                style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+              >
                 FlowAgenda • {abaAtual.subtitulo}
               </div>
               <div className="text-[11px] text-[#D8DEE9]/65 truncate">

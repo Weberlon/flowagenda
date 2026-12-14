@@ -21,6 +21,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
+import { OPCAO2_CLASSES, OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import {
   DEMO_NICHOS_LISTA,
   obterImagemNichoDemo,
@@ -213,7 +214,10 @@ export function DemoAgendamentoClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#ECEFF4] text-[#2E3440] font-sans overflow-x-hidden scroll-smooth">
+    <div
+      className="min-h-screen bg-[#ECEFF4] text-[#2E3440] font-sans overflow-x-hidden scroll-smooth"
+      style={{ fontFamily: OPCAO2_TOKENS.typography.sans }}
+    >
       {/* Cabeçalho Limpo e Editorial */}
       <header className="sticky top-0 z-40 border-b border-[#D8DEE9] bg-[#FFFFFF]/95 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -382,7 +386,10 @@ export function DemoAgendamentoClient({
               {preset.rotulo} • Agenda Online
             </p>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.02em] text-[#2E3440] leading-[1.12]">
+            <h1
+              className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.02em] text-[#2E3440] leading-[1.12]"
+              style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+            >
               Atendimento com hora marcada e confirmação imediata.
             </h1>
 
@@ -398,11 +405,11 @@ export function DemoAgendamentoClient({
                   setLogoCoachmarkAberto(false);
                   rolarPara('agendar');
                 }}
-                className="min-h-[48px] inline-flex items-center justify-center rounded-xl border border-[#96431C] bg-[#C25E2E] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#A84E23] active:scale-[0.99] transition-all shadow-sm"
+                className={OPCAO2_CLASSES.peachCtaLg}
               >
                 Agende Aqui Seu Horário &rarr;
               </a>
-              <span className="text-xs font-medium text-[#4C566A]">
+              <span className="text-xs font-medium text-[#4C566A] whitespace-nowrap">
                 Confirmação por PIN no WhatsApp
               </span>
             </div>

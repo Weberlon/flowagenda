@@ -9,6 +9,7 @@ import FaqAccordion from '@/components/landing/FaqAccordion';
 import FinalCta from '@/components/landing/FinalCta';
 import Footer from '@/components/landing/Footer';
 import { BrandLogo } from '@/components/BrandLogo';
+import { OPCAO2_CLASSES, OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import { CONTACT_CONFIG } from '@/config/contact';
 import { createClient } from '@/utils/supabase/server';
 import { ShieldCheck, Check } from 'lucide-react';
@@ -61,7 +62,10 @@ export default async function AppPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#242933] text-[#ECEFF4] font-sans selection:bg-[#88C0D0] selection:text-[#242933] overflow-x-clip">
+    <div
+      className={`min-h-screen font-sans selection:bg-[#FCE9D8] selection:text-[#2E3440] overflow-x-clip ${OPCAO2_CLASSES.darkPageShell}`}
+      style={{ fontFamily: OPCAO2_TOKENS.typography.sans }}
+    >
       
       {/* 1. Header / Navbar Moderna com Glassmorphism Nord */}
       <header className="sticky top-0 z-50 w-full border-b border-[#3B4252]/80 bg-[#242933]/90 backdrop-blur-xl">

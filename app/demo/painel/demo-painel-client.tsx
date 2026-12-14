@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { getFlowAgendaWhatsAppUrl } from '@/lib/brand-contact';
+import { OPCAO2_CLASSES, OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import {
   DEMO_MODULO_DADOS_INICIAIS,
   DEMO_NICHOS_LISTA,
@@ -63,12 +64,16 @@ import type { Pet } from '@/types/niche';
 
 type AbaDemoPainel = 'agenda' | 'kanban' | 'especialidade';
 
-const COLUNAS_KANBAN: Array<{ id: DemoClienteKanban['etapa']; cor: string }> = [
-  { id: 'lead', cor: '#88C0D0' },
-  { id: 'agendado', cor: '#EBCB8B' },
-  { id: 'atendido', cor: '#A3BE8C' },
-  { id: 'no_show', cor: '#BF616A' },
-  { id: 'fidelizado', cor: '#88C0D0' },
+const COLUNAS_KANBAN_4: Array<{
+  id: DemoClienteKanban['etapa'];
+  titulo: string;
+  cor: string;
+  etapas: DemoClienteKanban['etapa'][];
+}> = [
+  { id: 'lead', titulo: '1. Novo Lead', cor: '#88C0D0', etapas: ['lead'] },
+  { id: 'agendado', titulo: '2. Qualificado IA', cor: '#EBCB8B', etapas: ['agendado'] },
+  { id: 'atendido', titulo: '3. Agendado', cor: '#A3BE8C', etapas: ['atendido'] },
+  { id: 'fidelizado', titulo: '4. Pós-Atendimento', cor: '#88C0D0', etapas: ['fidelizado', 'no_show'] },
 ];
 
 function formatBRL(valor: number): string {
@@ -106,6 +111,7 @@ export function DemoPainelClient({
   const [popoverAberto, setPopoverAberto] = useState(false);
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const [aba, setAba] = useState<AbaDemoPainel>('agenda');
+  const [catalogoAberto, setCatalogoAberto] = useState<boolean>(false);
   const [guiaAberto, setGuiaAberto] = useState<boolean>(true);
   const [passoGuia, setPassoGuia] = useState<number>(0);
   const [{ preset, dict }, setDadosAtuais] = useState(() =>
@@ -395,7 +401,10 @@ export function DemoPainelClient({
   const clienteDestaque = clientes[0] ?? null;
 
   return (
-    <div className="min-h-screen bg-[#2E3440] text-[#ECEFF4] font-sans antialiased overflow-x-hidden">
+    <div
+      className={`min-h-screen overflow-x-hidden ${OPCAO2_CLASSES.darkPageShell}`}
+      style={{ fontFamily: OPCAO2_TOKENS.typography.sans }}
+    >
       {/* Cabeçalho Único Compacto */}
       <header className="border-b border-[#4C566A] bg-[#242933] sticky top-0 z-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
@@ -410,7 +419,10 @@ export function DemoPainelClient({
             <BrandLogo variant="sm" showText={false} />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-bold text-[#ECEFF4] truncate">
+                <p
+                  className="text-sm sm:text-base font-bold text-[#ECEFF4] truncate"
+                  style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                >
                   {preset.nomeEstabelecimento}
                 </p>
                 <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-[#A3BE8C]/40 bg-[#A3BE8C]/12 px-2 py-0.5 text-[10px] font-semibold text-[#A3BE8C] shrink-0">
@@ -483,7 +495,7 @@ export function DemoPainelClient({
                   setGuiaAberto(true);
                   irParaPassoGuia(0);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-2.5 py-1.5 text-[11px] font-semibold text-[#88C0D0] hover:bg-[#434C5E] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D99B72]/50 bg-[#3B4252] px-2.5 py-1.5 text-[11px] font-semibold text-[#FCE9D8] hover:bg-[#434C5E] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Guia (4 passos)</span>
               </button>
@@ -492,21 +504,21 @@ export function DemoPainelClient({
               href={whatsAppComercialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors whitespace-nowrap"
             >
               <MessageCircle className="h-3.5 w-3.5 text-[#88C0D0]" />
               <span>(31) 98413-9736</span>
             </a>
             <Link
               href={`/demo?nicho=${nicho}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#3B4252] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] transition-colors whitespace-nowrap"
             >
               <span className="sm:hidden">Visão PIN</span>
               <span className="hidden sm:inline">Visão do Cliente (PIN)</span>
             </Link>
             <Link
               href="/#planos"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#A3BE8C] px-3 sm:px-3.5 py-1.5 text-xs font-bold text-[#242933] hover:bg-[#A3BE8C]/90 transition-colors"
+              className={OPCAO2_CLASSES.peachCta}
             >
               <span>Ativar Plano</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -515,7 +527,7 @@ export function DemoPainelClient({
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+      <main className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-4 ${guiaAberto ? 'pb-48 sm:pb-12' : 'pb-10'}`}>
         {avisoSimulado && (
           <div
             role="status"
@@ -577,73 +589,94 @@ export function DemoPainelClient({
           </div>
         </section>
 
-        {/* Navegação em 3 Abas Numeradas */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#4C566A] pb-3">
-          <div className="flex flex-wrap gap-2">
+        {/* Hero Navigation de 3 Cards Flutuantes Retangulares */}
+        <nav aria-label="Navegação principal do painel" className="space-y-2.5">
+          <div className="flex md:grid md:grid-cols-3 gap-3.5 overflow-x-auto md:overflow-visible pb-1.5 md:pb-0 snap-x snap-mandatory">
             {[
               {
-                id: 'agenda',
-                label: '1. Agenda & Atendimentos',
+                id: 'agenda' as AbaDemoPainel,
+                pilar: 'PILAR 01 • OPERAÇÃO',
+                titulo: '1. Agenda & Atendimentos',
+                micro: `${agendamentos.length} horários hoje • ${agendamentos.filter((a) => a.status === 'confirmado').length} reservas PIN`,
                 icon: Calendar,
               },
               {
-                id: 'kanban',
-                label: '2. CRM Kanban Automático',
+                id: 'kanban' as AbaDemoPainel,
+                pilar: 'PILAR 02 • FUNIL IA',
+                titulo: '2. CRM Kanban Automático',
+                micro: `${clientes.length} leads ativos • 4 etapas`,
                 icon: Users,
               },
               {
-                id: 'especialidade',
-                label: `3. Módulo ${preset.rotulo} & Config`,
+                id: 'especialidade' as AbaDemoPainel,
+                pilar: 'PILAR 03 • PRONTUÁRIO',
+                titulo: `3. Módulo ${preset.rotulo} & Config`,
+                micro: `${servicos.length} serviços • ficha & IA`,
                 icon: NicheIcon,
               },
-            ].map((item) => {
-              const Icon = item.icon;
-              const ativa = aba === item.id;
+            ].map((card) => {
+              const Icon = card.icon;
+              const ativa = aba === card.id;
               return (
                 <button
-                  key={item.id}
+                  key={card.id}
                   type="button"
-                  onClick={() => setAba(item.id as AbaDemoPainel)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  onClick={() => setAba(card.id)}
+                  className={`relative overflow-hidden text-left rounded-xl border min-h-[82px] px-4 py-3 flex flex-col justify-between transition-all cursor-pointer shrink-0 min-w-[268px] md:min-w-0 snap-start ${
                     ativa
-                      ? 'border border-[#88C0D0] bg-[#3B4252] text-[#88C0D0]'
-                      : 'border border-[#4C566A] bg-[#2E3440] text-[#D8DEE9] hover:bg-[#434C5E]'
+                      ? 'bg-[#3B4252] border-[#88C0D0] -translate-y-0.5 shadow-[0_12px_24px_-8px_rgba(0,0,0,0.55)]'
+                      : 'bg-[#272D38] border-[#434C5E] hover:bg-[#323946] hover:border-[#4C566A]'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{item.label}</span>
+                  {ativa && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FCE9D8] via-[#D99B72] to-[#88C0D0]"
+                    />
+                  )}
+                  <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                    <span
+                      className={`text-[10px] font-bold tracking-[0.14em] uppercase ${
+                        ativa ? 'text-[#88C0D0]' : 'text-[#D8DEE9]/60'
+                      }`}
+                    >
+                      {card.pilar}
+                    </span>
+                    <Icon
+                      className={`h-3.5 w-3.5 shrink-0 ${
+                        ativa ? 'text-[#88C0D0]' : 'text-[#D8DEE9]/55'
+                      }`}
+                    />
+                  </div>
+                  <p
+                    className={`text-sm font-bold whitespace-nowrap truncate mt-0.5 ${
+                      ativa ? 'text-[#ECEFF4]' : 'text-[#D8DEE9]/85'
+                    }`}
+                  >
+                    {card.titulo}
+                  </p>
+                  <p
+                    className={`text-[11px] font-medium tabular-nums whitespace-nowrap mt-1 ${
+                      ativa ? 'text-[#A3BE8C]' : 'text-[#D8DEE9]/55'
+                    }`}
+                  >
+                    {card.micro}
+                  </p>
                 </button>
               );
             })}
           </div>
-
-          {/* Ação Destaque do Nicho na Mesma Linha das Abas */}
-          {atalhoPrincipalNicho.tipo === 'modal' && clienteDestaque ? (
-            <button
-              type="button"
-              onClick={() => setModuloClienteAtivo(clienteDestaque)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#A3BE8C] px-3.5 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all cursor-pointer shadow-sm shrink-0"
-            >
-              <NicheIcon className="h-3.5 w-3.5" />
-              <span>{atalhoPrincipalNicho.rotulo}</span>
-            </button>
-          ) : (
-            <Link
-              href={`/demo?nicho=${nicho}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#A3BE8C] px-3.5 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 active:scale-[0.99] transition-all shadow-sm shrink-0"
-            >
-              <NicheIcon className="h-3.5 w-3.5" />
-              <span>{atalhoPrincipalNicho.rotulo}</span>
-            </Link>
-          )}
-        </div>
+        </nav>
 
         {/* Aba 1: Agenda de Hoje */}
         {aba === 'agenda' && (
           <section className="rounded-xl border border-[#4C566A] bg-[#3B4252] overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-4 border-b border-[#4C566A]">
               <div>
-                <h2 className="text-sm font-bold text-[#ECEFF4]">
+                <h2
+                  className="text-base sm:text-lg font-bold text-[#ECEFF4]"
+                  style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                >
                   Agenda de Hoje — {dict.agendamentoPlural}
                 </h2>
                 <p className="text-xs text-[#D8DEE9]/75 mt-0.5">
@@ -666,7 +699,7 @@ export function DemoPainelClient({
                 return (
                   <div
                     key={ag.id}
-                    className="rounded-2xl border border-[#DFD2BA] bg-[#F3EAD8] px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm"
+                    className={OPCAO2_CLASSES.agendaRow}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0">
                       <span className="font-mono tabular-nums text-xs font-extrabold text-[#2E3440] bg-[#88C0D0] rounded-xl px-3 py-1.5 border-t border-white/75 border-b border-[#5E81AC]/50 shadow-[0_2px_6px_rgba(46,52,64,0.18)] self-start sm:self-auto shrink-0">
@@ -713,9 +746,9 @@ export function DemoPainelClient({
                         <button
                           type="button"
                           onClick={() => setModuloClienteAtivo(clienteRelacionado)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#4C566A] bg-[#2E3440] px-3 py-1.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#3B4252] transition-colors cursor-pointer shadow-sm"
+                          className={OPCAO2_CLASSES.darkButton}
                         >
-                          <NicheIcon className="h-3.5 w-3.5 text-[#88C0D0]" />
+                          <NicheIcon className="h-3.5 w-3.5 text-[#F4D3B8]" />
                           <span>{atalhoPrincipalNicho.rotulo}</span>
                         </button>
                       )}
@@ -743,46 +776,60 @@ export function DemoPainelClient({
           </section>
         )}
 
-        {/* Aba 2: CRM & Kanban */}
+        {/* Aba 2: CRM Kanban Automático (4 Colunas Unificadas em Degradê Pêssego/Areia) */}
         {aba === 'kanban' && (
-          <section className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
-            {COLUNAS_KANBAN.map((col) => {
-              const lista = totalClientesPorEtapa[col.id] || [];
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {COLUNAS_KANBAN_4.map((col, colIdx) => {
+              const lista = col.etapas.flatMap(
+                (etapa) => totalClientesPorEtapa[etapa] || []
+              );
+              const proximaCol = COLUNAS_KANBAN_4[colIdx + 1];
               return (
                 <div
                   key={col.id}
-                  className="rounded-xl border border-[#4C566A] bg-[#3B4252] p-3 space-y-3"
+                  className={OPCAO2_CLASSES.kanbanColumn}
                 >
-                  <div className="flex items-center justify-between border-b border-[#4C566A] pb-2">
-                    <h2 className="text-xs font-bold" style={{ color: col.cor }}>
-                      {dict.etapasKanban[col.id]}
-                    </h2>
-                    <span className="rounded-md border border-[#4C566A] bg-[#2E3440] px-2 py-0.5 font-mono tabular-nums text-[11px] font-bold text-[#ECEFF4]">
+                  <div className="flex items-center justify-between border-b border-[#DFD2BA] pb-2.5">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="h-2.5 w-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: col.cor }}
+                      />
+                      <h2 className="text-xs font-bold text-[#2E3440] whitespace-nowrap truncate">
+                        {col.titulo}
+                      </h2>
+                    </div>
+                    <span className="rounded-md border border-[#DFD2BA] bg-[#FFFDF9] px-2 py-0.5 font-mono tabular-nums text-[11px] font-bold text-[#2E3440] shrink-0">
                       {lista.length}
                     </span>
                   </div>
 
                   <div className="space-y-2.5">
                     {lista.length === 0 ? (
-                      <p className="text-xs text-[#D8DEE9]/55 py-4 text-center">
+                      <p className="text-xs text-[#4C566A] py-4 text-center">
                         Nenhum card nesta etapa
                       </p>
                     ) : (
                       lista.map((c) => (
                         <div
                           key={c.id}
-                          className="rounded-lg border border-[#4C566A] bg-[#2E3440] p-3 space-y-2"
+                          className={OPCAO2_CLASSES.kanbanCard}
                         >
-                          <div>
-                            <h3 className="text-xs font-bold text-[#ECEFF4]">
-                              {c.nome}
-                            </h3>
-                            <p className="text-[11px] font-mono tabular-nums text-[#D8DEE9]/65">
-                              {c.telefone}
-                            </p>
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <h3 className="text-xs font-bold text-[#2E3440] truncate">
+                                {c.nome}
+                              </h3>
+                              <p className="text-[11px] font-mono tabular-nums text-[#4C566A]">
+                                {c.telefone}
+                              </p>
+                            </div>
+                            <span className="rounded border border-[#D99B72]/50 bg-[#FCE9D8] px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-[#2E3440] whitespace-nowrap shrink-0">
+                              {c.visitas}x
+                            </span>
                           </div>
 
-                          <p className="text-xs text-[#D8DEE9]/85 leading-snug">
+                          <p className="text-xs text-[#3B4252] leading-snug">
                             {c.detalheNicho}
                           </p>
 
@@ -790,39 +837,54 @@ export function DemoPainelClient({
                             {c.tags.map((t) => (
                               <span
                                 key={t}
-                                className="rounded border border-[#4C566A] bg-[#3B4252] px-1.5 py-0.5 text-[10px] font-medium text-[#88C0D0]"
+                                className="rounded border border-[#DFD2BA] bg-[#FBF2E8] px-1.5 py-0.5 text-[10px] font-semibold text-[#4C566A] whitespace-nowrap"
                               >
                                 {t}
                               </span>
                             ))}
                           </div>
 
-                          <select
-                            aria-label={`Mover ${c.nome} de etapa`}
-                            value={c.etapa}
-                            onChange={(e) =>
-                              moverEtapaKanbanDemo(
-                                c.id,
-                                e.target.value as DemoClienteKanban['etapa']
-                              )
-                            }
-                            className="w-full rounded-md border border-[#4C566A] bg-[#3B4252] px-2 py-1.5 text-xs text-[#ECEFF4]"
-                          >
-                            {COLUNAS_KANBAN.map((opt) => (
-                              <option key={opt.id} value={opt.id}>
-                                {dict.etapasKanban[opt.id]}
-                              </option>
-                            ))}
-                          </select>
+                          <div className="flex items-center gap-1.5">
+                            <select
+                              aria-label={`Mover ${c.nome} de etapa`}
+                              value={c.etapa}
+                              onChange={(e) =>
+                                moverEtapaKanbanDemo(
+                                  c.id,
+                                  e.target.value as DemoClienteKanban['etapa']
+                                )
+                              }
+                              className="flex-1 min-w-0 rounded-md border border-[#DFD2BA] bg-[#FFFFFF] px-2 py-1.5 text-[11px] font-medium text-[#2E3440]"
+                            >
+                              {COLUNAS_KANBAN_4.map((opt) => (
+                                <option key={opt.id} value={opt.id}>
+                                  {opt.titulo}
+                                </option>
+                              ))}
+                            </select>
+
+                            {proximaCol && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  moverEtapaKanbanDemo(c.id, proximaCol.id)
+                                }
+                                title={`Avançar para ${proximaCol.titulo}`}
+                                className="rounded-md border border-[#4C566A] bg-[#2E3440] px-2.5 py-1.5 text-[11px] font-semibold text-[#ECEFF4] hover:bg-[#3B4252] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                              >
+                                Avançar &rarr;
+                              </button>
+                            )}
+                          </div>
 
                           {atalhoPrincipalNicho.tipo === 'modal' && (
                             <button
                               type="button"
                               onClick={() => setModuloClienteAtivo(c)}
-                              className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-[#4C566A] bg-[#3B4252] px-2.5 py-1.5 text-xs font-semibold text-[#88C0D0] hover:bg-[#434C5E] transition-colors cursor-pointer"
+                              className={`w-full ${OPCAO2_CLASSES.peachCta}`}
                             >
                               <NicheIcon className="h-3.5 w-3.5" />
-                              <span>{atalhoPrincipalNicho.rotulo}</span>
+                              <span className="truncate">{atalhoPrincipalNicho.rotulo}</span>
                             </button>
                           )}
                         </div>
@@ -835,20 +897,23 @@ export function DemoPainelClient({
           </section>
         )}
 
-        {/* Aba 3: Módulo Especializado do Nicho, Serviços & Secretária IA */}
+        {/* Aba 3: Módulo Especializado do Nicho, Serviços & Secretária IA (Opção 2) */}
         {aba === 'especialidade' && (
           <div className="space-y-5">
-            <section className="rounded-xl border border-[#4C566A] bg-[#3B4252] p-5 sm:p-6 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4C566A] pb-4">
-                <div className="space-y-1">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#4C566A] bg-[#2E3440] px-2.5 py-0.5 text-[11px] font-semibold text-[#88C0D0]">
-                    <NicheIcon className="h-3.5 w-3.5" />
+            <section className="rounded-2xl border border-[#DFD2BA] bg-gradient-to-b from-[#FBF2E8] to-[#F3EAD8] p-5 sm:p-6 space-y-5 shadow-sm text-[#2E3440]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DFD2BA] pb-4">
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B72]/60 bg-[#FCE9D8] px-3 py-0.5 text-[11px] font-bold text-[#2E3440] whitespace-nowrap">
+                    <NicheIcon className="h-3.5 w-3.5 text-[#B45309]" />
                     <span>{dict.historicoLabel}</span>
                   </span>
-                  <h2 className="text-base sm:text-lg font-bold text-[#ECEFF4]">
+                  <h2
+                    className="text-base sm:text-xl font-bold text-[#2E3440]"
+                    style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+                  >
                     {preset.destaqueEspecialidade.titulo}
                   </h2>
-                  <p className="text-xs text-[#D8DEE9]/80">
+                  <p className="text-xs text-[#4C566A]">
                     {preset.destaqueEspecialidade.subtitulo}
                   </p>
                 </div>
@@ -857,9 +922,9 @@ export function DemoPainelClient({
                   <button
                     type="button"
                     onClick={() => setModuloClienteAtivo(clienteDestaque)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#A3BE8C] px-4 py-2.5 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors cursor-pointer shrink-0"
+                    className={OPCAO2_CLASSES.darkButton}
                   >
-                    <NicheIcon className="h-4 w-4" />
+                    <NicheIcon className="h-4 w-4 text-[#F4D3B8]" />
                     <span>
                       {atalhoPrincipalNicho.rotulo} ({clienteDestaque.nome})
                     </span>
@@ -867,28 +932,28 @@ export function DemoPainelClient({
                 ) : (
                   <Link
                     href={`/demo?nicho=${nicho}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#A3BE8C] px-4 py-2.5 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors shrink-0"
+                    className={OPCAO2_CLASSES.darkButton}
                   >
-                    <Scissors className="h-4 w-4" />
+                    <Scissors className="h-4 w-4 text-[#F4D3B8]" />
                     <span>Testar Fluxo com PIN</span>
                   </Link>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 {preset.destaqueEspecialidade.itens.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-lg border border-[#4C566A] bg-[#2E3440] p-4 space-y-1.5"
+                    className="rounded-xl border border-[#E5D5C3] bg-[#FFFDF9] p-4 space-y-1.5 shadow-sm"
                   >
-                    <h3 className="text-xs font-bold text-[#ECEFF4]">{item.label}</h3>
+                    <h3 className="text-xs font-bold text-[#2E3440]">{item.label}</h3>
                     <p
-                      className={`text-xs font-medium ${
+                      className={`text-xs font-semibold ${
                         item.status === 'alerta'
-                          ? 'text-[#EBCB8B]'
+                          ? 'text-[#B45309]'
                           : item.status === 'destaque'
-                          ? 'text-[#88C0D0]'
-                          : 'text-[#A3BE8C]'
+                          ? 'text-[#3B628F]'
+                          : 'text-[#2F6F4E]'
                       }`}
                     >
                       {item.valor}
@@ -898,23 +963,42 @@ export function DemoPainelClient({
               </div>
             </section>
 
-            {/* Serviços & Durações */}
-            <section className="rounded-xl border border-[#4C566A] bg-[#3B4252] p-5 sm:p-6 space-y-5">
-            <div className="border-b border-[#4C566A] pb-4">
-              <h2 className="text-base font-bold text-[#ECEFF4]">
-                Catálogo de Serviços — {preset.rotulo}
-              </h2>
-              <p className="text-xs text-[#D8DEE9]/80 mt-0.5">
-                Durações padronizadas em 15, 30, 45 ou 60 minutos + intervalo de preparo entre atendimentos.
-              </p>
-            </div>
+            {/* Catálogo de Serviços Recolhível */}
+            <section className="rounded-2xl border border-[#DFD2BA] bg-gradient-to-b from-[#FBF2E8] to-[#F3EAD8] overflow-hidden shadow-sm text-[#2E3440]">
+              <button
+                type="button"
+                onClick={() => setCatalogoAberto((prev) => !prev)}
+                aria-expanded={catalogoAberto}
+                className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FCE9D8]/50 transition-colors cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <h2
+                    className="text-sm sm:text-base font-bold text-[#2E3440]"
+                    style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+                  >
+                    Catálogo de Serviços — {preset.rotulo} ({servicos.length})
+                  </h2>
+                  <p className="text-xs text-[#4C566A] mt-0.5">
+                    Durações padronizadas em 15, 30, 45 ou 60 minutos + intervalo de preparo.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B72]/60 bg-[#FFFDF9] px-3 py-1.5 text-xs font-bold text-[#2E3440] whitespace-nowrap shrink-0 shadow-sm">
+                  <span>{catalogoAberto ? 'Recolher' : 'Expandir'}</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform ${catalogoAberto ? 'rotate-180' : ''}`}
+                  />
+                </span>
+              </button>
+
+              {catalogoAberto && (
+                <div className="p-5 sm:p-6 pt-3 space-y-5 border-t border-[#DFD2BA]">
 
             <form
               onSubmit={adicionarServicoDemo}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 rounded-lg border border-[#4C566A] bg-[#2E3440] p-4"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 rounded-xl border border-[#E5D5C3] bg-[#FFFDF9] p-4 shadow-sm"
             >
               <div className="lg:col-span-2 space-y-1">
-                <label className="block text-[11px] font-semibold text-[#D8DEE9]">
+                <label className="block text-[11px] font-bold text-[#2E3440]">
                   Nome do Serviço
                 </label>
                 <input
@@ -922,12 +1006,12 @@ export function DemoPainelClient({
                   value={novoServicoNome}
                   onChange={(e) => setNovoServicoNome(e.target.value)}
                   placeholder="Ex.: Retorno Preventivo"
-                  className="w-full rounded-md border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs text-[#ECEFF4] placeholder:text-[#D8DEE9]/40"
+                  className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#2E3440] placeholder:text-[#4C566A]/55 focus:outline-none focus:border-[#C25E2E]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-[#D8DEE9]">
+                <label className="block text-[11px] font-bold text-[#2E3440]">
                   Duração (min)
                 </label>
                 <select
@@ -936,7 +1020,7 @@ export function DemoPainelClient({
                   onChange={(e) =>
                     setNovoServicoDuracao(Number(e.target.value) as 15 | 30 | 45 | 60)
                   }
-                  className="w-full rounded-md border border-[#4C566A] bg-[#3B4252] px-3 py-1.5 text-xs text-[#ECEFF4]"
+                  className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#2E3440] focus:outline-none focus:border-[#C25E2E]"
                 >
                   <option value={15}>15 minutos</option>
                   <option value={30}>30 minutos</option>
@@ -946,7 +1030,7 @@ export function DemoPainelClient({
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-[#D8DEE9]">
+                <label className="block text-[11px] font-bold text-[#2E3440]">
                   Preço (R$) e Buffer
                 </label>
                 <div className="flex gap-2">
@@ -957,7 +1041,7 @@ export function DemoPainelClient({
                     value={novoServicoPreco}
                     onChange={(e) => setNovoServicoPreco(e.target.value)}
                     aria-label="Preço em reais"
-                    className="w-full rounded-md border border-[#4C566A] bg-[#3B4252] px-2.5 py-1.5 text-xs tabular-nums text-[#ECEFF4]"
+                    className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs tabular-nums text-[#2E3440] focus:outline-none focus:border-[#C25E2E]"
                   />
                   <input
                     type="number"
@@ -968,7 +1052,7 @@ export function DemoPainelClient({
                     onChange={(e) => setNovoServicoIntervalo(Number(e.target.value))}
                     aria-label="Intervalo em minutos"
                     title="Intervalo de preparo (min)"
-                    className="w-16 rounded-md border border-[#4C566A] bg-[#3B4252] px-2 py-1.5 text-xs tabular-nums text-[#ECEFF4]"
+                    className="w-16 rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2 py-1.5 text-xs tabular-nums text-[#2E3440] focus:outline-none focus:border-[#C25E2E]"
                   />
                 </div>
               </div>
@@ -976,7 +1060,7 @@ export function DemoPainelClient({
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-md bg-[#A3BE8C] px-3 py-1.5 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors cursor-pointer"
+                  className={`w-full ${OPCAO2_CLASSES.peachCta}`}
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Adicionar na Simulação</span>
@@ -984,17 +1068,17 @@ export function DemoPainelClient({
               </div>
             </form>
 
-            <div className="divide-y divide-[#4C566A] rounded-lg border border-[#4C566A] bg-[#2E3440] overflow-hidden">
+            <div className="divide-y divide-[#E5D5C3] rounded-xl border border-[#E5D5C3] bg-[#FFFDF9] overflow-hidden shadow-sm">
               {servicos.map((srv) => (
                 <div
                   key={srv.id}
-                  className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#434C5E]/40 transition-colors"
+                  className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FBF2E8]/60 transition-colors"
                 >
                   <div className="space-y-0.5">
-                    <h3 className="text-xs font-bold text-[#ECEFF4]">{srv.nome}</h3>
-                    <p className="text-[11px] text-[#D8DEE9]/75 tabular-nums">
+                    <h3 className="text-xs font-bold text-[#2E3440]">{srv.nome}</h3>
+                    <p className="text-[11px] text-[#4C566A] tabular-nums">
                       Duração: {srv.duracaoMinutos} min • Intervalo: {srv.intervaloMinutos} min • Valor:{' '}
-                      <span className="font-mono font-semibold text-[#A3BE8C]">
+                      <span className="font-mono font-bold text-[#2F6F4E]">
                         {formatBRL(srv.preco)}
                       </span>
                     </p>
@@ -1003,10 +1087,10 @@ export function DemoPainelClient({
                   <button
                     type="button"
                     onClick={() => alternarServicoDemo(srv.id)}
-                    className={`self-start sm:self-auto rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`self-start sm:self-auto rounded-full border px-3 py-1 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                       srv.ativo
-                        ? 'border-[#A3BE8C]/40 bg-[#3B4252] text-[#A3BE8C]'
-                        : 'border-[#4C566A] bg-[#3B4252] text-[#D8DEE9]/60'
+                        ? 'border-[#D99B72] bg-[#FCE9D8] text-[#2E3440]'
+                        : 'border-[#D8DEE9] bg-[#ECEFF4] text-[#4C566A]'
                     }`}
                   >
                     {srv.ativo ? 'Ativo na Vitrine' : 'Pausado'}
@@ -1014,23 +1098,28 @@ export function DemoPainelClient({
                 </div>
               ))}
             </div>
+                </div>
+              )}
             </section>
 
             {/* Secretária IA 24/7 & Configurações */}
             <section
               id="config-ia-demo"
-              className="rounded-xl border border-[#4C566A] bg-[#3B4252] p-5 sm:p-6 space-y-5 scroll-mt-20"
+              className="rounded-2xl border border-[#DFD2BA] bg-gradient-to-b from-[#FBF2E8] to-[#F3EAD8] p-5 sm:p-6 space-y-5 scroll-mt-20 shadow-sm text-[#2E3440]"
             >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#4C566A] pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DFD2BA] pb-4">
               <div>
-                <h2 className="text-base font-bold text-[#ECEFF4]">
-                  Secretária Virtual 24/7 & Reputação Google
+                <h2
+                  className="text-base sm:text-lg font-bold text-[#2E3440]"
+                  style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+                >
+                  Secretária Virtual 24/7 &amp; Reputação Google
                 </h2>
-                <p className="text-xs text-[#D8DEE9]/80 mt-0.5">
+                <p className="text-xs text-[#4C566A] mt-0.5">
                   Personalize o nome da assistente no WhatsApp e a base de conhecimento do seu negócio.
                 </p>
               </div>
-              <span className="self-start sm:self-auto rounded-md border border-[#4C566A] bg-[#2E3440] px-2.5 py-1 text-[11px] font-medium text-[#88C0D0]">
+              <span className="self-start sm:self-auto rounded-full border border-[#D99B72]/60 bg-[#FFFDF9] px-3 py-1 text-[11px] font-bold text-[#2E3440] whitespace-nowrap">
                 Simulação local em memória
               </span>
             </div>
@@ -1038,7 +1127,7 @@ export function DemoPainelClient({
             <form onSubmit={salvarConfigIaDemo} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-[#ECEFF4]">
+                  <label className="block text-xs font-bold text-[#2E3440]">
                     Nome da Assistente Virtual (WhatsApp)
                   </label>
                   <input
@@ -1047,12 +1136,12 @@ export function DemoPainelClient({
                     onChange={(e) =>
                       setConfigIa((prev) => ({ ...prev, nomeAssistente: e.target.value }))
                     }
-                    className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4]"
+                    className="w-full rounded-xl border border-[#DFD2BA] bg-[#FFFDF9] px-3 py-2 text-xs text-[#2E3440] focus:outline-none focus:border-[#C25E2E]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-[#ECEFF4]">
+                  <label className="block text-xs font-bold text-[#2E3440]">
                     Horário de Funcionamento Exibido
                   </label>
                   <input
@@ -1064,13 +1153,13 @@ export function DemoPainelClient({
                         horarioAtendimento: e.target.value,
                       }))
                     }
-                    className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4]"
+                    className="w-full rounded-xl border border-[#DFD2BA] bg-[#FFFDF9] px-3 py-2 text-xs text-[#2E3440] focus:outline-none focus:border-[#C25E2E]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#ECEFF4]">
+                <label className="block text-xs font-bold text-[#2E3440]">
                   Base de Conhecimento do Negócio (Regras, Endereço e Formas de Pagamento)
                 </label>
                 <textarea
@@ -1079,16 +1168,16 @@ export function DemoPainelClient({
                   onChange={(e) =>
                     setConfigIa((prev) => ({ ...prev, baseConhecimento: e.target.value }))
                   }
-                  className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4]"
+                  className="w-full rounded-xl border border-[#DFD2BA] bg-[#FFFDF9] px-3 py-2 text-xs text-[#2E3440] focus:outline-none focus:border-[#C25E2E]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#ECEFF4]">
+                <label className="block text-xs font-bold text-[#2E3440]">
                   Link de Avaliação no Google Meu Negócio
                 </label>
                 {nicho === 'psicologia' ? (
-                  <div className="flex items-center gap-2 rounded-lg border border-[#EBCB8B]/40 bg-[#2E3440] px-3 py-2.5 text-xs text-[#EBCB8B]">
+                  <div className="flex items-center gap-2 rounded-xl border border-[#D99B72] bg-[#FFFDF9] px-3 py-2.5 text-xs font-medium text-[#B45309]">
                     <Lock className="h-4 w-4 shrink-0" />
                     <span>
                       Bloqueado automaticamente no nicho Psicologia para preservação do sigilo profissional (CRP / LGPD).
@@ -1105,7 +1194,7 @@ export function DemoPainelClient({
                       }))
                     }
                     placeholder="https://g.page/r/..."
-                    className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4]"
+                    className="w-full rounded-xl border border-[#DFD2BA] bg-[#FFFDF9] px-3 py-2 text-xs text-[#2E3440] focus:outline-none focus:border-[#C25E2E]"
                   />
                 )}
               </div>
@@ -1113,7 +1202,7 @@ export function DemoPainelClient({
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#A3BE8C] px-4 py-2 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors cursor-pointer"
+                  className={OPCAO2_CLASSES.peachCta}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>Salvar Configurações (Modo Demo)</span>
@@ -1250,7 +1339,7 @@ export function DemoPainelClient({
       {guiaAberto && PASSOS_GUIA[passoGuia] && (
         <aside
           aria-label="Guia interativo em 4 passos"
-          className="fixed bottom-4 right-4 z-40 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#4C566A] bg-[#3B4252] p-4 text-[#ECEFF4] shadow-2xl space-y-3"
+          className="fixed bottom-3 inset-x-3 sm:inset-x-auto sm:bottom-4 sm:right-4 z-40 sm:w-80 rounded-2xl border border-[#88C0D0]/60 bg-[#3B4252] p-4 text-[#ECEFF4] shadow-[0_18px_36px_-10px_rgba(0,0,0,0.65)] space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#88C0D0] tabular-nums">
@@ -1311,7 +1400,7 @@ export function DemoPainelClient({
                 <button
                   type="button"
                   onClick={() => irParaPassoGuia(passoGuia + 1)}
-                  className="rounded-lg bg-[#A3BE8C] px-3 py-1.5 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors cursor-pointer"
+                  className={OPCAO2_CLASSES.peachCta}
                 >
                   Próximo
                 </button>
@@ -1319,7 +1408,7 @@ export function DemoPainelClient({
                 <button
                   type="button"
                   onClick={() => setGuiaAberto(false)}
-                  className="rounded-lg bg-[#A3BE8C] px-3 py-1.5 text-xs font-bold text-[#2E3440] hover:bg-[#A3BE8C]/90 transition-colors cursor-pointer"
+                  className={OPCAO2_CLASSES.peachCta}
                 >
                   Concluir
                 </button>

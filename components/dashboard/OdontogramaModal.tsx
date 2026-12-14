@@ -530,16 +530,19 @@ export function OdontogramaModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
-      <div className="w-full max-w-5xl rounded-2xl border border-[#4C566A] bg-[#2E3440] text-[#ECEFF4] shadow-2xl overflow-hidden my-auto">
+      <div className="w-full max-w-5xl rounded-2xl border border-[#D99B72]/45 bg-gradient-to-b from-[#2E3440] to-[#262C37] text-[#ECEFF4] shadow-2xl overflow-hidden my-auto">
         {/* Cabeçalho */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#4C566A]/60 bg-[#3B4252]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#D99B72]/30 bg-[#3B4252]">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[#88C0D0]/15 border border-[#88C0D0]/30 flex items-center justify-center text-[#88C0D0]">
+            <div className="h-10 w-10 rounded-xl bg-[#FCE9D8]/15 border border-[#D99B72]/40 flex items-center justify-center text-[#F4D3B8]">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-[#ECEFF4]">
+                <h2
+                  className="text-base sm:text-lg font-bold text-[#ECEFF4]"
+                  style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                >
                   Prontuário Odontológico — {clienteNome}
                 </h2>
                 {anamnese.alertaCritico && (
