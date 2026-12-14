@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, HelpCircle } from 'lucide-react';
+import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 
 interface FaqItem {
   question: string;
@@ -55,15 +56,18 @@ export default function FaqAccordion() {
   };
 
   return (
-    <section id="faq" className="py-20 sm:py-28 bg-[#242933] border-t border-[#3B4252]/60 overflow-hidden">
+    <section id="faq" className="py-20 sm:py-28 bg-transparent border-t border-[#D99B72]/20 overflow-hidden">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Cabeçalho */}
         <div className="text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#88C0D0]/10 text-[#88C0D0] text-xs font-bold border border-[#88C0D0]/30">
-            <HelpCircle className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FCE9D8]/10 text-[#FCE9D8] text-xs font-bold border border-[#D99B72]/40">
+            <HelpCircle className="h-3.5 w-3.5 text-[#F4D3B8]" />
             Transparência Total
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#ECEFF4] tracking-tight">
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#ECEFF4] tracking-tight"
+            style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+          >
             Perguntas Frequentes
           </h2>
           <p className="text-sm sm:text-base text-[#D8DEE9]/80 max-w-xl mx-auto">
@@ -79,7 +83,7 @@ export default function FaqAccordion() {
             return (
               <div
                 key={faq.question}
-                className="overflow-hidden rounded-2xl border border-[#3B4252] bg-[#2E3440] transition-colors"
+                className="overflow-hidden rounded-2xl border border-[#4C566A]/70 bg-gradient-to-b from-[#323946] to-[#2A303C] transition-colors hover:border-[#D99B72]/45"
               >
                 <button
                   type="button"
@@ -91,8 +95,10 @@ export default function FaqAccordion() {
                     {faq.question}
                   </span>
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#242933] text-[#88C0D0] border border-[#3B4252] transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 bg-[#88C0D0] text-[#242933]' : ''
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 ${
+                      isOpen
+                        ? 'rotate-180 bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] text-[#2E3440] border-[#D99B72]'
+                        : 'bg-[#2E3440] text-[#FCE9D8] border-[#4C566A]'
                     }`}
                   >
                     <ChevronDown className="h-4 w-4" />

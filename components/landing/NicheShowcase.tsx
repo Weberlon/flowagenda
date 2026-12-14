@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import { Scissors, Sparkles, HeartPulse, Stethoscope, Dog, PenTool, CheckCircle2, Footprints } from 'lucide-react';
 
 interface NicheItem {
@@ -115,13 +116,16 @@ export default function NicheShowcase() {
   const [activeNiche, setActiveNiche] = useState<NicheItem>(niches[0]);
 
   return (
-    <section id="nichos" className="py-16 sm:py-24 bg-[#2E3440] border-t border-[#3B4252]/60 overflow-x-clip">
+    <section id="nichos" className="py-16 sm:py-24 bg-transparent border-t border-[#D99B72]/20 overflow-x-clip">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho Minimalista */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#ECEFF4] tracking-tight">
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#ECEFF4] tracking-tight"
+            style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+          >
             Adaptado para o{' '}
-            <span className="text-[#88C0D0]">seu tipo de negócio</span>
+            <span className="text-[#F4D3B8]">seu tipo de negócio</span>
           </h2>
           <p className="text-sm sm:text-base text-[#D8DEE9]/80 mt-3 leading-relaxed">
             De um corte rápido de 20 min a uma sessão de 2 horas, a IA entende seus serviços, durações e regras.
@@ -144,10 +148,10 @@ export default function NicheShowcase() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveNiche(niche)}
-                className={`min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#88C0D0] ${
+                className={`min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99B72] ${
                   isSelected
-                    ? 'bg-[#88C0D0] text-[#242933] shadow-md shadow-[#88C0D0]/20'
-                    : 'bg-[#242933]/90 text-[#D8DEE9] hover:bg-[#3B4252] border border-[#3B4252]'
+                    ? 'border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] text-[#2E3440] shadow-md'
+                    : 'bg-[#323946]/90 text-[#D8DEE9] hover:bg-[#3B4252] border border-[#4C566A]/70'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -165,7 +169,7 @@ export default function NicheShowcase() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28 }}
-            className="rounded-3xl border border-[#3B4252] bg-[#242933]/95 p-6 sm:p-8 lg:p-10 shadow-2xl"
+            className="rounded-3xl border border-[#D99B72]/35 bg-gradient-to-b from-[#3B4252]/95 to-[#2B313D]/95 p-6 sm:p-8 lg:p-10 shadow-2xl"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Coluna Esquerda: Benefícios */}

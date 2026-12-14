@@ -109,7 +109,7 @@ export default async function AppPage() {
             )}
             <a
               href="#planos"
-              className="whitespace-nowrap rounded-full bg-[#88C0D0] px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-black text-[#242933] shadow-md shadow-[#88C0D0]/20 hover:bg-[#88C0D0]/90 transition-colors"
+              className={OPCAO2_CLASSES.peachCta}
             >
               Começar Agora
             </a>
@@ -130,19 +130,22 @@ export default async function AppPage() {
       <NicheShowcase />
 
       {/* 6. Seção de Destaque "Sua Marca em Primeiro Lugar" (White Label) */}
-      <section id="marca-propria" className="py-20 sm:py-28 bg-[#242933] overflow-hidden border-t border-[#3B4252]/60">
+      <section id="marca-propria" className="py-20 sm:py-28 bg-transparent overflow-hidden border-t border-[#D99B72]/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-[#3B4252] bg-gradient-to-br from-[#2E3440] via-[#242933] to-[#1E232A] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
+          <div className="rounded-3xl border border-[#D99B72]/35 bg-gradient-to-br from-[#3B4252] via-[#2E3440] to-[#262C37] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
             
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-5 text-left">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#88C0D0]/10 text-[#88C0D0] text-xs font-bold border border-[#88C0D0]/30">
-                  <ShieldCheck className="h-4 w-4" />
-                  Autoridade & Marca Própria (White Label)
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FCE9D8]/10 text-[#FCE9D8] text-xs font-bold border border-[#D99B72]/40">
+                  <ShieldCheck className="h-4 w-4 text-[#F4D3B8]" />
+                  Autoridade &amp; Marca Própria (White Label)
                 </span>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#ECEFF4] tracking-tight leading-tight">
-                  Seu cliente vê a <span className="text-[#88C0D0]">sua marca</span>. Não um aplicativo genérico.
+                <h2
+                  className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#ECEFF4] tracking-tight leading-tight"
+                  style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+                >
+                  Seu cliente vê a <span className="text-[#F4D3B8]">sua marca</span>. Não um aplicativo genérico.
                 </h2>
 
                 <p className="text-sm sm:text-base text-[#D8DEE9]/90 leading-relaxed font-normal">
@@ -204,7 +207,7 @@ export default async function AppPage() {
       <TestimonialsSection />
 
       {/* 8. Seção de Preços (3 Ciclos de Faturamento & Setup Ancorado) */}
-      <div id="planos" className="border-t border-[#3B4252]/60 bg-[#242933]">
+      <div id="planos" className="border-t border-[#D99B72]/20 bg-transparent">
         <PricingTiers />
       </div>
 

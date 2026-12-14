@@ -9,6 +9,7 @@ import {
   VistaMapaEstetico,
 } from '@/types/niche';
 import { AestheticSvgSilhouette } from '@/components/dashboard/MapaEsteticoSvgs';
+import { OPCAO2_CLASSES, OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import {
   X,
   Save,
@@ -125,17 +126,17 @@ const STATUS_OPCOES: {
   {
     id: 'concluido',
     label: 'Concluído',
-    badgeClass: 'border-[#A3BE8C]/50 bg-[#A3BE8C]/12 text-[#A3BE8C]',
+    badgeClass: 'border-[#2F6F4E]/35 bg-[#A3BE8C]/35 text-[#2E3440]',
   },
   {
     id: 'em_andamento',
     label: 'Em andamento',
-    badgeClass: 'border-[#EBCB8B]/50 bg-[#EBCB8B]/12 text-[#EBCB8B]',
+    badgeClass: 'border-[#D99B72] bg-[#FCE9D8] text-[#B45309]',
   },
   {
     id: 'agendado',
     label: 'Agendado',
-    badgeClass: 'border-[#88C0D0]/50 bg-[#88C0D0]/12 text-[#88C0D0]',
+    badgeClass: 'border-[#5E81AC]/40 bg-[#88C0D0]/30 text-[#2E3440]',
   },
 ];
 
@@ -383,12 +384,12 @@ export function MapaEsteticoModal({
         prev.map((m) =>
           m.id === repositioningMarkerId
             ? {
-                ...m,
-                vista: vistaAlvo,
-                x: coords.x,
-                y: coords.y,
-                regiao: m.regiao && m.regiao !== 'Ponto Personalizado' ? m.regiao : regiaoSugerida,
-              }
+              ...m,
+              vista: vistaAlvo,
+              x: coords.x,
+              y: coords.y,
+              regiao: m.regiao && m.regiao !== 'Ponto Personalizado' ? m.regiao : regiaoSugerida,
+            }
             : m
         )
       );
@@ -577,11 +578,9 @@ export function MapaEsteticoModal({
           }}
           onClick={(e) => handleCanvasClick(vistaAlvo, e)}
           style={{ transform: zoomed && !compactDual ? 'scale(1.16)' : 'scale(1)' }}
-          className={`relative w-full ${
-            compactDual ? 'max-w-[245px]' : 'max-w-[375px]'
-          } aspect-[3/4] rounded-xl flex items-center justify-center touch-none transition-transform origin-center ${
-            repositioningMarkerId ? 'cursor-move' : 'cursor-crosshair'
-          }`}
+          className={`relative w-full ${compactDual ? 'max-w-[245px]' : 'max-w-[375px]'
+            } aspect-[3/4] rounded-xl flex items-center justify-center touch-none transition-transform origin-center ${repositioningMarkerId ? 'cursor-move' : 'cursor-crosshair'
+            }`}
           title="Clique para adicionar um marcador neste ponto"
         >
           <AestheticSvgSilhouette vista={vistaAlvo} showGuides={showGuides} showGrid={showGrid} />
@@ -603,13 +602,12 @@ export function MapaEsteticoModal({
                   onPointerUp={(ev) => handleMarkerPointerUp(ev, m.id)}
                   onClick={(ev) => ev.stopPropagation()}
                   style={{ left: `${m.x}%`, top: `${m.y}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 h-6 w-6 rounded-full text-[11px] font-black tabular-nums flex items-center justify-center shadow-lg transition-transform select-none ${
-                    isRepositioning
-                      ? 'bg-[#EBCB8B] border-2 border-[#ECEFF4] text-[#242933] scale-125 animate-pulse z-30'
-                      : isSel
-                        ? 'bg-[#88C0D0] border-2 border-[#ECEFF4] text-[#242933] scale-125 ring-4 ring-[#88C0D0]/30 z-25'
-                        : 'bg-[#B48EAD] border border-[#2E3440] text-[#ECEFF4] ring-4 ring-[#B48EAD]/25 outline-1 outline-dashed outline-offset-2 outline-[#B48EAD]/65 hover:scale-110 z-15'
-                  }`}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 h-6 w-6 rounded-full text-[11px] font-black tabular-nums flex items-center justify-center shadow-lg transition-transform select-none ${isRepositioning
+                    ? 'bg-[#EBCB8B] border-2 border-[#ECEFF4] text-[#242933] scale-125 animate-pulse z-30'
+                    : isSel
+                      ? 'bg-[#88C0D0] border-2 border-[#ECEFF4] text-[#242933] scale-125 ring-4 ring-[#88C0D0]/30 z-25'
+                      : 'bg-[#B48EAD] border border-[#2E3440] text-[#ECEFF4] ring-4 ring-[#B48EAD]/25 outline-1 outline-dashed outline-offset-2 outline-[#B48EAD]/65 hover:scale-110 z-15'
+                    }`}
                   title={`#${num} ${labelText}`}
                 >
                   {num}
@@ -621,11 +619,9 @@ export function MapaEsteticoModal({
                       left: openLeft ? `calc(${m.x}% - 15px)` : `calc(${m.x}% + 15px)`,
                       top: `${m.y}%`,
                     }}
-                    className={`absolute -translate-y-1/2 ${
-                      isSel ? 'flex z-25' : 'hidden sm:flex z-15'
-                    } items-center pointer-events-none ${
-                      openLeft ? '-translate-x-full flex-row-reverse' : 'flex-row'
-                    }`}
+                    className={`absolute -translate-y-1/2 ${isSel ? 'flex z-25' : 'hidden sm:flex z-15'
+                      } items-center pointer-events-none ${openLeft ? '-translate-x-full flex-row-reverse' : 'flex-row'
+                      }`}
                   >
                     <span className="w-3.5 border-t border-dashed border-[#81A1C1]/70 shrink-0" />
                     <button
@@ -634,11 +630,10 @@ export function MapaEsteticoModal({
                         ev.stopPropagation();
                         selectAndFocusMarker(m.id);
                       }}
-                      className={`pointer-events-auto max-w-[126px] truncate rounded-md border px-2 py-0.5 text-[9.5px] font-semibold shadow-md transition ${
-                        isSel
-                          ? 'border-[#88C0D0] bg-[#3B4252] text-[#88C0D0]'
-                          : 'border-[#4C566A] bg-[#2E3440]/95 text-[#ECEFF4] hover:border-[#88C0D0]/70'
-                      }`}
+                      className={`pointer-events-auto max-w-[126px] truncate rounded-md border px-2 py-0.5 text-[9.5px] font-semibold shadow-md transition ${isSel
+                        ? 'border-[#88C0D0] bg-[#3B4252] text-[#88C0D0]'
+                        : 'border-[#4C566A] bg-[#2E3440]/95 text-[#ECEFF4] hover:border-[#88C0D0]/70'
+                        }`}
                       title={`${num}. ${labelText} — Clique para editar`}
                     >
                       {labelText}
@@ -700,14 +695,14 @@ export function MapaEsteticoModal({
         </div>
 
         {/* Abas de Mapeamento */}
-        <div className="flex flex-wrap items-center gap-1.5 px-4 sm:px-5 py-2.5 border-b border-[#4C566A]/60 bg-[#2E3440] print:hidden">
+        <div className="flex flex-wrap items-center gap-1.5 px-4 sm:px-5 py-2.5 border-b border-[#D99B72]/25 bg-[#2E3440] print:hidden">
           {ABAS.map((item) => {
             const isActive = aba === item.id;
             const count =
               item.id === 'corporal'
                 ? marcadores.filter(
-                    (m) => m.vista === 'corporal_frente' || m.vista === 'corporal_costas'
-                  ).length
+                  (m) => m.vista === 'corporal_frente' || m.vista === 'corporal_costas'
+                ).length
                 : marcadores.filter((m) => m.vista === item.id).length;
 
             return (
@@ -720,15 +715,21 @@ export function MapaEsteticoModal({
                   setRepositioningMarkerId(null);
                   setSelectedMarkerId(null);
                 }}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'border-[#88C0D0] bg-[#3B4252] text-[#88C0D0]'
-                    : 'border-[#4C566A]/60 bg-[#242933] text-[#D8DEE9]/80 hover:bg-[#3B4252] hover:text-[#ECEFF4]'
+                    ? 'border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] text-[#2E3440] font-bold shadow-sm'
+                    : 'border-[#4C566A]/60 bg-[#3B4252]/70 text-[#ECEFF4] hover:border-[#D99B72]/50 hover:bg-[#3B4252]'
                 }`}
               >
                 <span>{item.label}</span>
                 {count > 0 && (
-                  <span className="rounded-full bg-[#242933] px-1.5 py-0.5 text-[10px] font-mono tabular-nums text-[#B48EAD]">
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono tabular-nums font-bold ${
+                      isActive
+                        ? 'bg-[#2E3440] text-[#FCE9D8]'
+                        : 'bg-[#2E3440] text-[#F4D3B8]'
+                    }`}
+                  >
                     {count}
                   </span>
                 )}
@@ -737,7 +738,7 @@ export function MapaEsteticoModal({
           })}
         </div>
 
-        <div className="p-3 sm:p-5 space-y-3 bg-[#242933] max-h-[82vh] overflow-y-auto print:max-h-none print:overflow-visible">
+        <div className="p-3 sm:p-5 space-y-3 bg-gradient-to-b from-[#2E3440] to-[#262C37] max-h-[82vh] overflow-y-auto print:max-h-none print:overflow-visible">
           {errorMessage && (
             <div className="rounded-xl border border-[#BF616A]/60 bg-[#BF616A]/15 p-3 text-xs text-[#ECEFF4] flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-[#BF616A] shrink-0" />
@@ -760,28 +761,33 @@ export function MapaEsteticoModal({
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
               {/* Coluna Esquerda: Canvas Profissional com Toolbar Flutuante */}
-              <div className="lg:col-span-7 rounded-2xl border border-[#4C566A] bg-[#2E3440] flex flex-col justify-between overflow-hidden">
+              <div className="lg:col-span-7 rounded-2xl border border-[#4C566A]/80 bg-[#2E3440] flex flex-col justify-between overflow-hidden shadow-sm">
                 {/* Cabeçalho interno do Canvas */}
-                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#4C566A]/50">
-                  <span className="text-sm font-bold text-[#ECEFF4]">{abaAtual.subtitulo}</span>
-                  <span className="text-xs text-[#D8DEE9]/80">
-                    Paciente: <strong className="text-[#ECEFF4]">{clienteNome}</strong>
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#D99B72]/25 bg-[#3B4252]/75">
+                  <span
+                    className="text-sm font-bold text-[#ECEFF4]"
+                    style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+                  >
+                    {abaAtual.subtitulo}
+                  </span>
+                  <span className="text-xs text-[#D8DEE9]/85">
+                    Paciente: <strong className="text-[#FCE9D8]">{clienteNome}</strong>
                   </span>
                 </div>
 
                 {/* Área do Desenho + Toolbar Responsiva */}
                 <div className="relative flex-1 min-h-[380px] sm:min-h-[490px] flex flex-col sm:flex-row items-center justify-center gap-3 p-3 overflow-hidden">
                   {/* Toolbar: Barra horizontal no mobile, flutuante vertical no desktop */}
-                  <div className="relative sm:absolute sm:top-3 sm:left-3 z-30 w-full sm:w-36 rounded-xl border border-[#4C566A] bg-[#242933]/92 backdrop-blur-xs p-1.5 flex flex-wrap sm:flex-col gap-1 shadow-xl print:hidden">
+                  <div className="relative sm:absolute sm:top-3 sm:left-3 z-30 w-full sm:w-36 rounded-xl border border-[#D99B72]/35 bg-[#2E3440]/95 backdrop-blur-xs p-1.5 flex flex-wrap sm:flex-col gap-1 shadow-xl print:hidden">
                     {aba === 'corporal' && (
                       <div className="flex flex-wrap sm:flex-col gap-1 pb-1 sm:mb-1 border-b sm:border-b border-[#4C566A]/60 w-full">
                         <button
                           type="button"
                           onClick={() => setModoCorporal('corporal_frente')}
-                          className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                          className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
                             modoCorporal === 'corporal_frente'
-                              ? 'bg-[#3B4252] text-[#ECEFF4]'
-                              : 'text-[#D8DEE9]/75 hover:bg-[#3B4252]/60'
+                              ? 'bg-[#FCE9D8] text-[#2E3440]'
+                              : 'text-[#D8DEE9]/80 hover:bg-[#3B4252]'
                           }`}
                         >
                           <Scan className="w-3 h-3" />
@@ -790,10 +796,10 @@ export function MapaEsteticoModal({
                         <button
                           type="button"
                           onClick={() => setModoCorporal('corporal_costas')}
-                          className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                          className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
                             modoCorporal === 'corporal_costas'
-                              ? 'bg-[#3B4252] text-[#ECEFF4]'
-                              : 'text-[#D8DEE9]/75 hover:bg-[#3B4252]/60'
+                              ? 'bg-[#FCE9D8] text-[#2E3440]'
+                              : 'text-[#D8DEE9]/80 hover:bg-[#3B4252]'
                           }`}
                         >
                           <Scan className="w-3 h-3" />
@@ -802,10 +808,10 @@ export function MapaEsteticoModal({
                         <button
                           type="button"
                           onClick={() => setModoCorporal('ambas')}
-                          className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                          className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
                             modoCorporal === 'ambas'
-                              ? 'bg-[#3B4252] text-[#88C0D0]'
-                              : 'text-[#D8DEE9]/75 hover:bg-[#3B4252]/60'
+                              ? 'bg-[#FCE9D8] text-[#2E3440]'
+                              : 'text-[#D8DEE9]/80 hover:bg-[#3B4252]'
                           }`}
                         >
                           <Columns2 className="w-3 h-3" />
@@ -817,36 +823,36 @@ export function MapaEsteticoModal({
                     <button
                       type="button"
                       onClick={() => setShowGuides((p) => !p)}
-                      className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                      className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
                         showGuides
-                          ? 'bg-[#3B4252] text-[#ECEFF4]'
-                          : 'text-[#D8DEE9]/70 hover:bg-[#3B4252]/60'
+                          ? 'bg-[#FCE9D8] text-[#2E3440]'
+                          : 'text-[#D8DEE9]/80 hover:bg-[#3B4252]'
                       }`}
                     >
-                      <Scan className="w-3 h-3 text-[#88C0D0]" />
+                      <Scan className="w-3 h-3 text-[#C25E2E]" />
                       <span>Zonas</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setShowCallouts((p) => !p)}
-                      className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                      className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
                         showCallouts
-                          ? 'bg-[#3B4252] text-[#ECEFF4]'
-                          : 'text-[#D8DEE9]/70 hover:bg-[#3B4252]/60'
+                          ? 'bg-[#FCE9D8] text-[#2E3440]'
+                          : 'text-[#D8DEE9]/80 hover:bg-[#3B4252]'
                       }`}
                     >
-                      <Tag className="w-3 h-3 text-[#B48EAD]" />
+                      <Tag className="w-3 h-3 text-[#B45309]" />
                       <span>Legendas</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setZoomed((p) => !p)}
-                      className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                      className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
                         zoomed
-                          ? 'bg-[#3B4252] text-[#88C0D0]'
-                          : 'text-[#D8DEE9]/70 hover:bg-[#3B4252]/60'
+                          ? 'bg-[#FCE9D8] text-[#2E3440]'
+                          : 'text-[#D8DEE9]/80 hover:bg-[#3B4252]'
                       }`}
                     >
                       <ZoomIn className="w-3 h-3" />
@@ -858,7 +864,7 @@ export function MapaEsteticoModal({
                         type="button"
                         onClick={handleUndo}
                         disabled={undoStack.length === 0}
-                        className="w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium text-[#D8DEE9]/80 hover:bg-[#3B4252]/60 transition disabled:opacity-35"
+                        className="w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium text-[#D8DEE9]/85 hover:bg-[#3B4252] transition disabled:opacity-35 whitespace-nowrap"
                       >
                         <Undo2 className="w-3 h-3" />
                         <span>Desfazer</span>
@@ -868,7 +874,7 @@ export function MapaEsteticoModal({
                         type="button"
                         onClick={handleClearVista}
                         disabled={marcadoresDaAba.length === 0}
-                        className="w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium text-[#D8DEE9]/80 hover:bg-[#BF616A]/20 hover:text-[#BF616A] transition disabled:opacity-35"
+                        className="w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium text-[#D8DEE9]/85 hover:bg-[#BF616A]/20 hover:text-[#BF616A] transition disabled:opacity-35 whitespace-nowrap"
                       >
                         <Trash2 className="w-3 h-3" />
                         <span>Limpar</span>
@@ -877,10 +883,10 @@ export function MapaEsteticoModal({
                       <button
                         type="button"
                         onClick={() => setShowGrid((p) => !p)}
-                        className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                        className={`w-auto sm:w-full flex items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-semibold transition whitespace-nowrap ${
                           showGrid
-                            ? 'bg-[#3B4252] text-[#88C0D0]'
-                            : 'text-[#D8DEE9]/70 hover:bg-[#3B4252]/60'
+                            ? 'bg-[#FCE9D8] text-[#2E3440]'
+                            : 'text-[#D8DEE9]/80 hover:bg-[#3B4252]'
                         }`}
                       >
                         <Grid3X3 className="w-3 h-3" />
@@ -891,9 +897,8 @@ export function MapaEsteticoModal({
 
                   {/* Renderização de 1 vista ou 2 vistas (empilhadas no mobile, lado a lado no desktop) */}
                   <div
-                    className={`w-full flex items-center justify-center pl-0 sm:pl-24 ${
-                      vistasVisiveis.length === 2 ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-2' : ''
-                    }`}
+                    className={`w-full flex items-center justify-center pl-0 sm:pl-24 ${vistasVisiveis.length === 2 ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-2' : ''
+                      }`}
                   >
                     {vistasVisiveis.map((v) => (
                       <React.Fragment key={v}>
@@ -906,27 +911,29 @@ export function MapaEsteticoModal({
                 {/* Rodapé orientativo do Canvas */}
                 <div className="px-4 py-2.5 border-t border-[#4C566A]/50 text-center text-[11px] text-[#D8DEE9]/75">
                   {repositioningMarkerId
-                    ? `Clique na nova posição do desenho para reposicionar o ponto #${
-                        indexGlobalPorId.get(repositioningMarkerId) ?? 1
-                      }.`
+                    ? `Clique na nova posição do desenho para reposicionar o ponto #${indexGlobalPorId.get(repositioningMarkerId) ?? 1
+                    }.`
                     : '✓ Clique em qualquer região ou legenda para adicionar ou editar • Arraste para ajustar'}
                 </div>
               </div>
 
-              {/* Coluna Direita: Lista Sincronizada + Botões Finais */}
-              <div className="lg:col-span-5 rounded-2xl border border-[#4C566A] bg-[#2E3440] p-4 flex flex-col justify-between gap-3">
+              {/* Coluna Direita: Lista Sincronizada + Botões Finais (Opção 2 Pêssego/Marfim) */}
+              <div className="lg:col-span-5 rounded-2xl border border-[#DFD2BA] bg-gradient-to-b from-[#FBF2E8] to-[#F3EAD8] p-4 flex flex-col justify-between gap-3 text-[#2E3440] shadow-sm">
                 <div className="space-y-3">
                   {/* Cabeçalho da Lista */}
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#4C566A]/50">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#D8DEE9] tabular-nums">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#DFD2BA]">
+                    <h3
+                      className="text-xs font-bold uppercase tracking-wider text-[#2E3440] tabular-nums"
+                      style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+                    >
                       Pontos de Aplicação ({marcadoresDaAba.length} registrados)
                     </h3>
                     <button
                       type="button"
                       onClick={handleStartNewCenterPoint}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#4C566A] bg-[#3B4252] hover:bg-[#434C5E] px-2.5 py-1 text-[11px] font-semibold text-[#ECEFF4] transition"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#D99B72] bg-[#FFFDF9] hover:bg-[#FCE9D8] px-3 py-1 text-[11px] font-bold text-[#2E3440] transition whitespace-nowrap cursor-pointer"
                     >
-                      <Plus className="w-3 h-3 text-[#88C0D0]" />
+                      <Plus className="w-3 h-3 text-[#C25E2E]" />
                       <span>Novo Ponto</span>
                     </button>
                   </div>
@@ -935,17 +942,17 @@ export function MapaEsteticoModal({
                   {pendingPoint && (
                     <form
                       onSubmit={handleAddMarker}
-                      className="rounded-xl border border-[#EBCB8B]/60 bg-[#3B4252] p-3.5 space-y-2.5"
+                      className="rounded-xl border border-[#D99B72] bg-[#FFFDF9] p-3.5 space-y-2.5 shadow-sm"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#EBCB8B] flex items-center gap-1.5 tabular-nums">
+                        <span className="text-xs font-bold text-[#B45309] flex items-center gap-1.5 tabular-nums">
                           <MapPin className="w-3.5 h-3.5" />
                           Novo Ponto ({pendingPoint.x}%, {pendingPoint.y}%)
                         </span>
                         <button
                           type="button"
                           onClick={() => setPendingPoint(null)}
-                          className="text-[11px] text-[#D8DEE9]/70 hover:text-[#ECEFF4]"
+                          className="text-[11px] font-semibold text-[#4C566A] hover:text-[#2E3440]"
                         >
                           Cancelar
                         </button>
@@ -953,13 +960,13 @@ export function MapaEsteticoModal({
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10.5px] font-semibold text-[#D8DEE9] block mb-1">
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
                             Região / Zona
                           </label>
                           <select
                             value={regiao}
                             onChange={(e) => setRegiao(e.target.value)}
-                            className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                           >
                             {REGIOES_POR_VISTA[pendingPoint.vista].map((r) => (
                               <option key={r} value={r}>
@@ -970,7 +977,7 @@ export function MapaEsteticoModal({
                         </div>
 
                         <div>
-                          <label className="text-[10.5px] font-semibold text-[#D8DEE9] block mb-1">
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
                             Técnica / Procedimento *
                           </label>
                           <input
@@ -980,14 +987,14 @@ export function MapaEsteticoModal({
                             value={procedimento}
                             onChange={(e) => setProcedimento(e.target.value)}
                             placeholder="Ex: Toxina, Henna, Fibra..."
-                            className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10.5px] font-semibold text-[#D8DEE9] block mb-1">
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
                             Medida / Formato / Produto
                           </label>
                           <input
@@ -995,18 +1002,18 @@ export function MapaEsteticoModal({
                             value={produtoOuDose}
                             onChange={(e) => setProdutoOuDose(e.target.value)}
                             placeholder="Ex: 8 UI, Amendoado, 1,0 ml"
-                            className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                           />
                         </div>
 
                         <div>
-                          <label className="text-[10.5px] font-semibold text-[#D8DEE9] block mb-1">
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
                             Status
                           </label>
                           <select
                             value={statusNovo}
                             onChange={(e) => setStatusNovo(e.target.value as StatusMarcadorEstetico)}
-                            className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                           >
                             {STATUS_OPCOES.map((s) => (
                               <option key={s.id} value={s.id}>
@@ -1022,12 +1029,12 @@ export function MapaEsteticoModal({
                         value={observacao}
                         onChange={(e) => setObservacao(e.target.value)}
                         placeholder="Observações da sessão..."
-                        className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                        className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                       />
 
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3.5 py-1.5 text-xs font-bold text-[#242933] transition"
+                        className={OPCAO2_CLASSES.peachCta}
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Adicionar Ponto</span>
@@ -1037,7 +1044,7 @@ export function MapaEsteticoModal({
 
                   {/* Cards Accordion Sincronizados */}
                   {marcadoresDaAba.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-[#4C566A] bg-[#242933]/60 p-6 text-center text-xs text-[#D8DEE9]/65">
+                    <div className="rounded-xl border border-dashed border-[#D99B72]/60 bg-[#FFFDF9] p-6 text-center text-xs text-[#4C566A]">
                       Nenhum ponto marcado nesta vista ainda. Clique no desenho ao lado ou em &quot;+ Novo Ponto&quot;.
                     </div>
                   ) : (
@@ -1055,10 +1062,10 @@ export function MapaEsteticoModal({
                             ref={(el) => {
                               itemRefs.current[m.id] = el;
                             }}
-                            className={`rounded-xl border transition ${
+                            className={`rounded-xl border transition shadow-xs ${
                               isSel
-                                ? 'border-[#88C0D0] bg-[#3B4252]'
-                                : 'border-[#4C566A]/80 bg-[#3B4252]/55 hover:bg-[#3B4252]'
+                                ? 'border-[#C25E2E] bg-[#FFFFFF]'
+                                : 'border-[#E5D5C3] bg-[#FFFDF9] hover:border-[#D99B72]'
                             }`}
                           >
                             <div
@@ -1071,22 +1078,22 @@ export function MapaEsteticoModal({
                                 <span
                                   className={`h-5 w-5 rounded-full text-[10px] font-bold tabular-nums flex items-center justify-center shrink-0 mt-0.5 border ${
                                     isSel
-                                      ? 'bg-[#88C0D0] border-[#88C0D0] text-[#242933]'
-                                      : 'bg-[#242933] border-[#81A1C1]/50 text-[#D8DEE9]'
+                                      ? 'bg-[#2E3440] border-[#2E3440] text-[#FCE9D8]'
+                                      : 'bg-[#FCE9D8] border-[#D99B72] text-[#2E3440]'
                                   }`}
                                 >
                                   {idx + 1}
                                 </span>
                                 <div className="min-w-0 space-y-0.5">
-                                  <div className="text-xs font-bold text-[#ECEFF4] truncate">
+                                  <div className="text-xs font-bold text-[#2E3440] truncate">
                                     {m.regiao || 'Ponto Personalizado'}
                                   </div>
-                                  <div className="text-[11px] text-[#D8DEE9]/90 truncate">
+                                  <div className="text-[11px] text-[#3B4252] truncate">
                                     {m.procedimento}
                                     {m.produtoOuDose ? ` (${m.produtoOuDose})` : ''}
                                   </div>
                                   {m.observacao && (
-                                    <div className="text-[10.5px] text-[#D8DEE9]/60 truncate">
+                                    <div className="text-[10.5px] text-[#4C566A] truncate">
                                       {m.observacao}
                                     </div>
                                   )}
@@ -1095,12 +1102,12 @@ export function MapaEsteticoModal({
 
                               <div className="flex flex-col items-end gap-1.5 shrink-0">
                                 {isSel ? (
-                                  <ChevronUp className="w-3.5 h-3.5 text-[#88C0D0]" />
+                                  <ChevronUp className="w-3.5 h-3.5 text-[#C25E2E]" />
                                 ) : (
-                                  <ChevronDown className="w-3.5 h-3.5 text-[#D8DEE9]/60" />
+                                  <ChevronDown className="w-3.5 h-3.5 text-[#4C566A]" />
                                 )}
                                 <span
-                                  className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold ${statusInfo.badgeClass}`}
+                                  className={`rounded-md border px-2 py-0.5 text-[10px] font-bold whitespace-nowrap ${statusInfo.badgeClass}`}
                                 >
                                   {statusInfo.label}
                                 </span>
@@ -1109,10 +1116,10 @@ export function MapaEsteticoModal({
 
                             {/* Área de Registro Sincronizada */}
                             {isSel && (
-                              <div className="px-3 pb-3 pt-2.5 border-t border-[#4C566A]/60 bg-[#242933]/55 space-y-2">
+                              <div className="px-3 pb-3 pt-2.5 border-t border-[#E5D5C3] bg-[#FBF2E8]/60 space-y-2">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   <div>
-                                    <label className="text-[10px] font-semibold text-[#D8DEE9]/75 block mb-1">
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
                                       Título / Região
                                     </label>
                                     <select
@@ -1124,7 +1131,7 @@ export function MapaEsteticoModal({
                                       onChange={(e) =>
                                         handleUpdateMarker(m.id, 'regiao', e.target.value)
                                       }
-                                      className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                                     >
                                       {regioesCard.map((r) => (
                                         <option key={r} value={r}>
@@ -1135,7 +1142,7 @@ export function MapaEsteticoModal({
                                   </div>
 
                                   <div>
-                                    <label className="text-[10px] font-semibold text-[#D8DEE9]/75 block mb-1">
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
                                       Técnica / Procedimento
                                     </label>
                                     <input
@@ -1144,14 +1151,14 @@ export function MapaEsteticoModal({
                                       onChange={(e) =>
                                         handleUpdateMarker(m.id, 'procedimento', e.target.value)
                                       }
-                                      className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                                     />
                                   </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   <div>
-                                    <label className="text-[10px] font-semibold text-[#D8DEE9]/75 block mb-1">
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
                                       Medida / Formato / Produto
                                     </label>
                                     <input
@@ -1160,12 +1167,12 @@ export function MapaEsteticoModal({
                                       onChange={(e) =>
                                         handleUpdateMarker(m.id, 'produtoOuDose', e.target.value)
                                       }
-                                      className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                                     />
                                   </div>
 
                                   <div>
-                                    <label className="text-[10px] font-semibold text-[#D8DEE9]/75 block mb-1">
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
                                       Status
                                     </label>
                                     <select
@@ -1173,7 +1180,7 @@ export function MapaEsteticoModal({
                                       onChange={(e) =>
                                         handleUpdateMarker(m.id, 'status', e.target.value)
                                       }
-                                      className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                                     >
                                       {STATUS_OPCOES.map((s) => (
                                         <option key={s.id} value={s.id}>
@@ -1185,7 +1192,7 @@ export function MapaEsteticoModal({
                                 </div>
 
                                 <div>
-                                  <label className="text-[10px] font-semibold text-[#D8DEE9]/75 block mb-1">
+                                  <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
                                     Observações
                                   </label>
                                   <input
@@ -1194,12 +1201,12 @@ export function MapaEsteticoModal({
                                     onChange={(e) =>
                                       handleUpdateMarker(m.id, 'observacao', e.target.value)
                                     }
-                                    className="w-full rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                                    className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
                                   />
                                 </div>
 
                                 <div className="flex items-center justify-between gap-2 pt-1 flex-wrap">
-                                  <span className="text-[10px] font-mono text-[#81A1C1] tabular-nums">
+                                  <span className="text-[10px] font-mono text-[#4C566A] tabular-nums">
                                     ({m.x}%, {m.y}%) • {m.dataRegistro}
                                   </span>
                                   <div className="flex items-center gap-1.5">
@@ -1210,10 +1217,10 @@ export function MapaEsteticoModal({
                                           prev === m.id ? null : m.id
                                         )
                                       }
-                                      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10.5px] font-semibold transition ${
+                                      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10.5px] font-semibold transition whitespace-nowrap ${
                                         repositioningMarkerId === m.id
-                                          ? 'border-[#EBCB8B] bg-[#EBCB8B]/20 text-[#EBCB8B]'
-                                          : 'border-[#4C566A] bg-[#242933] text-[#ECEFF4] hover:bg-[#434C5E]'
+                                          ? 'border-[#C25E2E] bg-[#FCE9D8] text-[#B45309]'
+                                          : 'border-[#DFD2BA] bg-[#FFFFFF] text-[#2E3440] hover:bg-[#FCE9D8]/60'
                                       }`}
                                     >
                                       <Move className="w-3 h-3" />
@@ -1226,7 +1233,7 @@ export function MapaEsteticoModal({
                                     <button
                                       type="button"
                                       onClick={() => handleRemoveMarker(m.id)}
-                                      className="inline-flex items-center gap-1 rounded-lg border border-[#BF616A]/50 bg-[#BF616A]/15 px-2 py-1 text-[10.5px] font-semibold text-[#BF616A] hover:bg-[#BF616A]/25 transition"
+                                      className="inline-flex items-center gap-1 rounded-lg border border-[#BF616A]/50 bg-[#BF616A]/15 px-2 py-1 text-[10.5px] font-bold text-[#9F3A43] hover:bg-[#BF616A]/25 transition whitespace-nowrap"
                                     >
                                       <Trash2 className="w-3 h-3" />
                                       <span>Remover</span>
@@ -1246,10 +1253,10 @@ export function MapaEsteticoModal({
                     <button
                       type="button"
                       onClick={() => setShowNotasHistorico((p) => !p)}
-                      className="w-full flex items-center justify-between rounded-xl border border-[#4C566A]/60 bg-[#242933]/60 px-3 py-2 text-[11px] font-semibold text-[#D8DEE9]/85 hover:bg-[#3B4252] transition"
+                      className="w-full flex items-center justify-between rounded-xl border border-[#DFD2BA] bg-[#FFFDF9] px-3 py-2 text-[11px] font-bold text-[#2E3440] hover:bg-[#FCE9D8]/60 transition"
                     >
                       <span className="flex items-center gap-1.5">
-                        <History className="w-3.5 h-3.5 text-[#B48EAD]" />
+                        <History className="w-3.5 h-3.5 text-[#B45309]" />
                         Observações Gerais &amp; Histórico ({historico.length})
                       </span>
                       {showNotasHistorico ? (
@@ -1260,23 +1267,23 @@ export function MapaEsteticoModal({
                     </button>
 
                     {showNotasHistorico && (
-                      <div className="mt-2 space-y-2 rounded-xl border border-[#4C566A]/60 bg-[#242933]/70 p-3">
+                      <div className="mt-2 space-y-2 rounded-xl border border-[#DFD2BA] bg-[#FFFDF9] p-3">
                         <textarea
                           rows={2}
                           value={observacoesGerais}
                           onChange={(e) => setObservacoesGerais(e.target.value)}
                           placeholder="Anamnese estética, sensibilidades, metas do protocolo..."
-                          className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] p-2 text-xs text-[#ECEFF4] placeholder-[#D8DEE9]/40 focus:border-[#88C0D0] focus:outline-none"
+                          className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] p-2 text-xs text-[#2E3440] placeholder-[#4C566A]/60 focus:border-[#C25E2E] focus:outline-none"
                         />
                         {historico.length > 0 && (
                           <div className="space-y-1 max-h-20 overflow-y-auto pr-1">
                             {historico.map((h) => (
                               <div
                                 key={h.id}
-                                className="flex items-center justify-between gap-2 text-[10.5px] rounded bg-[#2E3440] px-2.5 py-1 text-[#D8DEE9]"
+                                className="flex items-center justify-between gap-2 text-[10.5px] rounded border border-[#E5D5C3] bg-[#FBF2E8] px-2.5 py-1 text-[#2E3440]"
                               >
                                 <span className="truncate">{h.resumo}</span>
-                                <span className="font-mono text-[9.5px] text-[#81A1C1] shrink-0 tabular-nums">
+                                <span className="font-mono text-[9.5px] text-[#4C566A] shrink-0 tabular-nums">
                                   {h.data}
                                 </span>
                               </div>
@@ -1288,10 +1295,10 @@ export function MapaEsteticoModal({
                   </div>
                 </div>
 
-                {/* Rodapé do Painel Direito (fiel aos modelos) */}
-                <div className="pt-2 border-t border-[#4C566A]/50 space-y-2.5">
-                  <div className="text-[11px] text-[#D8DEE9]/80 tabular-nums">
-                    <strong className="text-[#ECEFF4]">Total:</strong> {marcadoresDaAba.length}{' '}
+                {/* Rodapé do Painel Direito (Opção 2) */}
+                <div className="pt-2 border-t border-[#DFD2BA] space-y-2.5">
+                  <div className="text-[11px] text-[#4C566A] tabular-nums">
+                    <strong className="text-[#2E3440]">Total:</strong> {marcadoresDaAba.length}{' '}
                     {marcadoresDaAba.length === 1 ? 'ponto nesta vista' : 'pontos nesta vista'} •{' '}
                     {marcadores.length} no prontuário completo
                   </div>
@@ -1300,7 +1307,7 @@ export function MapaEsteticoModal({
                       type="button"
                       disabled={saving || loading}
                       onClick={handleSave}
-                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-4 py-2.5 text-xs font-bold text-[#242933] transition disabled:opacity-50"
+                      className={`flex-1 py-2.5 disabled:opacity-50 ${OPCAO2_CLASSES.peachCta}`}
                     >
                       {saving ? (
                         <>
@@ -1317,9 +1324,9 @@ export function MapaEsteticoModal({
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#4C566A] bg-[#3B4252] hover:bg-[#434C5E] px-3.5 py-2.5 text-xs font-semibold text-[#ECEFF4] transition"
+                      className={`py-2.5 px-3.5 ${OPCAO2_CLASSES.darkButton}`}
                     >
-                      <Printer className="w-3.5 h-3.5" />
+                      <Printer className="w-3.5 h-3.5 text-[#F4D3B8]" />
                       <span>Imprimir / PDF</span>
                     </button>
                   </div>

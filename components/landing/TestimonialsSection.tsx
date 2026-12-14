@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Star, Quote, CheckCircle2 } from 'lucide-react';
+import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 
 interface Testimonial {
   author: string;
@@ -60,14 +61,17 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section id="depoimentos" className="py-20 sm:py-28 bg-[#242933] border-t border-[#3B4252]/60 overflow-hidden">
+    <section id="depoimentos" className="py-20 sm:py-28 bg-transparent border-t border-[#D99B72]/20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho assimétrico para variar o ritmo visual */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 sm:mb-18">
           <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#ECEFF4] tracking-tight">
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#ECEFF4] tracking-tight"
+              style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+            >
               Quem usa, não volta mais para a{' '}
-              <span className="text-[#A3BE8C]">agenda de papel</span>
+              <span className="text-[#F4D3B8]">agenda de papel</span>
             </h2>
             <p className="text-sm sm:text-base text-[#D8DEE9]/80 mt-4 leading-relaxed">
               Mais de 140.000 agendamentos concluídos com sucesso em salões, clínicas e barbearias de todo o Brasil.

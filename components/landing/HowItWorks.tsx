@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { QrCode, Sliders, Bot, ArrowRight, ShieldCheck } from 'lucide-react';
+import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 
 export default function HowItWorks() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -48,7 +49,7 @@ export default function HowItWorks() {
     <section
       ref={sectionRef}
       id="como-funciona"
-      className="relative py-20 sm:py-28 bg-[#242933] overflow-hidden border-t border-[#3B4252]/60"
+      className="relative py-20 sm:py-28 bg-transparent overflow-hidden border-t border-[#D99B72]/20"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho da Seção (âncora à esquerda para variar o ritmo após o Hero) */}
@@ -58,10 +59,11 @@ export default function HowItWorks() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#ECEFF4] tracking-tight leading-tight max-w-2xl"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#ECEFF4] tracking-tight leading-tight max-w-2xl"
+            style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
           >
             Como o FlowAgenda transforma sua operação em{' '}
-            <span className="text-[#88C0D0]">3 etapas simples</span>
+            <span className="text-[#F4D3B8]">3 etapas simples</span>
           </motion.h2>
 
           <motion.p

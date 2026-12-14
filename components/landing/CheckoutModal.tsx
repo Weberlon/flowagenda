@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { BrandLogo } from '@/components/BrandLogo';
+import { OPCAO2_CLASSES, OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 
 export type CheckoutTierId = 'tier_1' | 'tier_2' | 'tier_3';
 export type CheckoutCycleId = 'MONTHLY' | 'SEMIANNUALLY' | 'YEARLY';
@@ -236,15 +237,18 @@ export default function CheckoutModal({
       onClick={() => !loading && onClose()}
     >
       <div
-        className="relative w-full max-w-2xl rounded-3xl border border-[#3B4252] bg-[#242933] text-[#ECEFF4] shadow-2xl overflow-hidden my-8"
+        className="relative w-full max-w-2xl rounded-3xl border border-[#D99B72]/45 bg-gradient-to-b from-[#2E3440] to-[#262C37] text-[#ECEFF4] shadow-2xl overflow-hidden my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header do Modal */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#3B4252] bg-[#2E3440] px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#D99B72]/30 bg-[#3B4252] px-6 py-5">
           <div className="flex items-center gap-3.5">
             <BrandLogo variant="icon" showText={false} />
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-[#ECEFF4]">
+              <h3
+                className="text-xl sm:text-2xl font-bold text-[#ECEFF4]"
+                style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+              >
                 Ativar Minha Conta FlowAgenda
               </h3>
               <p className="text-xs text-[#D8DEE9]/70 mt-1">
@@ -515,7 +519,7 @@ export default function CheckoutModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#88C0D0] px-6 py-3.5 text-xs sm:text-sm font-black text-[#242933] hover:bg-[#88C0D0]/90 disabled:opacity-50 transition shadow-lg cursor-pointer"
+                className={`py-3.5 px-6 text-xs sm:text-sm disabled:opacity-50 ${OPCAO2_CLASSES.peachCta}`}
               >
                 {loading ? (
                   <span>Abrindo Fatura no Asaas...</span>

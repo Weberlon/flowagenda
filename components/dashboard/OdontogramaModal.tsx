@@ -568,18 +568,18 @@ export function OdontogramaModal({
         </div>
 
         {/* Navegação por Abas */}
-        <div className="flex items-center gap-2 px-6 pt-3 border-b border-[#4C566A]/40 bg-[#2E3440] overflow-x-auto">
+        <div className="flex items-center gap-2 px-6 pt-3 border-b border-[#D99B72]/25 bg-[#2E3440] overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('odontograma')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'odontograma'
-                ? 'border-[#88C0D0] text-[#88C0D0]'
+                ? 'border-[#D99B72] text-[#FCE9D8]'
                 : 'border-transparent text-[#D8DEE9]/70 hover:text-[#ECEFF4]'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Odontograma & Histórico</span>
+            <span>Odontograma &amp; Histórico</span>
           </button>
 
           <button
@@ -587,7 +587,7 @@ export function OdontogramaModal({
             onClick={() => setActiveTab('anamnese')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'anamnese'
-                ? 'border-[#88C0D0] text-[#88C0D0]'
+                ? 'border-[#D99B72] text-[#FCE9D8]'
                 : 'border-transparent text-[#D8DEE9]/70 hover:text-[#ECEFF4]'
             }`}
           >
@@ -603,7 +603,7 @@ export function OdontogramaModal({
             onClick={() => setActiveTab('plano')}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'plano'
-                ? 'border-[#88C0D0] text-[#88C0D0]'
+                ? 'border-[#D99B72] text-[#FCE9D8]'
                 : 'border-transparent text-[#D8DEE9]/70 hover:text-[#ECEFF4]'
             }`}
           >
@@ -1245,7 +1245,7 @@ export function OdontogramaModal({
               type="button"
               disabled={saving || loading}
               onClick={handleSave}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-5 py-2.5 text-xs font-bold text-[#242933] transition disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] hover:brightness-[0.98] px-5 py-2.5 text-xs font-bold text-[#2E3440] transition disabled:opacity-50 whitespace-nowrap cursor-pointer shadow-sm"
             >
               {saving ? (
                 <>

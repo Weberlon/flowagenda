@@ -263,13 +263,13 @@ export function ProntuarioPsicoModal({
           )}
 
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#88C0D0]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#F4D3B8]">
               Histórico de Sessões ({sessoes.length})
             </h3>
             <button
               type="button"
               onClick={() => setShowNovaSessao((p) => !p)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-3.5 py-2 text-xs font-bold text-[#242933] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] hover:brightness-[0.98] px-3.5 py-2 text-xs font-bold text-[#2E3440] transition cursor-pointer whitespace-nowrap shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{showNovaSessao ? 'Cancelar' : 'Nova Sessão'}</span>
@@ -381,7 +381,7 @@ export function ProntuarioPsicoModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] hover:bg-[#A3BE8C]/90 px-4 py-2 text-xs font-bold text-[#242933] transition disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] hover:brightness-[0.98] px-4 py-2 text-xs font-bold text-[#2E3440] transition disabled:opacity-50 whitespace-nowrap cursor-pointer shadow-sm"
               >
                 {saving ? (
                   <>

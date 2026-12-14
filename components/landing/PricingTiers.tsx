@@ -7,6 +7,7 @@
 
 import React, { useState } from 'react';
 import { BillingCycle } from '@/config/contact';
+import { OPCAO2_CLASSES, OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import CheckoutModal, {
   CheckoutCycleId,
   CheckoutTierId,
@@ -109,29 +110,32 @@ export default function PricingTiers() {
       
       {/* Topo / Header da Seção */}
       <div className="text-center max-w-3xl mx-auto space-y-4 mb-12 overflow-hidden">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#88C0D0]/30 bg-[#88C0D0]/10 px-4 py-1.5 text-xs font-semibold text-[#88C0D0]">
-          <span className="h-2 w-2 rounded-full bg-[#88C0D0] animate-pulse" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#D99B72]/45 bg-[#FCE9D8]/10 px-4 py-1.5 text-xs font-semibold text-[#FCE9D8]">
+          <span className="h-2 w-2 rounded-full bg-[#F4D3B8] animate-pulse" />
           Previsibilidade Total • Sem Taxas Ocultas
         </div>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#ECEFF4]">
+        <h2
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#ECEFF4]"
+          style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+        >
           Planos transparentes para acelerar seu negócio local
         </h2>
 
-        <p className="text-sm sm:text-base text-[#D8DEE9]/70 leading-relaxed max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base text-[#D8DEE9]/75 leading-relaxed max-w-2xl mx-auto">
           Economize tempo no WhatsApp e elimine faltas. Escolha o ciclo ideal para sua empresa:
         </p>
 
         {/* 1. SELETOR DE CICLO (SEGMENTED PILL TOGGLE) */}
         <div className="pt-4 flex items-center justify-center overflow-hidden">
-          <div className="inline-flex flex-wrap items-center justify-center rounded-2xl bg-[#2E3440] p-1.5 border border-[#3B4252] shadow-inner gap-1">
+          <div className="inline-flex flex-wrap items-center justify-center rounded-2xl bg-[#2B313D] p-1.5 border border-[#4C566A]/70 shadow-inner gap-1">
             <button
               type="button"
               onClick={() => setCycle('monthly')}
-              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all ${
+              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
                 cycle === 'monthly'
-                  ? 'bg-[#3B4252] text-[#88C0D0] shadow-sm border border-[#4C566A]'
-                  : 'text-[#D8DEE9]/60 hover:text-[#ECEFF4]'
+                  ? 'bg-[#3B4252] text-[#FCE9D8] shadow-sm border border-[#D99B72]/50'
+                  : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
               }`}
             >
               Mensal
@@ -140,10 +144,10 @@ export default function PricingTiers() {
             <button
               type="button"
               onClick={() => setCycle('semiannual')}
-              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all ${
+              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
                 cycle === 'semiannual'
-                  ? 'bg-[#3B4252] text-[#88C0D0] shadow-sm border border-[#4C566A]'
-                  : 'text-[#D8DEE9]/60 hover:text-[#ECEFF4]'
+                  ? 'bg-[#3B4252] text-[#FCE9D8] shadow-sm border border-[#D99B72]/50'
+                  : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
               }`}
             >
               Semestral
@@ -152,14 +156,14 @@ export default function PricingTiers() {
             <button
               type="button"
               onClick={() => setCycle('annual')}
-              className={`flex items-center gap-2 rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold transition-all ${
+              className={`flex items-center gap-2 rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
                 cycle === 'annual'
-                  ? 'bg-[#88C0D0] text-[#242933] shadow-md font-black scale-102'
-                  : 'text-[#D8DEE9]/60 hover:text-[#ECEFF4]'
+                  ? 'border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] text-[#2E3440] shadow-md scale-102'
+                  : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
               }`}
             >
               <span>Anual</span>
-              <span className="rounded-full bg-[#A3BE8C] text-[#242933] px-2.5 py-0.5 text-[10px] font-black uppercase shadow-xs">
+              <span className="rounded-full bg-[#2E3440] text-[#FCE9D8] px-2.5 py-0.5 text-[10px] font-bold uppercase shadow-xs">
                 SETUP 100% GRÁTIS + 2 MESES OFF
               </span>
             </button>
@@ -178,13 +182,13 @@ export default function PricingTiers() {
               key={tier.id}
               className={`relative flex flex-col justify-between rounded-3xl p-6 sm:p-8 transition-all duration-300 overflow-hidden ${
                 tier.isHighlight
-                  ? 'bg-[#2E3440] border-2 border-[#88C0D0] shadow-2xl shadow-[#88C0D0]/10 lg:-translate-y-2'
-                  : 'bg-[#242933] border border-[#3B4252] shadow-xl hover:border-[#4C566A]'
+                  ? 'bg-gradient-to-b from-[#3B4252] via-[#323946] to-[#2B313D] border-2 border-[#D99B72] shadow-2xl shadow-[#FCE9D8]/10 lg:-translate-y-2'
+                  : 'bg-gradient-to-b from-[#323946] to-[#282E3A] border border-[#4C566A]/80 shadow-xl hover:border-[#D99B72]/60'
               }`}
             >
               {/* Badge Superior para Tier 3 */}
               {tier.isHighlight && tier.badge && (
-                <div className="absolute top-0 right-0 left-0 bg-[#88C0D0] py-1.5 text-center text-[10px] font-black uppercase tracking-wider text-[#242933] shadow-md">
+                <div className="absolute top-0 right-0 left-0 bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] py-1.5 text-center text-[10px] font-black uppercase tracking-wider text-[#2E3440] shadow-md">
                   {tier.badge}
                 </div>
               )}
@@ -192,40 +196,45 @@ export default function PricingTiers() {
               {/* Informações Principais */}
               <div className={`space-y-4 ${tier.isHighlight ? 'pt-3' : ''}`}>
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#ECEFF4]">{tier.name}</h3>
-                  <p className="text-xs text-[#88C0D0] font-medium mt-1 leading-relaxed">{tier.subtitle}</p>
+                  <h3
+                    className="text-xl sm:text-2xl font-bold text-[#ECEFF4]"
+                    style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
+                  >
+                    {tier.name}
+                  </h3>
+                  <p className="text-xs text-[#F4D3B8] font-medium mt-1 leading-relaxed">{tier.subtitle}</p>
                 </div>
 
                 {/* Bloco de Preço Parametrizado */}
-                <div className="pt-2 pb-4 border-b border-[#3B4252]">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-sm font-semibold text-[#D8DEE9]/60">R$</span>
-                    <span className="text-4xl sm:text-5xl font-black text-[#ECEFF4] tracking-tight">
+                <div className="pt-2 pb-4 border-b border-[#4C566A]/60">
+                  <div className="flex items-baseline gap-1 tabular-nums">
+                    <span className="text-sm font-semibold text-[#D8DEE9]/65">R$</span>
+                    <span className="text-4xl sm:text-5xl font-black text-[#ECEFF4] tracking-tight tabular-nums">
                       {currentPlan.price}
                     </span>
-                    <span className="text-xs font-semibold text-[#D8DEE9]/60">/mês</span>
+                    <span className="text-xs font-semibold text-[#D8DEE9]/65">/mês</span>
                     {isAnnual && (currentPlan as any).yearlyTotal && (
-                      <span className="text-[11px] font-mono text-[#A3BE8C] ml-1.5 font-bold">
+                      <span className="text-[11px] font-mono text-[#A3BE8C] ml-1.5 font-bold tabular-nums">
                         {(currentPlan as any).yearlyTotal}
                       </span>
                     )}
                   </div>
 
                   {/* Ancoragem de Setup */}
-                  <div className="mt-3 rounded-xl bg-[#2E3440]/80 p-3 border border-[#3B4252] text-xs space-y-1">
-                    <div className="flex items-center justify-between text-[#D8DEE9]/70">
+                  <div className="mt-3 rounded-xl bg-[#272D38]/90 p-3 border border-[#4C566A]/60 text-xs space-y-1">
+                    <div className="flex items-center justify-between text-[#D8DEE9]/75 gap-2">
                       <span>Taxa de Implantação / Setup:</span>
                       {isAnnual ? (
-                        <span className="text-[#A3BE8C] font-black uppercase text-[11px] bg-[#A3BE8C]/20 px-2 py-0.5 rounded border border-[#A3BE8C]/30">
+                        <span className="text-[#A3BE8C] font-black uppercase text-[11px] bg-[#A3BE8C]/20 px-2 py-0.5 rounded border border-[#A3BE8C]/30 whitespace-nowrap">
                           R$ 0,00 [SETUP GRÁTIS]
                         </span>
                       ) : (
-                        <span className="font-mono text-[#EBCB8B] font-bold">
+                        <span className="font-mono text-[#EBCB8B] font-bold tabular-nums whitespace-nowrap">
                           R$ {currentPlan.setup}
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-[#D8DEE9]/50 text-right font-medium">
+                    <div className="text-[10px] text-[#D8DEE9]/55 text-right font-medium">
                       {currentPlan.setupNote}
                     </div>
                   </div>
@@ -254,11 +263,11 @@ export default function PricingTiers() {
                 <button
                   type="button"
                   onClick={() => handleOpenCheckout(tier.id)}
-                  className={`w-full inline-flex items-center justify-center gap-2 rounded-2xl py-3.5 px-4 text-xs sm:text-sm font-black transition-all duration-200 shadow-lg text-center cursor-pointer ${
+                  className={
                     tier.isHighlight
-                      ? 'bg-[#88C0D0] text-[#242933] hover:bg-[#88C0D0]/90 shadow-[#88C0D0]/20 hover:scale-[1.02]'
-                      : 'bg-[#3B4252] text-[#ECEFF4] hover:bg-[#4C566A] hover:text-white border border-[#4C566A]'
-                  }`}
+                      ? `w-full py-3.5 px-4 text-xs sm:text-sm ${OPCAO2_CLASSES.peachCta}`
+                      : 'w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-4 text-xs sm:text-sm font-bold transition-all duration-200 shadow-lg text-center cursor-pointer bg-[#3B4252] text-[#ECEFF4] hover:bg-[#434C5E] border border-[#D99B72]/45 whitespace-nowrap'
+                  }
                 >
                   <span>{tier.ctaText}</span>
                   <span>&rarr;</span>
@@ -270,7 +279,7 @@ export default function PricingTiers() {
       </div>
 
       {/* Selo de Segurança e Confiança Asaas */}
-      <div className="mt-12 rounded-2xl border border-[#3B4252] bg-[#2E3440] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 text-xs text-[#D8DEE9]/80 shadow-md">
+      <div className="mt-12 rounded-2xl border border-[#D99B72]/35 bg-gradient-to-r from-[#323946] to-[#2B313D] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 text-xs text-[#D8DEE9]/85 shadow-md">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#88C0D0]/10 border border-[#88C0D0]/30 text-[#88C0D0] font-bold">
             🛡️

@@ -8,6 +8,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 
 export default function BentoShowcase() {
   const [mounted, setMounted] = useState(false);
@@ -66,7 +67,7 @@ export default function BentoShowcase() {
   ];
 
   return (
-    <section id="motor" className="relative py-20 sm:py-28 bg-[#242933] overflow-hidden">
+    <section id="motor" className="relative py-20 sm:py-28 bg-transparent border-t border-[#D99B72]/20 overflow-hidden">
       
       {/* ================================================================ */}
       {/* AURORA MESH GRADIENT DIFUSO (EFEITO LUXO / ALTO VALOR)           */}
@@ -102,10 +103,11 @@ export default function BentoShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#ECEFF4] leading-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#ECEFF4] leading-tight"
+            style={{ fontFamily: OPCAO2_TOKENS.typography.display }}
           >
             A Máquina de Faturamento{' '}
-            <span className="bg-gradient-to-r from-[#88C0D0] via-[#81A1C1] to-[#A3BE8C] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#FCE9D8] via-[#F4D3B8] to-[#88C0D0] bg-clip-text text-transparent">
               dos Negócios Locais
             </span>
           </motion.h2>

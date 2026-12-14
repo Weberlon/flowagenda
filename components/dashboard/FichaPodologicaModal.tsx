@@ -709,11 +709,11 @@ export function FichaPodologicaModal({
         </div>
 
         {/* Rodapé */}
-        <div className="flex items-center justify-end gap-3 border-t border-[#4C566A] bg-[#3B4252] px-6 py-4">
+        <div className="flex items-center justify-end gap-3 border-t border-[#D99B72]/30 bg-[#3B4252] px-6 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-[#4C566A] bg-[#2E3440] px-4 py-2 text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] cursor-pointer"
+            className="rounded-xl border border-[#4C566A] bg-[#2E3440] px-4 py-2 text-xs font-semibold text-[#ECEFF4] hover:bg-[#434C5E] cursor-pointer whitespace-nowrap"
           >
             Fechar
           </button>
@@ -721,7 +721,7 @@ export function FichaPodologicaModal({
             type="button"
             disabled={salvando}
             onClick={salvarFicha}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#A3BE8C] px-5 py-2 text-xs font-bold text-[#242933] hover:bg-[#A3BE8C]/90 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] px-5 py-2 text-xs font-bold text-[#2E3440] hover:brightness-[0.98] disabled:opacity-50 cursor-pointer whitespace-nowrap shadow-sm"
           >
             {salvando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             <span>{salvando ? 'Salvando...' : 'Salvar Ficha Podológica'}</span>
