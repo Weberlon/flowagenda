@@ -23,8 +23,10 @@ import {
 import { BrandLogo } from '@/components/BrandLogo';
 import {
   DEMO_NICHOS_LISTA,
+  obterImagemNichoDemo,
   obterPresetDemoNicho,
   resolverNichoDemo,
+  salvarReservaDemoMemoria,
   type DemoNichoId,
 } from '@/lib/demo-painel-data';
 
@@ -123,10 +125,19 @@ export function DemoAgendamentoClient({
   const [nicho, setNicho] = useState<DemoNichoId>(nichoInicial);
   const [modoFocado, setModoFocado] = useState<boolean>(modoFocadoInicial);
   const [seletorAberto, setSeletorAberto] = useState<boolean>(false);
+  const [logoCoachmarkAberto, setLogoCoachmarkAberto] = useState<boolean>(true);
 
   const { preset, dict } = obterPresetDemoNicho(nicho);
   const visualNicho = VISUAL_POR_NICHO[nicho];
   const IconeNicho = visualNicho.Icone;
+  const imagemNicho = obterImagemNichoDemo(nicho, nichoUrlRaw);
+  const [imgSrc, setImgSrc] = useState<string>(imagemNicho.localSrc);
+  const [imgFalhou, setImgFalhou] = useState<boolean>(false);
+
+  useEffect(() => {
+    setImgSrc(imagemNicho.localSrc);
+    setImgFalhou(false);
+  }, [imagemNicho.localSrc]);
 
   const servicosDemo = preset.servicos.map((s) => ({
     id: s.id,
@@ -196,65 +207,128 @@ export function DemoAgendamentoClient({
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
-  return (
-    <div className="min-h-screen bg-[#ECEFF4] text-[#2E3440] font-sans overflow-x-hidden">
-      {/* Faixa informativa do modo demonstração */}
-      <div className="border-b border-[#D8DEE9] bg-[#FFFFFF] px-4 py-2 text-xs text-[#4C566A]">
-        <div className="mx-auto max-w-5xl flex flex-wrap items-center justify-center sm:justify-between gap-2">
-          <div className="text-center sm:text-left">
-            <span className="font-semibold text-[#5E81AC]">
-              {modoFocado ? `Demonstração Exclusiva • ${preset.rotulo}` : 'Modo Demonstração Interativa'}
-            </span>{' '}
-            <span className="hidden sm:inline">
-              — Simule um agendamento completo sem gravar dados reais no banco.
-            </span>
-          </div>
+  const rolarPara = (id: string) => {
+    if (typeof document === 'undefined') return;
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
-          {modoFocado ? (
-            <div className="relative flex items-center gap-2">
+  return (
+    <div className="min-h-screen bg-[#ECEFF4] text-[#2E3440] font-sans overflow-x-hidden scroll-smooth">
+      {/* Cabeçalho Limpo e Editorial */}
+      <header className="sticky top-0 z-40 border-b border-[#D8DEE9] bg-[#FFFFFF]/95 backdrop-blur-md">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative hidden sm:block shrink-0">
               <button
                 type="button"
-                onClick={() => setSeletorAberto((prev) => !prev)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#D8DEE9] bg-[#ECEFF4] px-2.5 py-1 text-[11px] font-semibold text-[#4C566A] hover:bg-[#E5E9F0] hover:text-[#2E3440] transition-colors cursor-pointer"
+                onClick={() => setLogoCoachmarkAberto((prev) => !prev)}
+                className="inline-flex items-center rounded-lg border-2 border-dashed border-[#B45309]/65 bg-[#FFFBF5] px-3 py-1.5 text-[11px] font-extrabold tracking-[0.16em] text-[#B45309] uppercase shadow-sm hover:border-[#B45309] transition-colors cursor-pointer"
+                title="Espaço reservado para o logotipo do seu negócio"
               >
-                <span>Trocar segmento</span>
-                <ChevronDown className="h-3 w-3" />
+                [ SEU LOGO AQUI ]
               </button>
-              {seletorAberto && (
-                <div className="absolute right-0 top-full mt-1.5 z-50 w-48 rounded-xl border border-[#D8DEE9] bg-[#FFFFFF] p-1.5 shadow-lg">
-                  {DEMO_NICHOS_LISTA.map((item) => {
-                    const ativo = item.id === nicho;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => aplicarNicho(item.id)}
-                        className={`w-full text-left rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                          ativo
-                            ? 'bg-[#5E81AC] text-white'
-                            : 'text-[#2E3440] hover:bg-[#E5E9F0]'
-                        }`}
-                      >
-                        {item.rotulo}
-                      </button>
-                    );
-                  })}
+
+              {logoCoachmarkAberto && (
+                <div
+                  role="status"
+                  className="absolute left-0 top-full mt-2.5 z-50 w-64 rounded-xl border border-[#B45309]/40 bg-[#2E3440] px-3 py-2 text-[11px] text-[#ECEFF4] shadow-lg"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-2 left-6 inline-block text-xs leading-none text-[#2E3440] animate-bounce"
+                  >
+                    ▲
+                  </span>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="leading-snug">
+                      <strong className="text-[#EBCB8B]">Sua marca aqui:</strong> exibimos seu logotipo e identidade no topo da vitrine.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setLogoCoachmarkAberto(false)}
+                      aria-label="Fechar dica do logotipo"
+                      className="text-[#D8DEE9]/75 hover:text-white px-1 leading-none cursor-pointer shrink-0"
+                    >
+                      ✕
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="demo-segmento-select"
-                className="text-[11px] font-semibold text-[#4C566A]"
-              >
-                Segmento em demonstração:
-              </label>
+            <div className="flex items-center gap-2 min-w-0">
+              <IconeNicho className="h-4 w-4 text-[#5E81AC] stroke-[1.5] shrink-0" />
+              <span className="text-sm font-bold text-[#2E3440] truncate">
+                {preset.nomeEstabelecimento}
+              </span>
+              <span className="hidden md:inline-flex items-center rounded-full border border-[#D8DEE9] bg-[#ECEFF4] px-2 py-0.5 text-[10px] font-semibold text-[#4C566A] tabular-nums shrink-0">
+                5,0 ★
+              </span>
+            </div>
+          </div>
+
+          <nav className="hidden lg:flex items-center gap-6 text-xs font-medium text-[#4C566A]">
+            <a
+              href="#servicos"
+              onClick={(e) => {
+                e.preventDefault();
+                rolarPara('servicos');
+              }}
+              className="hover:text-[#2E3440] transition-colors"
+            >
+              {visualNicho.itemLabel === 'procedimento' ? 'Procedimentos' : 'Serviços'}
+            </a>
+            <a
+              href="#agendar"
+              onClick={(e) => {
+                e.preventDefault();
+                rolarPara('agendar');
+              }}
+              className="hover:text-[#2E3440] transition-colors"
+            >
+              Agendar
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {modoFocado ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setSeletorAberto((prev) => !prev)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#D8DEE9] bg-[#ECEFF4] px-2.5 py-1.5 text-[11px] font-semibold text-[#4C566A] hover:bg-[#E5E9F0] hover:text-[#2E3440] transition-colors cursor-pointer"
+                >
+                  <span className="hidden sm:inline">Trocar Segmento</span>
+                  <span className="sm:hidden">{preset.rotulo}</span>
+                  <ChevronDown className="h-3 w-3" />
+                </button>
+                {seletorAberto && (
+                  <div className="absolute right-0 top-full mt-1.5 z-50 w-48 rounded-xl border border-[#D8DEE9] bg-[#FFFFFF] p-1.5 shadow-lg">
+                    {DEMO_NICHOS_LISTA.map((item) => {
+                      const ativo = item.id === nicho;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => aplicarNicho(item.id)}
+                          className={`w-full text-left rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                            ativo
+                              ? 'bg-[#5E81AC] text-white'
+                              : 'text-[#2E3440] hover:bg-[#E5E9F0]'
+                          }`}
+                        >
+                          {item.rotulo}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
               <select
-                id="demo-segmento-select"
+                aria-label="Trocar Segmento"
                 value={nicho}
                 onChange={(e) => aplicarNicho(e.target.value as DemoNichoId)}
-                className="rounded-lg border border-[#D8DEE9] bg-[#ECEFF4] px-2.5 py-1 text-xs font-semibold text-[#2E3440] focus:outline-none focus:border-[#5E81AC] cursor-pointer"
+                className="rounded-lg border border-[#D8DEE9] bg-[#ECEFF4] px-2.5 py-1.5 text-[11px] font-semibold text-[#2E3440] focus:outline-none focus:border-[#5E81AC] cursor-pointer"
               >
                 {DEMO_NICHOS_LISTA.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -262,62 +336,173 @@ export function DemoAgendamentoClient({
                   </option>
                 ))}
               </select>
-            </div>
-          )}
-        </div>
-      </div>
+            )}
 
-      {/* Cabeçalho */}
-      <header className="border-b border-[#D8DEE9] bg-[#FFFFFF]/95 backdrop-blur-xl sticky top-0 z-40 shadow-sm">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8DEE9] bg-[#E5E9F0] px-3 py-1.5 text-xs font-semibold text-[#2E3440] hover:bg-[#D8DEE9] transition-colors shrink-0"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden xs:inline sm:inline">Voltar ao site</span>
-            </Link>
-            <BrandLogo variant="sm" showText={false} />
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
             <Link
               href={`/demo/painel?nicho=${nicho}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8DEE9] bg-[#E5E9F0] px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-[#2E3440] hover:bg-[#D8DEE9] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#5E81AC] px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#4C6E96] transition-colors"
             >
-              <span>Painel do Lojista</span>
-            </Link>
-            <Link
-              href="/#planos"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#5E81AC] px-3.5 sm:px-4 py-2 text-xs font-bold text-white hover:bg-[#4C6E96] transition-colors shadow-sm"
-            >
-              <span>Ativar no Meu Negócio</span>
-              <ArrowRight className="h-3.5 w-3.5 hidden sm:inline" />
+              <span className="hidden sm:inline">Ir para o Painel &rarr;</span>
+              <span className="sm:hidden">Painel &rarr;</span>
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 sm:px-6 py-8 sm:py-10 space-y-5">
-        {/* Cartão do estabelecimento fictício */}
-        <div className="rounded-3xl border border-[#D8DEE9] bg-[#FFFFFF] p-5 sm:p-8 shadow-sm space-y-6">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-16 space-y-16">
+        {/* Hero Editorial em Duas Colunas */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="relative inline-block sm:hidden">
+              <button
+                type="button"
+                onClick={() => setLogoCoachmarkAberto((prev) => !prev)}
+                className="inline-flex items-center gap-2 rounded-lg border-2 border-dashed border-[#B45309]/65 bg-[#FFFBF5] px-3 py-1.5 text-[11px] font-extrabold tracking-[0.16em] text-[#B45309] uppercase shadow-sm"
+              >
+                [ SEU LOGO AQUI ]
+              </button>
+              {logoCoachmarkAberto && (
+                <div className="mt-2 rounded-xl border border-[#B45309]/40 bg-[#2E3440] px-3 py-2 text-[11px] text-[#ECEFF4] shadow-md flex items-start justify-between gap-2">
+                  <span className="leading-snug">
+                    <strong className="text-[#EBCB8B]">↑ Sua marca aqui:</strong> logotipo e identidade do seu negócio.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLogoCoachmarkAberto(false)}
+                    aria-label="Fechar dica do logotipo"
+                    className="text-[#D8DEE9]/75 hover:text-white px-1 shrink-0"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B45309]">
+              {preset.rotulo} • Agenda Online
+            </p>
+
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.02em] text-[#2E3440] leading-[1.12]">
+              Atendimento com hora marcada e confirmação imediata.
+            </h1>
+
+            <p className="text-base text-[#4C566A] leading-relaxed max-w-lg">
+              Escolha o {visualNicho.itemLabel} desejado, selecione o {dict.profissionalSingular.toLowerCase()} e reserve seu horário sem espera.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <a
+                href="#agendar"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setLogoCoachmarkAberto(false);
+                  rolarPara('agendar');
+                }}
+                className="min-h-[48px] inline-flex items-center justify-center rounded-xl border border-[#96431C] bg-[#C25E2E] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#A84E23] active:scale-[0.99] transition-all shadow-sm"
+              >
+                Agende Aqui Seu Horário &rarr;
+              </a>
+              <span className="text-xs font-medium text-[#4C566A]">
+                Confirmação por PIN no WhatsApp
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-[#D8DEE9] bg-[#FFFFFF] p-2.5 shadow-sm">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#ECEFF4] flex items-center justify-center">
+                {!imgFalhou ? (
+                  <img
+                    src={imgSrc}
+                    alt={imagemNicho.alt}
+                    onError={() => {
+                      if (imgSrc !== imagemNicho.fallbackSrc) {
+                        setImgSrc(imagemNicho.fallbackSrc);
+                      } else {
+                        setImgFalhou(true);
+                      }
+                    }}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center gap-2 p-8 text-center text-[#4C566A]">
+                    <IconeNicho className="h-9 w-9 text-[#5E81AC] stroke-[1.5]" />
+                    <span className="text-xs font-medium">{preset.rotulo}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Faixa de Serviços em Destaque (3 Cards Horizontais) */}
+        <section id="servicos" className="space-y-6 scroll-mt-24">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#D8DEE9] pb-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5E81AC]">
+                {visualNicho.itemLabel === 'procedimento' ? 'Procedimentos' : 'Serviços'} em destaque
+              </p>
+              <h2 className="font-serif text-2xl sm:text-[28px] font-bold tracking-[-0.015em] text-[#2E3440] mt-1">
+                Opções com horário reservado
+              </h2>
+            </div>
+            <p className="text-xs text-[#4C566A]">
+              Duração transparente e atendimento pontual
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {servicosDemo.slice(0, 3).map((s) => (
+              <div
+                key={s.id}
+                className="flex flex-col justify-between rounded-2xl border border-[#D8DEE9] bg-[#FFFFFF] p-6 shadow-sm space-y-5"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-base font-bold text-[#2E3440] leading-snug">
+                      {s.nome}
+                    </h3>
+                    <span className="text-sm font-bold text-[#2F6F4E] font-mono tabular-nums shrink-0">
+                      {s.preco}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#4C566A] leading-relaxed tabular-nums">
+                    Atendimento individualizado com duração prevista de {s.duracaoMinutos} minutos.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setServicoId(s.id);
+                    setEtapa('selecao');
+                    rolarPara('agendar');
+                  }}
+                  className="min-h-[44px] w-full rounded-xl border border-[#D8DEE9] bg-[#E5E9F0] px-4 py-2.5 text-xs font-bold text-[#2E3440] hover:bg-[#D8DEE9] transition-colors cursor-pointer"
+                >
+                  Selecionar Horário
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Formulário de Agendamento (#agendar) */}
+        <section
+          id="agendar"
+          className="mx-auto max-w-3xl rounded-3xl border border-[#D8DEE9] bg-[#FFFFFF] p-5 sm:p-8 shadow-sm space-y-6 scroll-mt-24"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8DEE9] pb-5">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="h-12 w-12 rounded-2xl bg-[#5E81AC] text-white flex items-center justify-center font-black text-base shadow-sm shrink-0">
-                <IconeNicho className="h-6 w-6" />
+              <div className="h-11 w-11 rounded-xl bg-[#5E81AC] text-white flex items-center justify-center shrink-0">
+                <IconeNicho className="h-5 w-5 stroke-[1.75]" />
               </div>
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-lg sm:text-xl font-black text-[#2E3440] truncate">
-                    {preset.nomeEstabelecimento}
-                  </h1>
-                  <span className="rounded-full bg-[#A3BE8C]/25 border border-[#A3BE8C] px-2.5 py-0.5 text-[10px] font-bold text-[#2E3440] tabular-nums">
-                    5.0 ★ Google
-                  </span>
-                </div>
+                <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.015em] text-[#2E3440] truncate">
+                  {dict.agendamentoSingular} Online
+                </h2>
                 <p className="text-xs text-[#4C566A] mt-0.5">
-                  {dict.agendamentoSingular} online com trava de 10 minutos e validação por PIN ({preset.rotulo})
+                  Trava provisória de 10 minutos com validação por PIN ({preset.rotulo})
                 </p>
               </div>
             </div>
@@ -498,7 +683,22 @@ export function DemoAgendamentoClient({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setEtapa('confirmado')}
+                  onClick={() => {
+                    const servicoRaw = preset.servicos.find((s) => s.id === servicoAtual?.id) || preset.servicos[0];
+                    salvarReservaDemoMemoria(nicho, {
+                      id: `demo-sync-${Date.now()}`,
+                      clienteNome: `${(nomeCliente || dict.clienteSingular).trim()} (Reserva Demo)`,
+                      servico: servicoAtual?.nome || servicoRaw?.nome || 'Atendimento',
+                      profissional:
+                        profissionalId === 'qualquer'
+                          ? profissionaisUnicos[0] || dict.profissionalSingular
+                          : profissionalAtual.nome,
+                      horario,
+                      valor: servicoRaw?.preco ?? 0,
+                      status: 'confirmado',
+                    });
+                    setEtapa('confirmado');
+                  }}
                   className="min-h-[44px] rounded-xl bg-[#A3BE8C] px-6 py-2.5 text-xs font-bold text-[#2E3440] hover:bg-[#93b379] transition-colors cursor-pointer shadow-sm"
                 >
                   Confirmar Agendamento
@@ -532,16 +732,21 @@ export function DemoAgendamentoClient({
                   Testar novamente
                 </button>
                 <Link
+                  href={`/demo/painel?nicho=${nicho}`}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#A3BE8C] px-6 py-2.5 text-xs font-bold text-[#2E3440] hover:bg-[#93b379] transition-colors shadow-sm"
+                >
+                  <span>Ver Este Horário na Agenda do Lojista &rarr;</span>
+                </Link>
+                <Link
                   href="/#planos"
                   className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#5E81AC] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#4C6E96] transition-colors shadow-sm"
                 >
-                  <Sparkles className="h-4 w-4" />
                   <span>Quero isso no meu negócio</span>
                 </Link>
               </div>
             </div>
           )}
-        </div>
+        </section>
       </main>
     </div>
   );

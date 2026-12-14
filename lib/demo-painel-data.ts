@@ -139,6 +139,132 @@ export function resolverNichoDemo(
   return { nicho: fallback, foiInformado: false };
 }
 
+export interface DemoImagemNicho {
+  localSrc: string;
+  fallbackSrc: string;
+  alt: string;
+}
+
+export function obterImagemNichoDemo(
+  nicho: DemoNichoId,
+  rawParam?: string | null
+): DemoImagemNicho {
+  const rawNorm = (rawParam || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  if (rawNorm.includes('sobrancelha')) {
+    return {
+      localSrc: '/images/nichos/sobrancelhas.jpg',
+      fallbackSrc:
+        'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
+      alt: 'Estúdio de design de sobrancelhas e visagismo',
+    };
+  }
+  if (rawNorm.includes('unha') || rawNorm.includes('nail')) {
+    return {
+      localSrc: '/images/nichos/unhas.jpg',
+      fallbackSrc:
+        'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
+      alt: 'Estúdio especializado em nail design e alongamento',
+    };
+  }
+
+  switch (nicho) {
+    case 'clinica_estetica':
+      return {
+        localSrc: '/images/nichos/estetica.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80',
+        alt: 'Ambiente editorial de estética avançada',
+      };
+    case 'dentista':
+      return {
+        localSrc: '/images/nichos/odontologia.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80',
+        alt: 'Consultório odontológico contemporâneo',
+      };
+    case 'podologia':
+      return {
+        localSrc: '/images/nichos/podologia.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80',
+        alt: 'Sala clínica de podologia',
+      };
+    case 'salao_beleza':
+      return {
+        localSrc: '/images/nichos/unhas.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
+        alt: 'Estúdio de beleza e design',
+      };
+    case 'barbearia':
+      return {
+        localSrc: '/images/nichos/barbearia.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80',
+        alt: 'Barbearia clássica e atendimento com hora marcada',
+      };
+    case 'pet_shop':
+      return {
+        localSrc: '/images/nichos/petshop.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80',
+        alt: 'Cuidado especializado para pets',
+      };
+    case 'psicologia':
+      return {
+        localSrc: '/images/nichos/sobrancelhas.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+        alt: 'Consultório reservado e acolhedor',
+      };
+    case 'estudio_tatuagem':
+      return {
+        localSrc: '/images/nichos/barbearia.jpg',
+        fallbackSrc:
+          'https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=900&q=80',
+        alt: 'Estúdio autoral com atendimento agendado',
+      };
+  }
+}
+
+const DEMO_RESERVA_STORAGE_KEY = 'flowagenda_demo_reservas_v1';
+
+export function salvarReservaDemoMemoria(
+  nicho: DemoNichoId,
+  agendamento: DemoAgendamentoItem
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = window.sessionStorage.getItem(DEMO_RESERVA_STORAGE_KEY);
+    const mapa: Partial<Record<DemoNichoId, DemoAgendamentoItem[]>> = raw
+      ? JSON.parse(raw)
+      : {};
+    const listaAtual = Array.isArray(mapa[nicho]) ? mapa[nicho]! : [];
+    const semDuplicata = listaAtual.filter((item) => item.id !== agendamento.id);
+    mapa[nicho] = [agendamento, ...semDuplicata].slice(0, 6);
+    window.sessionStorage.setItem(DEMO_RESERVA_STORAGE_KEY, JSON.stringify(mapa));
+  } catch {
+    // Ignora restrições de storage em navegação privada
+  }
+}
+
+export function lerReservasDemoMemoria(nicho: DemoNichoId): DemoAgendamentoItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.sessionStorage.getItem(DEMO_RESERVA_STORAGE_KEY);
+    if (!raw) return [];
+    const mapa: Partial<Record<DemoNichoId, DemoAgendamentoItem[]>> = JSON.parse(raw);
+    return Array.isArray(mapa[nicho]) ? mapa[nicho]! : [];
+  } catch {
+    return [];
+  }
+}
+
 export function obterPresetDemoNicho(nicho: DemoNichoId): {
   preset: DemoNichoPreset;
   dict: NicheDictionary;
