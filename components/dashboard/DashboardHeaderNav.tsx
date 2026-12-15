@@ -41,6 +41,7 @@ export function DashboardHeaderNav({
   const navLinks = [
     { href: '/dashboard', label: 'Agenda & Métricas', icon: Calendar },
     { href: '/dashboard/servicos', label: 'Serviços', icon: Scissors },
+    { href: '/dashboard/equipe', label: 'Equipe', icon: Users },
     { href: '/dashboard/clientes', label: 'Clientes (CRM)', icon: Users },
     { href: '/dashboard/configuracoes', label: 'Configurações IA', icon: Settings },
   ];

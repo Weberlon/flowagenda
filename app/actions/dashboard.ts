@@ -68,7 +68,7 @@ async function syncKnowledgeBaseServicos(dbClient: any, lojistaId: string) {
   }
 }
 
-async function resolveDashboardLojista(supabase: any, userId: string) {
+export async function resolveDashboardLojista(supabase: any, userId: string) {
   const { data: profile } = await supabase
     .from('profiles')
     .select('role')

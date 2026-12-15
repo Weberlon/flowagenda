@@ -167,6 +167,13 @@ export default async function DashboardLayout({
             <span>Serviços</span>
           </Link>
           <Link
+            href="/dashboard/equipe"
+            className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[#D8DEE9] hover:bg-[#3B4252] hover:text-[#ECEFF4] transition-colors"
+          >
+            <Users className="h-4 w-4 text-[#88C0D0]" />
+            <span>Equipe</span>
+          </Link>
+          <Link
             href="/dashboard/clientes"
             className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[#D8DEE9] hover:bg-[#3B4252] hover:text-[#ECEFF4] transition-colors"
           >
