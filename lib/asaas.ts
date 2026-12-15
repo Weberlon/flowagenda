@@ -16,6 +16,11 @@ export interface CreateAsaasPixInput {
   value: number;
   description: string;
   externalReference?: string;
+  split?: Array<{
+    walletId: string;
+    percentualValue?: number;
+    fixedValue?: number;
+  }>;
 }
 
 export interface AsaasPixResult {
@@ -104,6 +109,7 @@ export async function createAsaasPixPayment(data: CreateAsaasPixInput): Promise<
         dueDate: today,
         description: data.description,
         externalReference: data.externalReference,
+        ...(data.split && data.split.length > 0 ? { split: data.split } : {}),
       }),
     });
 
