@@ -19,6 +19,9 @@ import {
   History,
   Plus,
   Trash2,
+  Sparkles,
+  Copy,
+  Check,
 } from 'lucide-react';
 
 export interface FichaPodologicaDemoData {
@@ -145,6 +148,13 @@ export function FichaPodologicaModal({
   const [novoProcedimento, setNovoProcedimento] = useState('');
   const [retornoDias, setRetornoDias] = useState<number>(30);
   const [cuidadosDomiciliares, setCuidadosDomiciliares] = useState('');
+  const [alertasClinicos, setAlertasClinicos] = useState<string[]>([]);
+  const [statusTratamento, setStatusTratamento] = useState<
+    'Em acompanhamento' | 'Curativo / revisão' | 'Manutenção preventiva' | 'Alta / concluído'
+  >('Em acompanhamento');
+  const [dataRetornoPrevisto, setDataRetornoPrevisto] = useState('');
+  const [resumoPaciente, setResumoPaciente] = useState('');
+  const [copiadoResumo, setCopiadoResumo] = useState(false);
 
   const carregarFicha = useCallback(async () => {
     if (!isOpen) return;
@@ -618,6 +628,78 @@ export function FichaPodologicaModal({
                     </div>
                   </div>
 
+                  {/* Alertas Clínicos + Status do Tratamento + Data Prevista */}
+                  <div className="rounded-2xl border border-[#4C566A] bg-[#3B4252] p-4 space-y-3">
+                    <div>
+                      <span className="block text-xs font-bold text-[#EBCB8B] mb-2">
+                        Alertas Clínicos & Fatores de Atenção
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          'Pé diabético / atenção redobrada',
+                          'Sensibilidade / dor local',
+                          'Uso de anticoagulante',
+                          'Alergia a produto/curativo',
+                          'Sem restrições relatadas',
+                        ].map((alerta) => {
+                          const ativo = alertasClinicos.includes(alerta);
+                          return (
+                            <button
+                              key={alerta}
+                              type="button"
+                              onClick={() =>
+                                setAlertasClinicos((prev) =>
+                                  prev.includes(alerta)
+                                    ? prev.filter((a) => a !== alerta)
+                                    : [...prev, alerta]
+                                )
+                              }
+                              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold border transition whitespace-nowrap cursor-pointer ${
+                                ativo
+                                  ? 'border-[#D99B72] bg-[#FCE9D8] text-[#2E3440]'
+                                  : 'border-[#4C566A] bg-[#2E3440] text-[#D8DEE9] hover:bg-[#434C5E]'
+                              }`}
+                            >
+                              {alerta}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-[#88C0D0] mb-1">
+                          Status do Tratamento
+                        </label>
+                        <select
+                          value={statusTratamento}
+                          onChange={(e) =>
+                            setStatusTratamento(e.target.value as typeof statusTratamento)
+                          }
+                          className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4]"
+                        >
+                          <option value="Em acompanhamento">Em acompanhamento</option>
+                          <option value="Curativo / revisão">Curativo / revisão</option>
+                          <option value="Manutenção preventiva">Manutenção preventiva</option>
+                          <option value="Alta / concluído">Alta / concluído</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-[#88C0D0] mb-1">
+                          Data Prevista de Retorno
+                        </label>
+                        <input
+                          type="text"
+                          value={dataRetornoPrevisto}
+                          onChange={(e) => setDataRetornoPrevisto(e.target.value)}
+                          placeholder="DD/MM/AAAA"
+                          className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs font-mono tabular-nums text-[#ECEFF4]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="rounded-2xl border border-[#4C566A] bg-[#3B4252] p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <label className="block text-xs font-bold text-[#ECEFF4]">
@@ -708,8 +790,73 @@ export function FichaPodologicaModal({
           )}
         </div>
 
+        {resumoPaciente && (
+          <div className="mx-6 mb-3 rounded-xl border border-[#4C566A] bg-[#242933] p-3 space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-[#ECEFF4]">
+                Resumo pronto para revisão e envio (WhatsApp)
+              </span>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(resumoPaciente);
+                    setCopiadoResumo(true);
+                    setTimeout(() => setCopiadoResumo(false), 2500);
+                  } catch {
+                    // ignore
+                  }
+                }}
+                className="inline-flex items-center gap-1 rounded-md border border-[#4C566A] bg-[#2E3440] px-2 py-0.5 text-[11px] font-semibold text-[#ECEFF4] hover:bg-[#3B4252] whitespace-nowrap"
+              >
+                {copiadoResumo ? (
+                  <>
+                    <Check className="h-3 w-3 text-[#A3BE8C]" />
+                    <span>Copiado</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" />
+                    <span>Copiar</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <textarea
+              rows={4}
+              value={resumoPaciente}
+              onChange={(e) => setResumoPaciente(e.target.value)}
+              className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] p-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+            />
+          </div>
+        )}
+
         {/* Rodapé */}
-        <div className="flex items-center justify-end gap-3 border-t border-[#D99B72]/30 bg-[#3B4252] px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D99B72]/30 bg-[#3B4252] px-6 py-4">
+          <button
+            type="button"
+            onClick={() => {
+              const linhas = [
+                `Olá, ${clienteNome}! Segue o resumo do seu atendimento podológico:`,
+                '',
+                `• *Status:* ${statusTratamento}`,
+                cuidadosDomiciliares.trim()
+                  ? `• *Orientações domiciliares:* ${cuidadosDomiciliares.trim()}`
+                  : null,
+                `• *Retorno recomendado:* em ${retornoDias} dias${
+                  dataRetornoPrevisto.trim() ? ` (${dataRetornoPrevisto.trim()})` : ''
+                }`,
+              ].filter((l) => l !== null);
+              setResumoPaciente(linhas.join('\n'));
+              setCopiadoResumo(false);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B72] bg-[#FCE9D8] px-3.5 py-2 text-xs font-bold text-[#2E3440] hover:brightness-95 whitespace-nowrap cursor-pointer"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#C25E2E]" />
+            <span>Gerar Resumo para o Paciente</span>
+          </button>
+
+          <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onClose}
@@ -726,6 +873,7 @@ export function FichaPodologicaModal({
             {salvando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             <span>{salvando ? 'Salvando...' : 'Salvar Ficha Podológica'}</span>
           </button>
+          </div>
         </div>
       </div>
     </div>

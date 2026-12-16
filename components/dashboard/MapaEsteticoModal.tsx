@@ -31,6 +31,8 @@ import {
   Tag,
   Scan,
   Columns2,
+  Copy,
+  Check,
 } from 'lucide-react';
 
 export interface MapaEsteticoDemoData {
@@ -124,19 +126,24 @@ const STATUS_OPCOES: {
   badgeClass: string;
 }[] = [
   {
+    id: 'planejado',
+    label: 'Planejado',
+    badgeClass: 'border-[#5E81AC]/35 bg-[#5E81AC]/15 text-[#2E3440]',
+  },
+  {
+    id: 'em_andamento',
+    label: 'Em andamento',
+    badgeClass: 'border-[#C25E2E]/35 bg-[#EBCB8B]/40 text-[#2E3440]',
+  },
+  {
     id: 'concluido',
     label: 'Concluído',
     badgeClass: 'border-[#2F6F4E]/35 bg-[#A3BE8C]/35 text-[#2E3440]',
   },
   {
-    id: 'em_andamento',
-    label: 'Em andamento',
-    badgeClass: 'border-[#D99B72] bg-[#FCE9D8] text-[#B45309]',
-  },
-  {
-    id: 'agendado',
-    label: 'Agendado',
-    badgeClass: 'border-[#5E81AC]/40 bg-[#88C0D0]/30 text-[#2E3440]',
+    id: 'retorno_previsto',
+    label: 'Retorno previsto',
+    badgeClass: 'border-[#C25E2E]/40 bg-[#F3E2CA] text-[#8F3F1A]',
   },
 ];
 
@@ -242,8 +249,16 @@ export function MapaEsteticoModal({
   const [regiao, setRegiao] = useState<string>('Frontal / Testa');
   const [procedimento, setProcedimento] = useState('');
   const [produtoOuDose, setProdutoOuDose] = useState('');
+  const [produtoMarca, setProdutoMarca] = useState('');
+  const [lote, setLote] = useState('');
+  const [validade, setValidade] = useState('');
+  const [intervaloRetornoDias, setIntervaloRetornoDias] = useState('');
+  const [intercorrencia, setIntercorrencia] = useState('');
+  const [orientacaoPosSessao, setOrientacaoPosSessao] = useState('');
   const [statusNovo, setStatusNovo] = useState<StatusMarcadorEstetico>('concluido');
   const [observacao, setObservacao] = useState('');
+  const [resumoClienteTexto, setResumoClienteTexto] = useState('');
+  const [resumoClienteCopiado, setResumoClienteCopiado] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -466,6 +481,12 @@ export function MapaEsteticoModal({
       regiao: regiao.trim() || 'Ponto Personalizado',
       procedimento: procedimento.trim(),
       produtoOuDose: produtoOuDose.trim() || undefined,
+      produtoMarca: produtoMarca.trim() || undefined,
+      lote: lote.trim() || undefined,
+      validade: validade.trim() || undefined,
+      intervaloRetornoDias: intervaloRetornoDias ? Number(intervaloRetornoDias) : undefined,
+      intercorrencia: intercorrencia.trim() || undefined,
+      orientacaoPosSessao: orientacaoPosSessao.trim() || undefined,
       status: statusNovo,
       observacao: observacao.trim() || undefined,
       dataRegistro: new Date().toLocaleDateString('pt-BR'),
@@ -476,16 +497,45 @@ export function MapaEsteticoModal({
     setPendingPoint(null);
     setProcedimento('');
     setProdutoOuDose('');
+    setProdutoMarca('');
+    setLote('');
+    setValidade('');
+    setIntervaloRetornoDias('');
+    setIntercorrencia('');
+    setOrientacaoPosSessao('');
     setObservacao('');
   };
 
   const handleUpdateMarker = (
     markerId: string,
-    field: 'regiao' | 'procedimento' | 'produtoOuDose' | 'observacao' | 'status',
+    field:
+      | 'regiao'
+      | 'procedimento'
+      | 'produtoOuDose'
+      | 'produtoMarca'
+      | 'lote'
+      | 'validade'
+      | 'intervaloRetornoDias'
+      | 'intercorrencia'
+      | 'orientacaoPosSessao'
+      | 'observacao'
+      | 'status',
     value: string
   ) => {
     setMarcadores((prev) =>
-      prev.map((m) => (m.id === markerId ? { ...m, [field]: value } : m))
+      prev.map((m) =>
+        m.id === markerId
+          ? {
+              ...m,
+              [field]:
+                field === 'intervaloRetornoDias'
+                  ? value
+                    ? Number(value)
+                    : undefined
+                  : value,
+            }
+          : m
+      )
     );
   };
 
@@ -1024,6 +1074,86 @@ export function MapaEsteticoModal({
                         </div>
                       </div>
 
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div>
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
+                            Produto / Marca
+                          </label>
+                          <input
+                            type="text"
+                            value={produtoMarca}
+                            onChange={(e) => setProdutoMarca(e.target.value)}
+                            placeholder="Ex: Botox, Rennova..."
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
+                            Lote
+                          </label>
+                          <input
+                            type="text"
+                            value={lote}
+                            onChange={(e) => setLote(e.target.value)}
+                            placeholder="Ex: L2409A"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-mono tabular-nums text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
+                            Validade
+                          </label>
+                          <input
+                            type="text"
+                            value={validade}
+                            onChange={(e) => setValidade(e.target.value)}
+                            placeholder="MM/AAAA"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-mono tabular-nums text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
+                            Retorno / Manutenção (dias)
+                          </label>
+                          <input
+                            type="number"
+                            min={1}
+                            value={intervaloRetornoDias}
+                            onChange={(e) => setIntervaloRetornoDias(e.target.value)}
+                            placeholder="Ex: 15, 30, 120"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs tabular-nums text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
+                            Intercorrência / Sensibilidade
+                          </label>
+                          <input
+                            type="text"
+                            value={intercorrencia}
+                            onChange={(e) => setIntercorrencia(e.target.value)}
+                            placeholder="Ex: Leve eritema local"
+                            className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[10.5px] font-bold text-[#2E3440] block mb-1">
+                          Orientação Pós-Sessão (para a cliente)
+                        </label>
+                        <input
+                          type="text"
+                          value={orientacaoPosSessao}
+                          onChange={(e) => setOrientacaoPosSessao(e.target.value)}
+                          placeholder="Ex: Evitar sol direto, maquiagem e exercício físico por 24h; usar FPS 50."
+                          className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                        />
+                      </div>
+
                       <input
                         type="text"
                         value={observacao}
@@ -1191,6 +1321,92 @@ export function MapaEsteticoModal({
                                   </div>
                                 </div>
 
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                  <div>
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
+                                      Produto / Marca
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={m.produtoMarca || ''}
+                                      onChange={(e) =>
+                                        handleUpdateMarker(m.id, 'produtoMarca', e.target.value)
+                                      }
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                                    />
+                                  </div>
+                                  <div>
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
+                                      Lote
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={m.lote || ''}
+                                      onChange={(e) =>
+                                        handleUpdateMarker(m.id, 'lote', e.target.value)
+                                      }
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-mono tabular-nums text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                                    />
+                                  </div>
+                                  <div>
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
+                                      Validade
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={m.validade || ''}
+                                      onChange={(e) =>
+                                        handleUpdateMarker(m.id, 'validade', e.target.value)
+                                      }
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-mono tabular-nums text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                                    />
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                  <div>
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
+                                      Retorno (dias)
+                                    </label>
+                                    <input
+                                      type="number"
+                                      min={1}
+                                      value={m.intervaloRetornoDias ?? ''}
+                                      onChange={(e) =>
+                                        handleUpdateMarker(m.id, 'intervaloRetornoDias', e.target.value)
+                                      }
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs tabular-nums text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                                    />
+                                  </div>
+                                  <div>
+                                    <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
+                                      Intercorrência / Sensibilidade
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={m.intercorrencia || ''}
+                                      onChange={(e) =>
+                                        handleUpdateMarker(m.id, 'intercorrencia', e.target.value)
+                                      }
+                                      className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                                    />
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
+                                    Orientação Pós-Sessão
+                                  </label>
+                                  <input
+                                    type="text"
+                                    value={m.orientacaoPosSessao || ''}
+                                    onChange={(e) =>
+                                      handleUpdateMarker(m.id, 'orientacaoPosSessao', e.target.value)
+                                    }
+                                    className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                                  />
+                                </div>
+
                                 <div>
                                   <label className="text-[10px] font-bold text-[#2E3440] block mb-1">
                                     Observações
@@ -1297,12 +1513,90 @@ export function MapaEsteticoModal({
 
                 {/* Rodapé do Painel Direito (Opção 2) */}
                 <div className="pt-2 border-t border-[#DFD2BA] space-y-2.5">
-                  <div className="text-[11px] text-[#4C566A] tabular-nums">
-                    <strong className="text-[#2E3440]">Total:</strong> {marcadoresDaAba.length}{' '}
-                    {marcadoresDaAba.length === 1 ? 'ponto nesta vista' : 'pontos nesta vista'} •{' '}
-                    {marcadores.length} no prontuário completo
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4C566A] tabular-nums">
+                    <span>
+                      <strong className="text-[#2E3440]">Total:</strong> {marcadoresDaAba.length}{' '}
+                      {marcadoresDaAba.length === 1 ? 'ponto nesta vista' : 'pontos nesta vista'} •{' '}
+                      {marcadores.length} no prontuário completo
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const linhas = [
+                          `Olá, ${clienteNome}! Segue o resumo do seu atendimento estético:`,
+                          '',
+                          ...marcadores.map((m, idx) => {
+                            const partes = [
+                              `${idx + 1}. *${m.procedimento}* (${m.regiao || m.vista})`,
+                              m.produtoMarca || m.produtoOuDose
+                                ? `   • Produto/Medida: ${[m.produtoMarca, m.produtoOuDose].filter(Boolean).join(' — ')}`
+                                : null,
+                              m.orientacaoPosSessao
+                                ? `   • Cuidados pós-sessão: ${m.orientacaoPosSessao}`
+                                : null,
+                              m.intervaloRetornoDias
+                                ? `   • Retorno sugerido: em ${m.intervaloRetornoDias} dias`
+                                : null,
+                            ].filter(Boolean);
+                            return partes.join('\n');
+                          }),
+                          '',
+                          observacoesGerais.trim()
+                            ? `Observações gerais: ${observacoesGerais.trim()}`
+                            : null,
+                        ].filter((l) => l !== null);
+                        setResumoClienteTexto(linhas.join('\n'));
+                        setResumoClienteCopiado(false);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFD2BA] bg-[#FBF2E8] px-2.5 py-1 text-[11px] font-semibold text-[#8F3F1A] hover:bg-[#F3E2CA] whitespace-nowrap print:hidden"
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      <span>Gerar Resumo para a Cliente</span>
+                    </button>
                   </div>
-                  <div className="flex items-center gap-2.5 print:hidden">
+
+                  {resumoClienteTexto && (
+                    <div className="rounded-xl border border-[#DFD2BA] bg-[#FBF2E8] p-2.5 space-y-1.5 print:hidden">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10.5px] font-bold text-[#2E3440]">
+                          Resumo pronto para revisão e envio (WhatsApp)
+                        </span>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(resumoClienteTexto);
+                              setResumoClienteCopiado(true);
+                              setTimeout(() => setResumoClienteCopiado(false), 2500);
+                            } catch {
+                              // ignore
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 rounded-md border border-[#DFD2BA] bg-[#FFFFFF] px-2 py-0.5 text-[10.5px] font-semibold text-[#2E3440] hover:bg-[#F3E2CA] whitespace-nowrap"
+                        >
+                          {resumoClienteCopiado ? (
+                            <>
+                              <Check className="w-3 h-3 text-[#2F6F4E]" />
+                              <span>Copiado</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3 h-3" />
+                              <span>Copiar</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                      <textarea
+                        rows={4}
+                        value={resumoClienteTexto}
+                        onChange={(e) => setResumoClienteTexto(e.target.value)}
+                        className="w-full rounded-lg border border-[#DFD2BA] bg-[#FFFFFF] p-2 text-[11px] text-[#2E3440] focus:border-[#C25E2E] focus:outline-none"
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2.5 print:hidden">
                     <button
                       type="button"
                       disabled={saving || loading}

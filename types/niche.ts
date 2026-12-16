@@ -84,7 +84,12 @@ export type VistaMapaEstetico =
   | 'corporal_frente'
   | 'corporal_costas';
 
-export type StatusMarcadorEstetico = 'concluido' | 'em_andamento' | 'agendado';
+export type StatusMarcadorEstetico =
+  | 'planejado'
+  | 'em_andamento'
+  | 'concluido'
+  | 'retorno_previsto'
+  | 'agendado';
 
 export interface MarcadorEstetico {
   id: string;
@@ -94,6 +99,12 @@ export interface MarcadorEstetico {
   regiao?: string;
   procedimento: string;
   produtoOuDose?: string;
+  produtoMarca?: string;
+  lote?: string;
+  validade?: string;
+  intervaloRetornoDias?: number;
+  intercorrencia?: string;
+  orientacaoPosSessao?: string;
   status?: StatusMarcadorEstetico;
   observacao?: string;
   dataRegistro: string;
@@ -145,6 +156,12 @@ export interface EvolucaoPsicologicaItem {
   id: string;
   data_sessao: string;
   modalidade: 'online' | 'presencial';
+  frequencia?: 'Semanal' | 'Quinzenal' | 'Mensal' | 'Pontual';
+  status_sessao?: 'Realizada' | 'Falta justificada' | 'Falta sem aviso' | 'Remarcada';
+  duracao_minutos?: number;
+  horario_fixo?: string;
+  contato_emergencia?: string;
+  proxima_sessao_data?: string;
   queixa_demanda: string;
   evolucao_clinica: string;
   observacoes_privadas?: string;

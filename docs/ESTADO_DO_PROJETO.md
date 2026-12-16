@@ -69,3 +69,27 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 3. **Verificação Contínua do Demo Mode em Produção:** Acompanhar usabilidade dos 5 modais de nicho no `/demo/painel` e a conversão para o WhatsApp comercial `(31) 98413-9736`.
 4. **Worker de Healthcheck da VPS (Evolution API):** Confirmar execução contínua a cada 5 minutos (`/api/cron/whatsapp-healthcheck`) com ativação automática do modo de contingência na vitrine pública e fila com jitter de 3–7s (`presence: "composing"` por 2s).
 5. **Harmonização Jurídica da Minuta Contratual:** Alinhar expressamente a cláusula de rescisão antecipada (comparando multa compensatória de 20% sobre saldo remanescente / devolução de 80% com a cobrança da taxa de setup integral no período mínimo de fidelidade).
+
+
+---
+
+### Atualização — Módulo de Estética (`MapaEsteticoModal.tsx` e `types/niche.ts`)
+- Adicionados status `Planejado` e `Retorno previsto` ao mapeamento estético.
+- Incluída rastreabilidade por ponto/sessão: **Produto/Marca**, **Lote**, **Validade**, **Retorno/Manutenção (dias)**, **Intercorrência/Sensibilidade** e **Orientação Pós-Sessão**.
+- Implementado gerador de **"Resumo para a Cliente"** copiável para revisão humana e envio via WhatsApp, mantendo funcionamento em memória no `/demo/painel?nicho=estetica` e persistência em `fichas_clinicas` no painel autenticado.
+
+### Atualização — Módulo Pet Shop (`PetsManagerModal.tsx`)
+- Adicionados **Perfil de Temperamento & Manejo**, **Observação Prática de Manejo**, **Alergias/Restrições** (destacadas como alerta), **Padrão de Tosa & Acabamento**, **Pelagem/Pele na Sessão**, **Ciclo de Retorno (7/15/30/45 dias)**, **Data Prevista de Retorno** e **Lembrete Preventivo (Vacina/Vermífugo)**.
+- Implementado gerador de **"Resumo para o Tutor"** copiável para revisão humana e envio via WhatsApp, mantendo compatibilidade total com `pets.alergias_observacoes` no Supabase e funcionamento em memória no `/demo/painel?nicho=petshop`.
+
+### Atualização — Módulo Barbearia & Beleza (`BarbeariaBelezaModal.tsx`)
+- Criado o componente `BarbeariaBelezaModal.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`, `whitespace-nowrap`), com **Referência Técnica do Serviço**, **Acabamento** (`Navalha`, `Shaver`, `Tesoura`, `Natural`), **Finalizador Preferido**, **Sensibilidade**, **Preferência de Atendimento**, **Ciclo de Retorno Ideal (7/15/21/30 dias)**, **Data Prevista** e histórico de sessões.
+- Implementado gerador de **"Resumo para o Cliente"** copiável para revisão humana e envio via WhatsApp, com suporte a `demoMode` em memória e persistência em `fichas_clinicas` (`tipo_ficha: 'barbearia_beleza'`) com isolamento por `lojista_id`.
+
+### Atualização — Módulo Psicologia (`ProntuarioPsicoModal.tsx`)
+- Adicionados **Modalidade** (`Online / Teleatendimento`, `Presencial`), **Frequência Combinada** (`Semanal`, `Quinzenal`, `Mensal`, `Pontual`), **Status da Sessão** (`Realizada`, `Falta justificada`, `Falta sem aviso`, `Remarcada`), **Duração (min)**, **Horário Fixo / Próxima Sessão** e **Contato de Emergência**.
+- Implementado gerador de **"Lembrete de Sessão"** administrativo neutro (sem conteúdo clínico, em conformidade com CFP/LGPD), copiável para revisão humana antes do envio via WhatsApp, mantendo funcionamento em memória no `/demo/painel?nicho=psicologia` e persistência em `evolucao_psicologica` com RLS.
+
+### Atualização — Módulo Podologia & Clínicas/Terapias (`FichaPodologicaModal.tsx`)
+- Adicionados **Alertas Clínicos & Fatores de Atenção** (`Pé diabético / atenção redobrada`, `Sensibilidade / dor local`, `Uso de anticoagulante`, `Alergia a produto/curativo`, `Sem restrições relatadas`), **Status do Tratamento** (`Em acompanhamento`, `Curativo / revisão`, `Manutenção preventiva`, `Alta / concluído`) e **Data Prevista de Retorno**.
+- Implementado gerador de **"Resumo para o Paciente"** copiável para revisão humana antes do envio via WhatsApp, mantendo funcionamento em memória no `/demo/painel?nicho=podologia` e persistência em `fichas_clinicas` com RLS — concluindo a padronização dos nichos.

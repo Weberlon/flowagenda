@@ -16,6 +16,9 @@ import {
   Video,
   MapPin,
   Brain,
+  Sparkles,
+  Copy,
+  Check,
 } from 'lucide-react';
 
 export interface ProntuarioPsicoDemoData {
@@ -57,6 +60,15 @@ export function ProntuarioPsicoModal({
   const [showNovaSessao, setShowNovaSessao] = useState(false);
   const [dataSessao, setDataSessao] = useState(() => new Date().toISOString().split('T')[0]);
   const [modalidade, setModalidade] = useState<'online' | 'presencial'>('online');
+  const [frequencia, setFrequencia] = useState<'Semanal' | 'Quinzenal' | 'Mensal' | 'Pontual'>('Semanal');
+  const [statusSessao, setStatusSessao] = useState<'Realizada' | 'Falta justificada' | 'Falta sem aviso' | 'Remarcada'>('Realizada');
+  const [duracaoMinutos, setDuracaoMinutos] = useState('50');
+  const [horarioFixo, setHorarioFixo] = useState('');
+  const [contatoEmergencia, setContatoEmergencia] = useState('');
+  const [proximaSessaoData, setProximaSessaoData] = useState('');
+  const [localOuLink, setLocalOuLink] = useState('');
+  const [lembreteNeutro, setLembreteNeutro] = useState('');
+  const [copiadoLembrete, setCopiadoLembrete] = useState(false);
   const [queixaDemanda, setQueixaDemanda] = useState('');
   const [evolucaoClinica, setEvolucaoClinica] = useState('');
   const [observacoesPrivadas, setObservacoesPrivadas] = useState('');
@@ -184,6 +196,12 @@ export function ProntuarioPsicoModal({
       id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}`,
       data_sessao: dataSessao,
       modalidade,
+      frequencia,
+      status_sessao: statusSessao,
+      duracao_minutos: Number(duracaoMinutos) || 50,
+      horario_fixo: horarioFixo.trim() || undefined,
+      contato_emergencia: contatoEmergencia.trim() || undefined,
+      proxima_sessao_data: proximaSessaoData.trim() || undefined,
       queixa_demanda: queixaDemanda.trim(),
       evolucao_clinica: evolucaoClinica.trim(),
       observacoes_privadas: observacoesPrivadas.trim() || undefined,
@@ -315,9 +333,81 @@ export function ProntuarioPsicoModal({
                   onChange={(e) => setModalidade(e.target.value as 'online' | 'presencial')}
                   className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
                 >
-                  <option value="online">Online</option>
+                  <option value="online">Online / Teleatendimento</option>
                   <option value="presencial">Presencial</option>
                 </select>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                  Frequência Combinada
+                </label>
+                <select
+                  value={frequencia}
+                  onChange={(e) => setFrequencia(e.target.value as typeof frequencia)}
+                  className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                >
+                  <option value="Semanal">Semanal</option>
+                  <option value="Quinzenal">Quinzenal</option>
+                  <option value="Mensal">Mensal</option>
+                  <option value="Pontual">Pontual</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                  Status da Sessão
+                </label>
+                <select
+                  value={statusSessao}
+                  onChange={(e) => setStatusSessao(e.target.value as typeof statusSessao)}
+                  className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                >
+                  <option value="Realizada">Realizada</option>
+                  <option value="Falta justificada">Falta justificada</option>
+                  <option value="Falta sem aviso">Falta sem aviso</option>
+                  <option value="Remarcada">Remarcada</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                  Duração (min)
+                </label>
+                <input
+                  type="number"
+                  min={15}
+                  max={180}
+                  value={duracaoMinutos}
+                  onChange={(e) => setDuracaoMinutos(e.target.value)}
+                  className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs tabular-nums text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                  Horário Fixo / Próxima Sessão
+                </label>
+                <input
+                  type="text"
+                  value={proximaSessaoData}
+                  onChange={(e) => setProximaSessaoData(e.target.value)}
+                  placeholder="Ex: Quinta 14:00 (23/12)"
+                  className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs tabular-nums text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                  Contato de Emergência (Cadastro)
+                </label>
+                <input
+                  type="text"
+                  value={contatoEmergencia}
+                  onChange={(e) => setContatoEmergencia(e.target.value)}
+                  placeholder="Nome e telefone"
+                  className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                />
               </div>
 
               <div>
@@ -467,6 +557,73 @@ export function ProntuarioPsicoModal({
                 ))}
               </div>
             )}
+
+            {/* Lembrete Administrativo Neutro (CFP / LGPD) */}
+            <div className="pt-3 border-t border-[#4C566A]/40 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-[11px] text-[#D8DEE9]">
+                  <Lock className="w-3.5 h-3.5 text-[#B48EAD]" />
+                  <span>Lembrete administrativo neutro (sem conteúdo clínico)</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const dataRef = proximaSessaoData.trim() || horarioFixo.trim() || 'conforme combinado';
+                    const modLabel = modalidade === 'online' ? 'Online / Teleatendimento' : 'Presencial';
+                    const localInfo = localOuLink.trim() ? `\n• *Local / Link:* ${localOuLink.trim()}` : '';
+                    setLembreteNeutro(
+                      `Olá, ${clienteNome}! Lembrete da sua próxima sessão:\n\n• *Data/Horário:* ${dataRef}\n• *Modalidade:* ${modLabel}${localInfo}\n\nQualquer imprevisto para remarcação, avise com antecedência.`
+                    );
+                    setCopiadoLembrete(false);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B72] bg-[#FCE9D8] px-3 py-1.5 text-[11px] font-bold text-[#2E3440] hover:brightness-95 whitespace-nowrap cursor-pointer"
+                >
+                  <Sparkles className="w-3 h-3 text-[#C25E2E]" />
+                  <span>Gerar Lembrete de Sessão</span>
+                </button>
+              </div>
+
+              {lembreteNeutro && (
+                <div className="rounded-xl border border-[#4C566A] bg-[#242933] p-2.5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10.5px] font-bold text-[#ECEFF4]">
+                      Lembrete neutro pronto para revisão e envio (WhatsApp)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(lembreteNeutro);
+                          setCopiadoLembrete(true);
+                          setTimeout(() => setCopiadoLembrete(false), 2500);
+                        } catch {
+                          // ignore
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#4C566A] bg-[#2E3440] px-2 py-0.5 text-[10.5px] font-semibold text-[#ECEFF4] hover:bg-[#3B4252] whitespace-nowrap"
+                    >
+                      {copiadoLembrete ? (
+                        <>
+                          <Check className="w-3 h-3 text-[#A3BE8C]" />
+                          <span>Copiado</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" />
+                          <span>Copiar</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <textarea
+                    rows={4}
+                    value={lembreteNeutro}
+                    onChange={(e) => setLembreteNeutro(e.target.value)}
+                    className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] p-2 text-[11px] text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                  />
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import { Pet, EspeciePet, PortePet, DocilidadePet } from '@/types/niche';
-import { X, Plus, Trash2, AlertTriangle, PawPrint, ShieldAlert, Loader2 } from 'lucide-react';
+import { X, Plus, Trash2, AlertTriangle, PawPrint, ShieldAlert, Loader2, Sparkles, Copy, Check } from 'lucide-react';
 
 interface PetsManagerModalProps {
   isOpen: boolean;
@@ -38,6 +38,92 @@ const DOCILIDADE_OPTIONS: { value: DocilidadePet; label: string }[] = [
   { value: 'morde', label: 'Morde / Reativo' },
 ];
 
+const PERFIL_MANEJO_OPTIONS = [
+  'Dócil',
+  'Ansioso',
+  'Reativo a secador/soprador',
+  'Sensível em patas/orelhas',
+  'Necessita contenção leve',
+] as const;
+
+interface PetStructuredNotes {
+  perfilManejo: string;
+  observacaoManejo: string;
+  alergiasRestricoes: string;
+  padraoTosa: string;
+  observacaoPelagem: string;
+  intervaloRetornoDias: string;
+  dataRetornoPrevisto: string;
+  lembretePreventivo: string;
+}
+
+const PET_META_PREFIX = '/*PET_META*/';
+
+function parsePetNotes(raw: string | null): PetStructuredNotes {
+  if (!raw) {
+    return {
+      perfilManejo: 'Dócil',
+      observacaoManejo: '',
+      alergiasRestricoes: '',
+      padraoTosa: '',
+      observacaoPelagem: '',
+      intervaloRetornoDias: '15',
+      dataRetornoPrevisto: '',
+      lembretePreventivo: '',
+    };
+  }
+  const idx = raw.indexOf(PET_META_PREFIX);
+  if (idx !== -1) {
+    try {
+      const parsed = JSON.parse(raw.slice(idx + PET_META_PREFIX.length)) as Partial<PetStructuredNotes>;
+      return {
+        perfilManejo: parsed.perfilManejo || 'Dócil',
+        observacaoManejo: parsed.observacaoManejo || '',
+        alergiasRestricoes: parsed.alergiasRestricoes || '',
+        padraoTosa: parsed.padraoTosa || '',
+        observacaoPelagem: parsed.observacaoPelagem || '',
+        intervaloRetornoDias: parsed.intervaloRetornoDias || '15',
+        dataRetornoPrevisto: parsed.dataRetornoPrevisto || '',
+        lembretePreventivo: parsed.lembretePreventivo || '',
+      };
+    } catch {
+      // fallback
+    }
+  }
+  return {
+    perfilManejo: 'Dócil',
+    observacaoManejo: '',
+    alergiasRestricoes: raw,
+    padraoTosa: '',
+    observacaoPelagem: '',
+    intervaloRetornoDias: '15',
+    dataRetornoPrevisto: '',
+    lembretePreventivo: '',
+  };
+}
+
+function serializePetNotes(notes: PetStructuredNotes): string | null {
+  const hasAny =
+    notes.observacaoManejo.trim() ||
+    notes.alergiasRestricoes.trim() ||
+    notes.padraoTosa.trim() ||
+    notes.observacaoPelagem.trim() ||
+    notes.dataRetornoPrevisto.trim() ||
+    notes.lembretePreventivo.trim() ||
+    notes.perfilManejo !== 'Dócil';
+
+  if (!hasAny) return null;
+  const resumoLegivel = [
+    notes.alergiasRestricoes.trim() ? `Alertas: ${notes.alergiasRestricoes.trim()}` : null,
+    `Manejo: ${notes.perfilManejo}`,
+    notes.padraoTosa.trim() ? `Tosa: ${notes.padraoTosa.trim()}` : null,
+  ]
+    .filter(Boolean)
+    .join(' | ');
+
+  return `${resumoLegivel}\n${PET_META_PREFIX}${JSON.stringify(notes)}`;
+}
+
 export function PetsManagerModal({
   isOpen,
   onClose,
@@ -65,6 +151,15 @@ export function PetsManagerModal({
   const [pesoKg, setPesoKg] = useState('');
   const [docilidade, setDocilidade] = useState<DocilidadePet>('docil');
   const [alergiasObservacoes, setAlergiasObservacoes] = useState('');
+  const [perfilManejo, setPerfilManejo] = useState<string>('Dócil');
+  const [observacaoManejo, setObservacaoManejo] = useState('');
+  const [padraoTosa, setPadraoTosa] = useState('');
+  const [observacaoPelagem, setObservacaoPelagem] = useState('');
+  const [intervaloRetornoDias, setIntervaloRetornoDias] = useState('15');
+  const [dataRetornoPrevisto, setDataRetornoPrevisto] = useState('');
+  const [lembretePreventivo, setLembretePreventivo] = useState('');
+  const [resumoTutorPorPet, setResumoTutorPorPet] = useState<Record<string, string>>({});
+  const [copiadoPetId, setCopiadoPetId] = useState<string | null>(null);
 
   const fetchPets = useCallback(async () => {
     if (demoMode) {
@@ -129,6 +224,17 @@ export function PetsManagerModal({
       const parsedPeso = pesoKg.trim() ? Number(pesoKg.replace(',', '.')) : null;
       const pesoValido = parsedPeso !== null && !Number.isNaN(parsedPeso) ? parsedPeso : null;
 
+      const serializedNotes = serializePetNotes({
+        perfilManejo,
+        observacaoManejo,
+        alergiasRestricoes: alergiasObservacoes,
+        padraoTosa,
+        observacaoPelagem,
+        intervaloRetornoDias,
+        dataRetornoPrevisto,
+        lembretePreventivo,
+      });
+
       if (demoMode) {
         const agora = new Date().toISOString();
         const novoPet: Pet = {
@@ -141,7 +247,7 @@ export function PetsManagerModal({
           porte,
           peso_kg: pesoValido,
           docilidade,
-          alergias_observacoes: alergiasObservacoes.trim() || null,
+          alergias_observacoes: serializedNotes,
           created_at: agora,
           updated_at: agora,
         };
@@ -163,7 +269,7 @@ export function PetsManagerModal({
           porte,
           peso_kg: pesoValido,
           docilidade,
-          alergias_observacoes: alergiasObservacoes.trim() || null,
+          alergias_observacoes: serializedNotes,
         })
         .select('*')
         .single();
@@ -363,14 +469,129 @@ export function PetsManagerModal({
                             )}
                           </div>
 
-                          {hasAlergia && (
-                            <div className="mt-2 rounded-lg bg-[#EBCB8B]/10 border border-[#EBCB8B]/40 p-2.5 text-xs text-[#EBCB8B]">
-                              <strong className="block text-[10px] uppercase tracking-wider mb-0.5">
-                                Alergias & Observações:
-                              </strong>
-                              <span className="text-[#ECEFF4]">{pet.alergias_observacoes}</span>
-                            </div>
-                          )}
+                          {(() => {
+                            const notes = parsePetNotes(pet.alergias_observacoes);
+                            const resumoTexto = resumoTutorPorPet[pet.id] || '';
+                            return (
+                              <>
+                                {notes.alergiasRestricoes && (
+                                  <div className="mt-2 rounded-lg bg-[#EBCB8B]/10 border border-[#EBCB8B]/40 p-2.5 text-xs text-[#EBCB8B]">
+                                    <strong className="block text-[10px] uppercase tracking-wider mb-0.5">
+                                      Alergias & Restrições:
+                                    </strong>
+                                    <span className="text-[#ECEFF4]">{notes.alergiasRestricoes}</span>
+                                  </div>
+                                )}
+
+                                <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-[#D8DEE9]">
+                                  {notes.perfilManejo && (
+                                    <div>
+                                      <span className="text-[#88C0D0] font-semibold">Manejo:</span>{' '}
+                                      {notes.perfilManejo}
+                                      {notes.observacaoManejo ? ` — ${notes.observacaoManejo}` : ''}
+                                    </div>
+                                  )}
+                                  {notes.padraoTosa && (
+                                    <div>
+                                      <span className="text-[#88C0D0] font-semibold">Padrão de Tosa:</span>{' '}
+                                      {notes.padraoTosa}
+                                    </div>
+                                  )}
+                                  {notes.observacaoPelagem && (
+                                    <div>
+                                      <span className="text-[#88C0D0] font-semibold">Pelagem/Pele:</span>{' '}
+                                      {notes.observacaoPelagem}
+                                    </div>
+                                  )}
+                                  {(notes.intervaloRetornoDias || notes.dataRetornoPrevisto) && (
+                                    <div className="tabular-nums">
+                                      <span className="text-[#A3BE8C] font-semibold">Ciclo de Retorno:</span>{' '}
+                                      {notes.intervaloRetornoDias ? `a cada ${notes.intervaloRetornoDias} dias` : ''}
+                                      {notes.dataRetornoPrevisto ? ` (previsto: ${notes.dataRetornoPrevisto})` : ''}
+                                    </div>
+                                  )}
+                                  {notes.lembretePreventivo && (
+                                    <div className="sm:col-span-2">
+                                      <span className="text-[#EBCB8B] font-semibold">Preventivo (Vacina/Vermífugo):</span>{' '}
+                                      {notes.lembretePreventivo}
+                                    </div>
+                                  )}
+                                </div>
+
+                                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const linhas = [
+                                        `Olá, ${clienteNome}! 🐾 Segue o resumo do banho/tosa de *${pet.nome}*:`,
+                                        '',
+                                        `• *Comportamento/Manejo:* ${notes.perfilManejo}${notes.observacaoManejo ? ` (${notes.observacaoManejo})` : ''}`,
+                                        notes.padraoTosa ? `• *Acabamento/Tosa:* ${notes.padraoTosa}` : null,
+                                        notes.observacaoPelagem ? `• *Pelagem/Pele:* ${notes.observacaoPelagem}` : null,
+                                        notes.intervaloRetornoDias
+                                          ? `• *Próximo banho sugerido:* em ${notes.intervaloRetornoDias} dias${notes.dataRetornoPrevisto ? ` (${notes.dataRetornoPrevisto})` : ''}`
+                                          : null,
+                                      ].filter((l) => l !== null);
+                                      setResumoTutorPorPet((prev) => ({
+                                        ...prev,
+                                        [pet.id]: linhas.join('\n'),
+                                      }));
+                                    }}
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B72] bg-[#FCE9D8] px-3 py-1 text-[11px] font-bold text-[#2E3440] hover:brightness-95 whitespace-nowrap cursor-pointer"
+                                  >
+                                    <Sparkles className="w-3 h-3 text-[#C25E2E]" />
+                                    <span>Gerar Resumo para o Tutor</span>
+                                  </button>
+                                </div>
+
+                                {resumoTexto && (
+                                  <div className="mt-2 rounded-xl border border-[#4C566A] bg-[#242933] p-2.5 space-y-1.5">
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="text-[10.5px] font-bold text-[#ECEFF4]">
+                                        Resumo pronto para revisão e envio (WhatsApp)
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={async () => {
+                                          try {
+                                            await navigator.clipboard.writeText(resumoTexto);
+                                            setCopiadoPetId(pet.id);
+                                            setTimeout(() => setCopiadoPetId(null), 2500);
+                                          } catch {
+                                            // ignore
+                                          }
+                                        }}
+                                        className="inline-flex items-center gap-1 rounded-md border border-[#4C566A] bg-[#2E3440] px-2 py-0.5 text-[10.5px] font-semibold text-[#ECEFF4] hover:bg-[#3B4252] whitespace-nowrap"
+                                      >
+                                        {copiadoPetId === pet.id ? (
+                                          <>
+                                            <Check className="w-3 h-3 text-[#A3BE8C]" />
+                                            <span>Copiado</span>
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Copy className="w-3 h-3" />
+                                            <span>Copiar</span>
+                                          </>
+                                        )}
+                                      </button>
+                                    </div>
+                                    <textarea
+                                      rows={4}
+                                      value={resumoTexto}
+                                      onChange={(e) =>
+                                        setResumoTutorPorPet((prev) => ({
+                                          ...prev,
+                                          [pet.id]: e.target.value,
+                                        }))
+                                      }
+                                      className="w-full rounded-lg border border-[#4C566A] bg-[#2E3440] p-2 text-[11px] text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                                    />
+                                  </div>
+                                )}
+                              </>
+                            );
+                          })()}
                         </div>
 
                         <button
@@ -506,15 +727,115 @@ export function PetsManagerModal({
                 </select>
               </div>
 
+              <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                    Perfil de Manejo (Banho/Mesa)
+                  </label>
+                  <select
+                    value={perfilManejo}
+                    onChange={(e) => setPerfilManejo(e.target.value)}
+                    className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                  >
+                    {PERFIL_MANEJO_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                    Observação Prática de Manejo
+                  </label>
+                  <input
+                    type="text"
+                    value={observacaoManejo}
+                    onChange={(e) => setObservacaoManejo(e.target.value)}
+                    placeholder="Ex: Secar com temperatura morna, evitar soprador direto..."
+                    className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] placeholder-[#D8DEE9]/40 focus:border-[#88C0D0] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                    Padrão de Tosa & Acabamento
+                  </label>
+                  <input
+                    type="text"
+                    value={padraoTosa}
+                    onChange={(e) => setPadraoTosa(e.target.value)}
+                    placeholder="Ex: Lâmina 7F corpo, tesoura rosto, sem perfume, laço..."
+                    className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] placeholder-[#D8DEE9]/40 focus:border-[#88C0D0] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                    Pelagem / Pele na Sessão
+                  </label>
+                  <input
+                    type="text"
+                    value={observacaoPelagem}
+                    onChange={(e) => setObservacaoPelagem(e.target.value)}
+                    placeholder="Ex: Nós atrás das orelhas, pele íntegra..."
+                    className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] placeholder-[#D8DEE9]/40 focus:border-[#88C0D0] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                    Retorno Sugerido (dias)
+                  </label>
+                  <select
+                    value={intervaloRetornoDias}
+                    onChange={(e) => setIntervaloRetornoDias(e.target.value)}
+                    className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs tabular-nums text-[#ECEFF4] focus:border-[#88C0D0] focus:outline-none"
+                  >
+                    <option value="7">7 dias (semanal)</option>
+                    <option value="15">15 dias (quinzenal)</option>
+                    <option value="30">30 dias (mensal)</option>
+                    <option value="45">45 dias</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                    Data Prevista de Retorno
+                  </label>
+                  <input
+                    type="text"
+                    value={dataRetornoPrevisto}
+                    onChange={(e) => setDataRetornoPrevisto(e.target.value)}
+                    placeholder="DD/MM/AAAA"
+                    className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs font-mono tabular-nums text-[#ECEFF4] placeholder-[#D8DEE9]/40 focus:border-[#88C0D0] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
+                    Preventivo (Vacina / Vermífugo)
+                  </label>
+                  <input
+                    type="text"
+                    value={lembretePreventivo}
+                    onChange={(e) => setLembretePreventivo(e.target.value)}
+                    placeholder="Ex: V10 em dia / Vermífugo mar/27"
+                    className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] placeholder-[#D8DEE9]/40 focus:border-[#88C0D0] focus:outline-none"
+                  />
+                </div>
+              </div>
+
               <div className="sm:col-span-2">
                 <label className="text-[11px] font-semibold text-[#D8DEE9] block mb-1">
-                  Alergias e Observações de Manejo
+                  Alergias, Sensibilidades & Restrições (Alerta)
                 </label>
                 <textarea
                   rows={2}
                   value={alergiasObservacoes}
                   onChange={(e) => setAlergiasObservacoes(e.target.value)}
-                  placeholder="Ex: Alergia a shampoo com perfume, sensível ao secador, usa focinheira..."
+                  placeholder="Ex: Alergia a shampoo com perfume, restrição articular/cardíaca..."
                   className="w-full rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-xs text-[#ECEFF4] placeholder-[#D8DEE9]/40 focus:border-[#88C0D0] focus:outline-none"
                 />
               </div>
