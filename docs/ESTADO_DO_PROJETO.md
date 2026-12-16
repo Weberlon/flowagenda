@@ -117,3 +117,11 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 ### Atualização — Vitrine Podologia Demo (`/demo?nicho=podologia`)
 - Criado o componente `components/demo/VitrinePodologiaDemo.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`), com Hero usando `/images/nichos/podologia.jpg`, matriz interativa de 4 dores reais, equipe e biossegurança, catálogo transparente em BRL, agendamento em memória com PIN sincronizado com `/demo/painel?nicho=podologia`, depoimentos e FAQ.
 - Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Curadoria Fotográfica Editorial Demo (`src/config/nicho-media.ts` + `DemoImage.tsx`)
+- Aplicada direção de arte quente e acolhedora (Opção 2) com URLs reais do Unsplash em `src/config/nicho-media.ts`, `DemoImage` com `object-cover` / `object-top` nos retratos, `loading="eager"` no Hero, `loading="lazy"` nas demais seções e fallback `onError` em degradê `#FCE9D8` -> `#F4D3B8`.
+- Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Arquitetura Editorial Premium Completa nas Vitrines Demo (`/demo?nicho=...`)
+- Elevadas todas as 6 vitrines demo (`odontologia`, `estetica`, `barbearia`, `petshop`, `psicologia`, `podologia`) ao padrão editorial completo em `VitrineEditorialPremiumDemo.tsx` + `src/config/vitrine-demo-presets.ts`: barra de controle de alto contraste (`#241F1C`), cabeçalho institucional com iniciais e selo Google 5.0★, Hero 12 cols com card flutuante, matriz interativa de 4 dores + banner dinâmico de Protocolo Recomendado, galeria assimétrica de 3 fotos (`estrutura`), 3 cards de especialistas com retratos (`object-top`), catálogo com filtros, agendamento com PIN em memória, depoimentos 5.0★ (2 colunas) e FAQ acordeão (4 perguntas).
+- Rota `/p/[slug]` preservada intacta.
