@@ -21,6 +21,12 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
+import { VitrineEsteticaDemo } from '@/components/demo/VitrineEsteticaDemo';
+import { VitrineOdontologiaDemo } from '@/components/demo/VitrineOdontologiaDemo';
+import { VitrineBarbeariaDemo } from '@/components/demo/VitrineBarbeariaDemo';
+import { VitrinePetShopDemo } from '@/components/demo/VitrinePetShopDemo';
+import { VitrinePsicologiaDemo } from '@/components/demo/VitrinePsicologiaDemo';
+import { VitrinePodologiaDemo } from '@/components/demo/VitrinePodologiaDemo';
 import { OPCAO2_CLASSES, OPCAO2_TOKENS } from '@/lib/theme-opcao2';
 import {
   DEMO_NICHOS_LISTA,
@@ -212,6 +218,25 @@ export function DemoAgendamentoClient({
     if (typeof document === 'undefined') return;
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  if (nicho === 'clinica_estetica') {
+    return <VitrineEsteticaDemo onSelectNicho={(n) => setNicho(n)} />;
+  }
+  if (nicho === 'dentista') {
+    return <VitrineOdontologiaDemo onSelectNicho={(n) => setNicho(n)} />;
+  }
+  if (nicho === 'barbearia') {
+    return <VitrineBarbeariaDemo onSelectNicho={(n) => setNicho(n)} />;
+  }
+  if (nicho === 'pet_shop') {
+    return <VitrinePetShopDemo onSelectNicho={(n) => setNicho(n)} />;
+  }
+  if (nicho === 'psicologia') {
+    return <VitrinePsicologiaDemo onSelectNicho={(n) => setNicho(n)} />;
+  }
+  if (nicho === 'podologia') {
+    return <VitrinePodologiaDemo onSelectNicho={(n) => setNicho(n)} />;
+  }
 
   return (
     <div

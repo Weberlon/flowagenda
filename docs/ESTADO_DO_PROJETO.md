@@ -93,3 +93,27 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 ### Atualização — Módulo Podologia & Clínicas/Terapias (`FichaPodologicaModal.tsx`)
 - Adicionados **Alertas Clínicos & Fatores de Atenção** (`Pé diabético / atenção redobrada`, `Sensibilidade / dor local`, `Uso de anticoagulante`, `Alergia a produto/curativo`, `Sem restrições relatadas`), **Status do Tratamento** (`Em acompanhamento`, `Curativo / revisão`, `Manutenção preventiva`, `Alta / concluído`) e **Data Prevista de Retorno**.
 - Implementado gerador de **"Resumo para o Paciente"** copiável para revisão humana antes do envio via WhatsApp, mantendo funcionamento em memória no `/demo/painel?nicho=podologia` e persistência em `fichas_clinicas` com RLS — concluindo a padronização dos nichos.
+
+### Atualização — Vitrine de Estética Demo (`/demo?nicho=estetica`)
+- Criado o componente `components/demo/VitrineEsteticaDemo.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`), com Hero usando `/images/nichos/estetica.jpg`, matriz interativa de 4 dores reais, equipe de especialistas, catálogo transparente, agendamento em memória com PIN sincronizado com `/demo/painel?nicho=estetica`, depoimentos e FAQ.
+- Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Vitrine Odontológica Demo (`/demo?nicho=odontologia`)
+- Criado o componente `components/demo/VitrineOdontologiaDemo.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`), com Hero usando `/images/nichos/odontologia.jpg`, matriz interativa de 4 dores reais, corpo clínico com CRO, catálogo transparente, agendamento em memória com PIN sincronizado com `/demo/painel?nicho=odontologia`, depoimentos e FAQ.
+- Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Vitrine de Barbearia Demo (`/demo?nicho=barbearia`)
+- Criado o componente `components/demo/VitrineBarbeariaDemo.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`), com Hero usando `/images/nichos/barbearia.jpg`, matriz interativa de 4 dores reais, equipe de barbeiros, catálogo transparente, agendamento em memória com PIN sincronizado com `/demo/painel?nicho=barbearia`, depoimentos e FAQ.
+- Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Vitrine Pet Shop Demo (`/demo?nicho=petshop`)
+- Criado o componente `components/demo/VitrinePetShopDemo.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`), com Hero usando `/images/nichos/petshop.jpg`, matriz interativa de 4 dores reais do tutor, equipe especializada, catálogo transparente, agendamento em memória com PIN sincronizado com `/demo/painel?nicho=petshop`, depoimentos e FAQ.
+- Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Vitrine Psicologia Demo (`/demo?nicho=psicologia`)
+- Criado o componente `components/demo/VitrinePsicologiaDemo.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`), com tom sóbrio e ético (CFP/LGPD), matriz interativa de 4 cenários, profissionais com CRP, modalidades Presencial/Online, agendamento em memória com PIN sincronizado com `/demo/painel?nicho=psicologia` e FAQ.
+- Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Vitrine Podologia Demo (`/demo?nicho=podologia`)
+- Criado o componente `components/demo/VitrinePodologiaDemo.tsx` na estética Opção 2 (`Fraunces` + `Plus Jakarta Sans` `tabular-nums`), com Hero usando `/images/nichos/podologia.jpg`, matriz interativa de 4 dores reais, equipe e biossegurança, catálogo transparente em BRL, agendamento em memória com PIN sincronizado com `/demo/painel?nicho=podologia`, depoimentos e FAQ.
+- Rota `/p/[slug]` preservada intacta.
