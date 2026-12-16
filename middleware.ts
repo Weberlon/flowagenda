@@ -172,7 +172,8 @@ export async function middleware(request: NextRequest) {
 
   // 5.1 Domínio principal (flowagenda.online, www.flowagenda.online ou localhost:3000 sem subdomínio):
   // Sirva a rota principal de Marketing (/) ou rotas globais do sistema (/login, /superadmin, /dashboard)
-  if (!subdomain || subdomain === 'www') {
+  const RESERVED_SUBDOMAINS = new Set(['www', 'api', 'evolution', 'n8n', 'localhost', 'vercel.app']);
+  if (!subdomain || RESERVED_SUBDOMAINS.has(subdomain) || hostname.endsWith('.vercel.app')) {
     return response;
   }
 
@@ -194,10 +195,10 @@ export async function middleware(request: NextRequest) {
   }
 
   // 5.3 Subdomínio de lojista ({slug}.flowagenda.online ou {slug}.localhost:3000):
-  // Faça rewrite interno para /loja/[slug], injetando o slug extraído
+  // Faça rewrite interno da raiz (/) para /p/[slug], mantendo a URL limpa no navegador
   const lojistaPath =
     pathname === '/'
-      ? `/loja/${subdomain}`
-      : `/loja/${subdomain}${pathname}`;
+      ? `/p/${subdomain}`
+      : `/p/${subdomain}${pathname}`;
   return createRewrite(new URL(`${lojistaPath}${url.search}`, request.url));
 }

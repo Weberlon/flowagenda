@@ -135,3 +135,6 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 - **Vitrines & Marca (`/superadmin/vitrines`):** expandido para **8 presets de cores** (`lavanda-serena`, `terracota-oliva`, `rosa-champanhe` adicionados), **6 conjuntos de fotos (`set-a` a `set-f`)**, **Upload de Logo da Empresa** e **Modo Prévia (Sem Banco)** com visualização ao vivo.
 - **Central de Documentos (`/superadmin/gerador-documentos`):** painel enxuto com caixas flutuantes para gerar **Contratos SaaS** (variações por nicho, plano, ciclo e Membro Fundador com CNPJ `64.227.464/0001-18`), **Planos de Negócios** e **Fluxo de Abordagem**.
 - **Navegação Guiada (`hooks/useGuidedTour.ts` + `GuidedTourPopover.tsx`):** exibição automática apenas no primeiro acesso por aba e tenant (`localStorage`), checkbox **"Não mostrar automaticamente ao abrir esta aba"** e botão pill **"Navegação guiada"** para reativar ou ocultar manualmente na estética Opção 2.
+
+### Atualização — Roteamento Wildcard `*.flowagenda.online` -> `/p/[slug]`
+- Atualizado `middleware.ts` para ignorar subdomínios reservados (`www`, `api`, `evolution`, `n8n`, `localhost`, `vercel.app`) e realizar rewrite interno transparente de `https://[slug].flowagenda.online/` para `/p/[slug]`, preservando todas as regras de sessão e impersonation.
