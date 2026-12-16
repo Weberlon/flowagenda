@@ -119,3 +119,42 @@
     transform: scale(1);
   }
 }
+
+
+@keyframes flowHeroPhotoEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flowHeroPhotoKenBurns {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.flow-hero-photo {
+  animation:
+    flowHeroPhotoEnter 700ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    flowHeroPhotoKenBurns 6.5s ease-in-out 700ms infinite;
+  will-change: transform, opacity;
+}
+
+.flow-hero-photo:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-hero-photo {
+    animation: none !important;
+  }
+}

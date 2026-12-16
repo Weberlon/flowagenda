@@ -38,7 +38,7 @@ export function DemoImage({
       alt={alt}
       loading={priority ? 'eager' : 'lazy'}
       onError={() => setFailed(true)}
-      className={`object-cover ${portrait ? 'object-top' : 'object-center'} ${className}`}
+      className={`object-cover ${portrait ? 'object-top' : 'object-center'} ${priority ? 'flow-hero-photo' : ''} ${className}`}
     />
   );
 }

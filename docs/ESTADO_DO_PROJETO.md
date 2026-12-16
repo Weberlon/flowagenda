@@ -138,3 +138,7 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 
 ### Atualização — Roteamento Wildcard `*.flowagenda.online` -> `/p/[slug]`
 - Atualizado `middleware.ts` para ignorar subdomínios reservados (`www`, `api`, `evolution`, `n8n`, `localhost`, `vercel.app`) e realizar rewrite interno transparente de `https://[slug].flowagenda.online/` para `/p/[slug]`, preservando todas as regras de sessão e impersonation.
+
+### Auditoria Local — Animação Hero CSS & 5 Presets
+- Confirmados localmente os 5 presets (`damasco-editorial`, `salvia-organico`, `grafite-ambar`, `marinho-clinico`, `caramelo-acolhedor`) em `src/config/vitrine-themes.ts`, coleções em `src/config/nicho-media.ts` e persistência em `/superadmin/vitrines`.
+- Adicionada animação CSS pura/GPU `.flow-hero-photo` em `app/globals.css` (`flowHeroPhotoEnter` 700ms + `flowHeroPhotoKenBurns` 6.5s `infinite`, pausa no `:hover` e `prefers-reduced-motion: reduce`), aplicada automaticamente em `DemoImage.tsx` quando `priority` está ativo.
