@@ -142,3 +142,6 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 ### Auditoria Local — Animação Hero CSS & 5 Presets
 - Confirmados localmente os 5 presets (`damasco-editorial`, `salvia-organico`, `grafite-ambar`, `marinho-clinico`, `caramelo-acolhedor`) em `src/config/vitrine-themes.ts`, coleções em `src/config/nicho-media.ts` e persistência em `/superadmin/vitrines`.
 - Adicionada animação CSS pura/GPU `.flow-hero-photo` em `app/globals.css` (`flowHeroPhotoEnter` 700ms + `flowHeroPhotoKenBurns` 6.5s `infinite`, pausa no `:hover` e `prefers-reduced-motion: reduce`), aplicada automaticamente em `DemoImage.tsx` quando `priority` está ativo.
+
+### Atualização — Gerador de Links de Demo no `/superadmin`
+- Criado `src/components/superadmin/DemoLinkGenerator.tsx` e integrado em `/superadmin/vitrines`, permitindo gerar URLs `/demo?nicho=...&tema=...` e enviar em 1 clique via WhatsApp (`wa.me/55...`) ou E-mail (`mailto:`), além de copiar link e mensagem.

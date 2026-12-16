@@ -10,6 +10,7 @@ import {
   type VitrineThemeId,
 } from '@/src/config/vitrine-themes';
 import { resolveNichoMedia } from '@/src/config/nicho-media';
+import { DemoLinkGenerator } from '@/src/components/superadmin/DemoLinkGenerator';
 
 const DEMO_PREVIEW_LOJISTA: LojistaItem = {
   id: 'demo-preview',
@@ -301,6 +302,8 @@ export default function SuperAdminVitrinesPage() {
             </div>
           );
         })()}
+
+        <DemoLinkGenerator />
       </div>
     </div>
   );
