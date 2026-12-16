@@ -123,7 +123,7 @@ export default function Footer({ whatsappConsultorUrl }: FooterProps) {
 
         {/* Linha Inferior com Copyright e Políticas */}
         <div className="pt-8 border-t border-[#3B4252]/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D8DEE9]/60">
-          <p>© {anoAtual} FlowAgenda. Todos os direitos reservados. Feito para o Brasil.</p>
+          <p>© {anoAtual} FlowAgenda • CNPJ: 64.227.464/0001-18. Todos os direitos reservados. Feito para o Brasil.</p>
 
           <div className="flex items-center gap-6">
             <span>Privacidade & Dados Protegidos (LGPD)</span>

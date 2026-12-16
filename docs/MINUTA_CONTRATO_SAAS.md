@@ -9,7 +9,7 @@
 
 ## CLÁUSULA 1ª — DAS PARTES E DO OBJETO
 
-1.1. **CONTRATADA:** **FlowAgenda Tecnologia Ltda.** *(preencher Razão Social e CNPJ definitivos)*, operadora da plataforma `https://www.flowagenda.online`.  
+1.1. **CONTRATADA:** **FlowAgenda** — CNPJ nº **64.227.464/0001-18**, operadora da plataforma `https://www.flowagenda.online`.  
 1.2. **CONTRATANTE (LOJISTA):** Pessoa física ou jurídica identificada no cadastro e checkout da plataforma.  
 1.3. **Objeto:** O presente contrato tem por objeto o licenciamento de uso de software como serviço (**SaaS**), em caráter **não exclusivo, intransferível e por prazo determinado** conforme o plano e ciclo de assinatura contratados (Mensal, Semestral ou Anual), compreendendo painel de gestão, agendamento online, automação de lembretes e módulos operacionais disponíveis no plano escolhido.
 
