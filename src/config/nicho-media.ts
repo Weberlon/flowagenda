@@ -13,7 +13,24 @@ export interface NichoMediaConfig {
   equipe: [string, string, string];
 }
 
+export function resolveNichoMedia(
+  key: NichoMediaKey,
+  photoSet: 'set-a' | 'set-b' | 'set-c' | 'set-d' | 'set-e' | 'set-f' = 'set-a',
+  customHeroUrl?: string | null
+): NichoMediaConfig {
+  const base = NICHO_MEDIA[key] ?? NICHO_MEDIA.odontologia;
+  let hero = base.hero;
+  if (photoSet === 'set-b') hero = base.estrutura[0] || base.hero;
+  if (photoSet === 'set-c') hero = base.estrutura[1] || base.hero;
+  if (photoSet === 'set-d') hero = base.estrutura[2] || base.hero;
+  if (photoSet === 'set-e') hero = base.equipe[0] || base.hero;
+  if (photoSet === 'set-f') hero = base.equipe[1] || base.hero;
+  if (customHeroUrl && customHeroUrl.trim()) hero = customHeroUrl.trim();
+  return { ...base, hero };
+}
+
 export const NICHO_MEDIA: Record<NichoMediaKey, NichoMediaConfig> = {
+
   odontologia: {
     hero: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85',
     estrutura: [

@@ -125,3 +125,13 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 ### Atualização — Arquitetura Editorial Premium Completa nas Vitrines Demo (`/demo?nicho=...`)
 - Elevadas todas as 6 vitrines demo (`odontologia`, `estetica`, `barbearia`, `petshop`, `psicologia`, `podologia`) ao padrão editorial completo em `VitrineEditorialPremiumDemo.tsx` + `src/config/vitrine-demo-presets.ts`: barra de controle de alto contraste (`#241F1C`), cabeçalho institucional com iniciais e selo Google 5.0★, Hero 12 cols com card flutuante, matriz interativa de 4 dores + banner dinâmico de Protocolo Recomendado, galeria assimétrica de 3 fotos (`estrutura`), 3 cards de especialistas com retratos (`object-top`), catálogo com filtros, agendamento com PIN em memória, depoimentos 5.0★ (2 colunas) e FAQ acordeão (4 perguntas).
 - Rota `/p/[slug]` preservada intacta.
+
+### Atualização — Motor de Temas (5 Presets) & Módulo Vitrines no `/superadmin`
+- Criado `src/config/vitrine-themes.ts` com 5 presets (`damasco-editorial`, `salvia-organico`, `grafite-ambar`, `marinho-clinico`, `caramelo-acolhedor`) e `resolveNichoMedia` em `src/config/nicho-media.ts` com suporte a `set-a`, `set-b`, `set-c` e URL própria.
+- Criada a rota `/superadmin/vitrines` + API `/api/superadmin/vitrine-config` (protegida por `verifySuperAdminSession()`) para configurar preset, conjunto de fotos e manchete por tenant em `lojistas.configuracoes.vitrine_config`.
+- Integrado o carregamento de `vitrine_config` em `/p/[slug]` com fallback seguro para `damasco-editorial`.
+
+### Atualização — Expansão de Vitrines, Gerador Comercial & Navegação Guiada
+- **Vitrines & Marca (`/superadmin/vitrines`):** expandido para **8 presets de cores** (`lavanda-serena`, `terracota-oliva`, `rosa-champanhe` adicionados), **6 conjuntos de fotos (`set-a` a `set-f`)**, **Upload de Logo da Empresa** e **Modo Prévia (Sem Banco)** com visualização ao vivo.
+- **Central de Documentos (`/superadmin/gerador-documentos`):** painel enxuto com caixas flutuantes para gerar **Contratos SaaS** (variações por nicho, plano, ciclo e Membro Fundador com CNPJ `64.227.464/0001-18`), **Planos de Negócios** e **Fluxo de Abordagem**.
+- **Navegação Guiada (`hooks/useGuidedTour.ts` + `GuidedTourPopover.tsx`):** exibição automática apenas no primeiro acesso por aba e tenant (`localStorage`), checkbox **"Não mostrar automaticamente ao abrir esta aba"** e botão pill **"Navegação guiada"** para reativar ou ocultar manualmente na estética Opção 2.

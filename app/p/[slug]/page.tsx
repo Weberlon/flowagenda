@@ -14,6 +14,7 @@ import {
 import { createAdminClient } from '@/utils/supabase/admin';
 import { createClient } from '@/utils/supabase/server';
 import { OPCAO2_TOKENS } from '@/lib/theme-opcao2';
+import { resolverVitrineTheme, type VitrineConfig } from '@/src/config/vitrine-themes';
 import {
   normalizarSlugSite,
   validarSiteBlueprint,
@@ -48,7 +49,7 @@ async function buscarSitePorSlug(slugBruto: string) {
   const { data: lojista } = await client
     .from('lojistas')
     .select(
-      'id, nome_estabelecimento, slug_subdominio, tier, status_pagamento, is_founder, whatsapp_notificacao'
+      'id, nome_estabelecimento, slug_subdominio, tier, status_pagamento, is_founder, whatsapp_notificacao, configuracoes'
     )
     .eq('id', site.lojista_id)
     .maybeSingle();
