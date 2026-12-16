@@ -622,42 +622,42 @@ export function DemoPainelClient({
                   key={card.id}
                   type="button"
                   onClick={() => setAba(card.id)}
-                  className={`relative overflow-hidden text-left rounded-xl border min-h-[82px] px-4 py-3 flex flex-col justify-between transition-all cursor-pointer shrink-0 min-w-[268px] md:min-w-0 snap-start ${
+                  className={`relative overflow-hidden text-left rounded-xl border min-h-[82px] px-4 py-3 flex flex-col justify-between transition-all cursor-pointer shrink-0 min-w-[268px] md:min-w-0 snap-start backdrop-blur-sm ${
                     ativa
-                      ? 'bg-[#3B4252] border-[#88C0D0] -translate-y-0.5 shadow-[0_12px_24px_-8px_rgba(0,0,0,0.55)]'
-                      : 'bg-[#272D38] border-[#434C5E] hover:bg-[#323946] hover:border-[#4C566A]'
+                      ? 'bg-[linear-gradient(135deg,rgba(252,233,216,0.24),rgba(244,211,184,0.11))] border-[#F4D3B8] -translate-y-0.5 shadow-[0_12px_24px_-8px_rgba(0,0,0,0.45)]'
+                      : 'bg-[linear-gradient(135deg,rgba(252,233,216,0.13),rgba(244,211,184,0.05))] border-[rgba(244,211,184,0.24)] hover:border-[#F4D3B8]/50'
                   }`}
                 >
                   {ativa && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FCE9D8] via-[#D99B72] to-[#88C0D0]"
+                      className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FCE9D8] via-[#F4D3B8] to-[#D99B72]"
                     />
                   )}
                   <div className="flex items-center justify-between gap-2 whitespace-nowrap">
                     <span
                       className={`text-[10px] font-bold tracking-[0.14em] uppercase ${
-                        ativa ? 'text-[#88C0D0]' : 'text-[#D8DEE9]/60'
+                        ativa ? 'text-[#FCE9D8]' : 'text-[#E5D4C3]/75'
                       }`}
                     >
                       {card.pilar}
                     </span>
                     <Icon
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        ativa ? 'text-[#88C0D0]' : 'text-[#D8DEE9]/55'
+                        ativa ? 'text-[#FCE9D8]' : 'text-[#E5D4C3]/70'
                       }`}
                     />
                   </div>
                   <p
                     className={`text-sm font-bold whitespace-nowrap truncate mt-0.5 ${
-                      ativa ? 'text-[#ECEFF4]' : 'text-[#D8DEE9]/85'
+                      ativa ? 'text-[#FFFDF9]' : 'text-[#FCE9D8]/90'
                     }`}
                   >
                     {card.titulo}
                   </p>
                   <p
                     className={`text-[11px] font-medium tabular-nums whitespace-nowrap mt-1 ${
-                      ativa ? 'text-[#A3BE8C]' : 'text-[#D8DEE9]/55'
+                      ativa ? 'text-[#FCE9D8]' : 'text-[#E5D4C3]/70'
                     }`}
                   >
                     {card.micro}

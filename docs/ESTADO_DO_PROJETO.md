@@ -145,3 +145,6 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 
 ### Atualização — Gerador de Links de Demo no `/superadmin`
 - Criado `src/components/superadmin/DemoLinkGenerator.tsx` e integrado em `/superadmin/vitrines`, permitindo gerar URLs `/demo?nicho=...&tema=...` e enviar em 1 clique via WhatsApp (`wa.me/55...`) ou E-mail (`mailto:`), além de copiar link e mensagem.
+
+### Atualização — Padronização das Caixas dos Pilares (`/demo/painel`)
+- Aplicado gradiente translúcido Pêssego/Damasco (`rgba(252,233,216,0.13)` -> `rgba(244,211,184,0.05)`) com borda sutil e `backdrop-blur-sm` nas caixas dos pilares em todos os nichos, destacando o pilar ativo com `rgba(252,233,216,0.24)` -> `rgba(244,211,184,0.11)` e borda `#F4D3B8`.
