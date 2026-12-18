@@ -62,7 +62,8 @@ export const VITRINE_EDITORIAL_PRESETS: Record<
   | 'pet_shop'
   | 'psicologia'
   | 'podologia'
-  | 'estudio_tatuagem',
+  | 'estudio_tatuagem'
+  | 'salao_beleza',
   VitrineEditorialPreset
 > = {
   dentista: {
@@ -932,5 +933,129 @@ export const VITRINE_EDITORIAL_PRESETS: Record<
       },
     ],
     horarios: ['10:00', '12:00', '14:30', '16:30', '18:30'],
+  },
+  salao_beleza: {
+    nichoId: 'salao_beleza',
+    mediaKey: 'salao_beleza',
+    painelQuery: 'salao_beleza',
+    iniciais: 'SB',
+    nomeEstabelecimento: 'Studio Belle Femme',
+    subtituloEstabelecimento: 'Hair & Visagismo: Camila Souza • Lourdes, BH',
+    badgeTopo: 'Salão Digital',
+    heroPilula: 'CABELOS SAUDÁVEIS & VISAGISMO',
+    heroTitulo: 'Corte, cor e tratamento capilar com horário marcado e zero espera.',
+    heroSubtitulo:
+      'Sua fórmula de coloração, finalizador preferido e histórico de fios ficam salvos na ficha técnica. Agende pelo celular com PIN em segundos.',
+    selosConfianca: ['Google 5.0★ (360 avaliações)', 'Fórmula de Cor Salva', 'Horário Pontual'],
+    badgeFotoPrincipal: 'Atendimento 100% Personalizado',
+    especialistaDestaque: 'Camila Souza',
+    registroDestaque: 'Hair Stylist & Visagismo',
+    labelEstrutura: 'Salão & Equipe',
+    labelServicos: 'Serviços',
+    labelPessoa: 'Nome da cliente',
+    placeholderPessoa: 'Ex: Camila Souza',
+    legendasEstrutura: [
+      '01. Salão Iluminado & Lavatórios Confortáveis',
+      '02. Coloração & Mechas Personalizadas',
+      '03. Tratamentos Capilares & Finalização',
+    ],
+    dores: [
+      {
+        id: 'cor_manchada',
+        numero: '01',
+        titulo: 'Medo de errar o tom ou danificar os fios',
+        descricao: 'Receio de ressecamento ou coloração diferente do esperado.',
+        protocolo: 'Diagnóstico Capilar & Fórmula Salva',
+        explicacao:
+          'Registramos sua fórmula exata de coloração e oxidação na ficha para manter o resultado perfeito.',
+        tempoMedio: '90 min',
+        termoBusca: 'Mechas',
+      },
+      {
+        id: 'corte_caimento',
+        numero: '02',
+        titulo: 'Corte que não valoriza o formato do rosto',
+        descricao: 'Dificuldade de manter o caimento no dia a dia após lavar em casa.',
+        protocolo: 'Corte Visagista & Finalização Guiada',
+        explicacao:
+          'Planejamos o corte para a textura natural do seu cabelo e ensinamos a finalização.',
+        tempoMedio: '60 min',
+        termoBusca: 'Corte',
+      },
+      {
+        id: 'atraso_salao',
+        numero: '03',
+        titulo: 'Atrasos longos e falta de transparência',
+        descricao: 'Passar a tarde inteira no salão sem previsão de término.',
+        protocolo: 'Agenda Pontual com PIN & Duração Clara',
+        explicacao:
+          'Horário reservado exclusivamente para você com lembrete automático antes.',
+        tempoMedio: '60 min',
+        termoBusca: 'Escova',
+      },
+      {
+        id: 'manutencao_fios',
+        numero: '04',
+        titulo: 'Dúvida sobre quando retornar para hidratar',
+        descricao: 'Não saber o intervalo ideal entre cronograma capilar e retoque.',
+        protocolo: 'Ciclo de Retorno & Resumo Pós-Atendimento',
+        explicacao:
+          'Indicamos o ciclo ideal de manutenção e enviamos o resumo para você.',
+        tempoMedio: '45 min',
+        termoBusca: 'Todos',
+      },
+    ],
+    especialistas: [
+      {
+        nome: 'Camila Souza',
+        registro: 'Hair Stylist',
+        area: 'Visagismo & Mechas',
+        bio: 'Especialista em loiros saudáveis, iluminados naturais e corte estruturado.',
+      },
+      {
+        nome: 'Larissa Ribeiro',
+        registro: 'Colorista',
+        area: 'Colorimetria & Terapia Capilar',
+        bio: 'Foco em saúde do couro cabeludo, reconstrução e brilho duradouro.',
+      },
+      {
+        nome: 'Amanda Costa',
+        registro: 'Designer',
+        area: 'Escova, Penteados & Sobrancelhas',
+        bio: 'Finalização impecável para o dia a dia e eventos especiais.',
+      },
+    ],
+    categoriasFiltro: ['Todos', 'Corte', 'Escova', 'Mechas'],
+    depoimentos: [
+      {
+        nome: 'Renata Oliveira',
+        texto: 'Meu cabelo nunca ficou tão saudável depois das mechas. Atendimento pontual e sem pressa.',
+        servico: 'Mechas + Tratamento',
+      },
+      {
+        nome: 'Juliana Martins',
+        texto: 'Adoro que já têm minha fórmula de cor anotada e agendo pelo celular em segundos.',
+        servico: 'Coloração + Escova',
+      },
+    ],
+    faqs: [
+      {
+        pergunta: 'Vocês fazem teste de mecha antes de clarear?',
+        resposta: 'Sim, sempre avaliamos a saúde e elasticidade do fio antes de qualquer química.',
+      },
+      {
+        pergunta: 'Como funciona a confirmação por PIN?',
+        resposta: 'Ao escolher serviço e horário, um PIN de 4 dígitos confirma sua reserva em segundos.',
+      },
+      {
+        pergunta: 'Minha fórmula de coloração fica salva?',
+        resposta: 'Sim! Fica registrada na sua ficha técnica para todas as próximas visitas.',
+      },
+      {
+        pergunta: 'O agendamento demo aparece no painel do salão?',
+        resposta: 'Sim! Sincroniza na hora com a Agenda de Hoje e o CRM Kanban em /demo/painel?nicho=salao_beleza.',
+      },
+    ],
+    horarios: ['09:30', '11:00', '14:00', '15:30', '17:00', '18:30'],
   },
 };

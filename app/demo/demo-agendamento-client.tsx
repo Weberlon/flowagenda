@@ -221,7 +221,8 @@ export function DemoAgendamentoClient({
     nicho === 'pet_shop' ||
     nicho === 'psicologia' ||
     nicho === 'podologia' ||
-    nicho === 'estudio_tatuagem'
+    nicho === 'estudio_tatuagem' ||
+    nicho === 'salao_beleza'
   ) {
     return <VitrineEditorialPremiumDemo nicho={nicho} onSelectNicho={(n) => setNicho(n)} />;
   }

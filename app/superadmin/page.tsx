@@ -224,6 +224,18 @@ export default async function SuperAdminPage() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/superadmin/vitrines"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#88C0D0] px-3.5 py-1.5 text-xs font-bold text-[#242933] hover:bg-[#9fd0de] whitespace-nowrap"
+            >
+              Vitrines & Marca
+            </Link>
+            <Link
+              href="/superadmin/gerador-documentos"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3.5 py-1.5 text-xs font-semibold text-[#ECEFF4] hover:bg-[#3B4252] whitespace-nowrap"
+            >
+              Gerador de Documentos
+            </Link>
             <AuthNavigationGuard rootPath="/superadmin" />
             <span className="inline-flex items-center gap-2 rounded-xl border border-[#4C566A] bg-[#2E3440] px-3.5 py-1.5 text-xs font-semibold text-[#ECEFF4] shadow-sm">
               <span className="h-2 w-2 rounded-full bg-[#A3BE8C] animate-pulse" />

@@ -15,6 +15,8 @@ export interface VitrineConfig {
   photoSet?: VitrinePhotoSet;
   customHeroUrl?: string;
   customLogoUrl?: string;
+  customEstruturaUrls?: string[];
+  customEquipeUrls?: string[];
   customHeadline?: string;
   accentColor?: string;
 }

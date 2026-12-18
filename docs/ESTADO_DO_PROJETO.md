@@ -148,3 +148,7 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 
 ### Atualização — Padronização das Caixas dos Pilares (`/demo/painel`)
 - Aplicado gradiente translúcido Pêssego/Damasco (`rgba(252,233,216,0.13)` -> `rgba(244,211,184,0.05)`) com borda sutil e `backdrop-blur-sm` nas caixas dos pilares em todos os nichos, destacando o pilar ativo com `rgba(252,233,216,0.24)` -> `rgba(244,211,184,0.11)` e borda `#F4D3B8`.
+
+### Diagnóstico de Estabilidade & Integridade (Frontend + Módulos Novos)
+- **Íntegro:** 8 presets em `src/config/vitrine-themes.ts` (incluindo os 5 base), `NICHO_MEDIA` / `resolveNichoMedia` com fallback `DemoImage`, animação `.flow-hero-photo` (`transform`/`opacity`, `overflow-hidden`, `prefers-reduced-motion`), caixas dos pilares com gradiente pêssego/damasco transparente em todos os nichos, `useGuidedTour` + `GuidedTourPopover`, e `DemoLinkGenerator` no `/superadmin/vitrines`.
+- **Blindagens preservadas:** `/api/admin/*`, `chat_queue`, integrações reais Asaas e scripts jQuery intactos; `middleware.ts` apenas com rewrite `[slug].flowagenda.online` -> `/p/[slug]` aprovado.
