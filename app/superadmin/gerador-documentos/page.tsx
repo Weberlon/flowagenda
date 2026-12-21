@@ -11,9 +11,17 @@ import {
   ArrowLeft,
   Sparkles,
   Printer,
+  BookOpen,
+  PartyPopper,
 } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 
-type DocumentoAtivo = 'contrato' | 'plano_negocios' | 'abordagem';
+type DocumentoAtivo =
+  | 'contrato'
+  | 'plano_negocios'
+  | 'abordagem'
+  | 'guia_cliente'
+  | 'boas_vindas';
 
 const NICHOS = [
   { id: 'odontologia', label: 'Odontologia', clausulaExtra: 'Inclui Odontograma Digital e histórico clínico de apoio (não substitui prontuário ICP-Brasil / CFO).' },
@@ -26,9 +34,9 @@ const NICHOS = [
 ] as const;
 
 const PLANOS = [
-  { id: 'tier_1', label: 'Essencial (1 profissional)', vagas: 1, valorMensal: 'R$ 97,00' },
-  { id: 'tier_2', label: 'Profissional (até 3 profissionais)', vagas: 3, valorMensal: 'R$ 167,00' },
-  { id: 'tier_3', label: 'Autoridade (até 7 profissionais)', vagas: 7, valorMensal: 'R$ 267,00' },
+  { id: 'tier_1', label: 'Essencial (1 profissional)', vagas: 1, valorMensal: 'R$ 59,90' },
+  { id: 'tier_2', label: 'Profissional (até 3 profissionais)', vagas: 3, valorMensal: 'R$ 99,90' },
+  { id: 'tier_3', label: 'Autoridade (até 7 profissionais)', vagas: 7, valorMensal: 'R$ 189,90' },
 ] as const;
 
 export default function GeradorDocumentosPage() {
@@ -81,6 +89,45 @@ Segmento: ${nicho.label} | Plano: ${plano.label} | Ciclo: ${ciclo}${membroFundad
 • Infraestrutura: Multi-tenant isolado, confirmação por PIN, lembretes automáticos e cobrança recorrente Asaas.`;
     }
 
+    if (docAtivo === 'guia_cliente') {
+      return `GUIA COMPLETO DO CLIENTE — FLOWAGENDA (${nicho.label.toUpperCase()})
+Plano Contratado: ${plano.label} | CNPJ FlowAgenda: 64.227.464/0001-18
+
+1. VISÃO GERAL
+O FlowAgenda transforma seu WhatsApp e sua vitrine online em uma recepção digital 24h:
+• Vitrine Pública Exclusiva ([seuslug].flowagenda.online)
+• Confirmação por PIN Anti-Furo e Lembretes Automáticos no WhatsApp
+• Painel de Gestão (Agenda de Hoje + CRM Kanban)
+• Módulo Especializado (${nicho.label}): ${nicho.clausulaExtra}
+
+2. PASSO A PASSO NO PAINEL
+• Passo 1: Acesse https://www.flowagenda.online/login e cadastre seus Serviços (15, 30, 45 ou 60 min).
+• Passo 2: Cadastre sua Equipe (até ${plano.vagas} profissional(is) no plano base).
+• Passo 3: Acompanhe a Agenda de Hoje, o CRM Kanban e a ficha do seu nicho.
+• Passo 4: Traga sua base atual sem perder nada usando o Assistente de Migração CSV.
+
+Suporte Oficial WhatsApp: (31) 98413-9736`;
+    }
+
+    if (docAtivo === 'boas_vindas') {
+      const nome = contratanteNome.trim() || '[Nome do Cliente]';
+      return `ASSUNTO: Bem-vindo(a) ao FlowAgenda! Sua agenda inteligente está pronta 🎉
+
+Olá, ${nome}!
+
+Parabéns pela aquisição do FlowAgenda (${plano.label} — ${nicho.label})!
+A partir de agora, o seu estabelecimento conta com uma recepção digital 24h para reduzir faltas, organizar sua equipe e fidelizar clientes.
+
+SEUS PRÓXIMOS PASSOS:
+1. Acesse seu painel: https://www.flowagenda.online/login
+2. Defina ou redefina sua senha: https://www.flowagenda.online/redefinir-senha
+3. Sua vitrine pública: https://[seuslug].flowagenda.online
+4. Suporte de implantação via WhatsApp: (31) 98413-9736
+
+Obrigado pela confiança!
+Equipe FlowAgenda • CNPJ nº 64.227.464/0001-18`;
+    }
+
     return `FLUXO DE ABORDAGEM (WHATSAPP) — NICHO ${nicho.label.toUpperCase()}
 
 1. Abertura:
@@ -126,25 +173,37 @@ Segmento: ${nicho.label} | Plano: ${plano.label} | Ciclo: ${ciclo}${membroFundad
         </div>
 
         {/* Caixas Flutuantes de Seleção */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
             {
               id: 'contrato' as const,
               titulo: 'Gerador de Contrato SaaS',
-              desc: 'Variações por nicho, plano, ciclo e Membro Fundador (CNPJ 64.227.464/0001-18).',
+              desc: 'Variações por nicho, plano, ciclo e Membro Fundador.',
               icon: FileText,
             },
             {
               id: 'plano_negocios' as const,
               titulo: 'Plano de Negócios & Oferta',
-              desc: 'Resumo executivo de precificação, teto de equipe e entrega por nicho.',
+              desc: 'Precificação, teto de equipe e entrega por nicho.',
               icon: Briefcase,
             },
             {
               id: 'abordagem' as const,
               titulo: 'Fluxo de Abordagem (Vendas)',
-              desc: 'Script consultivo de WhatsApp adaptado ao segmento do lead.',
+              desc: 'Script consultivo de WhatsApp adaptado ao lead.',
               icon: MessageSquare,
+            },
+            {
+              id: 'guia_cliente' as const,
+              titulo: 'Guia de Uso do Cliente',
+              desc: 'Manual passo a passo sem roteiros internos.',
+              icon: BookOpen,
+            },
+            {
+              id: 'boas_vindas' as const,
+              titulo: 'E-mail de Boas-Vindas',
+              desc: 'Congratulação pós-compra com links de acesso.',
+              icon: PartyPopper,
             },
           ].map((card) => {
             const Icon = card.icon;
@@ -265,9 +324,12 @@ Segmento: ${nicho.label} | Plano: ${plano.label} | Ciclo: ${ciclo}${membroFundad
           {/* Área do Documento Gerado */}
           <div className="rounded-2xl border border-[#4C566A]/60 bg-[#2E3440] p-5 shadow-xl space-y-3 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#ECEFF4]">
-                Documento Gerado
-              </span>
+              <div className="flex items-center gap-3">
+                <BrandLogo variant="sm" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#ECEFF4]">
+                  Documento Gerado
+                </span>
+              </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"

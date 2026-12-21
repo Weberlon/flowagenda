@@ -96,3 +96,32 @@ export async function POST(req: NextRequest) {
     attachment: { ...inserted, signed_url: signed?.signedUrl || null },
   });
 }
+
+export async function DELETE(req: NextRequest) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+
+  const lojista = await resolveDashboardLojista(supabase, user.id);
+  if (!lojista) return NextResponse.json({ error: 'Estabelecimento não encontrado' }, { status: 404 });
+
+  const id = req.nextUrl.searchParams.get('id')?.trim();
+  if (!id) return NextResponse.json({ error: 'ID obrigatório' }, { status: 400 });
+
+  const { data: item } = await supabase
+    .from('patient_attachments')
+    .select('id, storage_path')
+    .eq('id', id)
+    .eq('tenant_id', lojista.id)
+    .maybeSingle();
+
+  if (!item) return NextResponse.json({ error: 'Anexo não encontrado' }, { status: 404 });
+
+  const admin = createAdminClient();
+  await admin.storage.from('clinical-attachments').remove([item.storage_path]);
+  await supabase.from('patient_attachments').delete().eq('id', id).eq('tenant_id', lojista.id);
+
+  return NextResponse.json({ ok: true });
+}

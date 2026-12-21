@@ -5,6 +5,7 @@ import { OnboardingForm } from './onboarding-form';
 import { AsaasSubscribeButton } from './asaas-subscribe-button';
 import { HealthCheckPanel } from './health-check-panel';
 import { SuperAdminAnalytics } from './superadmin-analytics';
+import { CsvMigrationWizard } from '@/src/components/import/CsvMigrationWizard';
 import { SiteLojistaPanel, type SiteLojistaRegistro } from './site-lojista-panel';
 import { ManutencaoPanel } from './manutencao-panel';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -413,6 +414,17 @@ export default async function SuperAdminPage() {
         {/* Seção 4: Formulário de Onboarding de Novo Lojista */}
         <div>
           <OnboardingForm />
+        </div>
+
+        {/* Seção 5: Assistente de Migração CSV */}
+        <div>
+          <CsvMigrationWizard
+            mode="superadmin"
+            tenants={lojistas.map((l) => ({
+              id: l.id,
+              nome: l.nome_estabelecimento,
+            }))}
+          />
         </div>
       </div>
     </main>

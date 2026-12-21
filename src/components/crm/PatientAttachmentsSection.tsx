@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Paperclip, Upload, ExternalLink, Loader2 } from 'lucide-react';
+import { Paperclip, Upload, ExternalLink, Loader2, Trash2 } from 'lucide-react';
 
 interface AttachmentItem {
   id: string;
@@ -122,17 +122,38 @@ export function PatientAttachmentsSection({
                   {item.categoria} {item.observacao ? `• ${item.observacao}` : ''}
                 </p>
               </div>
-              {item.signed_url && (
-                <a
-                  href={item.signed_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#88C0D0] hover:underline shrink-0"
+              <div className="flex items-center gap-2 shrink-0">
+                {item.signed_url && (
+                  <a
+                    href={item.signed_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#88C0D0] hover:underline"
+                  >
+                    <span>Abrir</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (demoMode) {
+                      setItems((prev) => prev.filter((x) => x.id !== item.id));
+                      return;
+                    }
+                    const res = await fetch(`/api/attachments?id=${encodeURIComponent(item.id)}`, {
+                      method: 'DELETE',
+                    });
+                    if (res.ok) {
+                      setItems((prev) => prev.filter((x) => x.id !== item.id));
+                    }
+                  }}
+                  aria-label={`Excluir ${item.nome_arquivo}`}
+                  className="rounded p-1 text-[#BF616A] hover:bg-[#BF616A]/15 cursor-pointer"
                 >
-                  <span>Abrir</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           ))}
         </div>

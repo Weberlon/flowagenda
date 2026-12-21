@@ -20,6 +20,8 @@ import VoiceNoteRecorder from '@/components/crm/VoiceNoteRecorder';
 import { getNicheDictionary } from '@/lib/niche-dictionary';
 import { PetsManagerModal } from '@/components/dashboard/PetsManagerModal';
 import { OdontogramaModal } from '@/components/dashboard/OdontogramaModal';
+import { PatientAttachmentsSection } from '@/src/components/crm/PatientAttachmentsSection';
+import { CsvMigrationWizard } from '@/src/components/import/CsvMigrationWizard';
 import { MapaEsteticoModal } from '@/components/dashboard/MapaEsteticoModal';
 import { ProntuarioPsicoModal } from '@/components/crm/ProntuarioPsicoModal';
 import { FichaPodologicaModal } from '@/components/dashboard/FichaPodologicaModal';
@@ -1302,6 +1304,8 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
                 </button>
               )}
 
+              <PatientAttachmentsSection clienteId={activeCliente.id} />
+
               {dict.features.hasProntuarioPsico && (
                 <button
                   type="button"
@@ -1747,6 +1751,10 @@ export function ClientesClient({ lojista, initialClientes, kpis }: ClientesClien
           </div>
         </div>
       )}
+
+      <div className="mt-6">
+        <CsvMigrationWizard mode="lojista" fixedTenantId={lojista.id} />
+      </div>
 
       {dict.features.hasPets && petModalCliente && (
         <PetsManagerModal

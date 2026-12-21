@@ -1,17 +1,21 @@
 import Link from 'next/link';
 import { ArrowLeft, FileText } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export default function TermosPage() {
   return (
     <main className="min-h-screen bg-[#242933] text-[#ECEFF4] px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-3xl space-y-6 rounded-2xl border border-[#3B4252] bg-[#2E3440] p-6 sm:p-10 shadow-xl">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#88C0D0] hover:underline"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Voltar para o início
-        </Link>
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#88C0D0] hover:underline"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Voltar para o início
+          </Link>
+          <BrandLogo variant="sm" />
+        </div>
 
         <div className="flex items-center gap-2.5">
           <FileText className="h-6 w-6 text-[#88C0D0]" />

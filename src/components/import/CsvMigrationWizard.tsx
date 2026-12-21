@@ -191,6 +191,32 @@ export function CsvMigrationWizard({ mode, fixedTenantId, tenants = [] }: CsvMig
             </div>
           </div>
 
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'clientes', label: 'Modelo Clientes', content: 'nome;telefone;email\nMaria Silva;31999990000;maria@email.com\n' },
+              { id: 'servicos', label: 'Modelo Serviços', content: 'nome;duracao_minutos;preco\nCorte Social;30;60.00\n' },
+              { id: 'agendamentos', label: 'Modelo Agendamentos', content: 'cliente_nome;telefone;servico;data_hora\nMaria Silva;31999990000;Corte Social;2026-12-22 14:00\n' },
+            ].map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() => {
+                  const blob = new Blob([tpl.content], { type: 'text/csv;charset=utf-8;' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `modelo_${tpl.id}.csv`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#4C566A] bg-[#242933] px-2.5 py-1.5 text-[11px] font-semibold text-[#88C0D0] hover:bg-[#3B4252] cursor-pointer whitespace-nowrap"
+              >
+                <Download className="h-3 w-3" />
+                <span>{tpl.label}</span>
+              </button>
+            ))}
+          </div>
+
           <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#4C566A] bg-[#242933]/60 p-8 cursor-pointer hover:border-[#88C0D0]">
             <Upload className="h-7 w-7 text-[#88C0D0] mb-2" />
             <span className="text-xs font-semibold">Selecionar arquivo .csv</span>
