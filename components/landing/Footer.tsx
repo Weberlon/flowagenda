@@ -126,8 +126,12 @@ export default function Footer({ whatsappConsultorUrl }: FooterProps) {
           <p>© {anoAtual} FlowAgenda • CNPJ: 64.227.464/0001-18. Todos os direitos reservados. Feito para o Brasil.</p>
 
           <div className="flex items-center gap-6">
-            <span>Privacidade & Dados Protegidos (LGPD)</span>
-            <span>Termos de Uso</span>
+            <Link href="/privacidade" className="hover:text-[#88C0D0] transition-colors">
+              Privacidade & Dados Protegidos (LGPD)
+            </Link>
+            <Link href="/termos" className="hover:text-[#88C0D0] transition-colors">
+              Termos de Uso
+            </Link>
           </div>
         </div>
       </div>

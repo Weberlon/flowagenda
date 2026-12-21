@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
+import { createClient } from '@/utils/supabase/client';
 import { login } from '@/app/actions/auth';
 import { BrandLogo } from '@/components/BrandLogo';
 
@@ -98,6 +99,28 @@ export function LoginFormClient() {
               className="flex w-full justify-center rounded-xl bg-[#88C0D0] px-4 py-3 text-sm font-black text-[#242933] shadow-lg hover:bg-[#88C0D0]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {loading ? 'Entrando...' : 'Entrar no Painel'}
+            </button>
+          </div>
+
+          <div className="text-center pt-1">
+            <button
+              type="button"
+              onClick={async () => {
+                const emailInput = document.querySelector<HTMLInputElement>('input[name="email"]');
+                const email = emailInput?.value?.trim();
+                if (!email) {
+                  alert('Digite seu e-mail acima e clique novamente em "Esqueci minha senha".');
+                  return;
+                }
+                const supabase = createClient();
+                await supabase.auth.resetPasswordForEmail(email, {
+                  redirectTo: `${window.location.origin}/auth/callback?next=/redefinir-senha`,
+                });
+                alert('Se o e-mail estiver cadastrado, enviaremos um link de redefinição.');
+              }}
+              className="text-xs font-semibold text-[#88C0D0] hover:underline cursor-pointer"
+            >
+              Esqueci minha senha
             </button>
           </div>
         </form>

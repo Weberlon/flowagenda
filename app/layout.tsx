@@ -1,4 +1,5 @@
 import './globals.css';
+import { CookieConsentBanner } from '@/components/lgpd/CookieConsentBanner';
 
 export const metadata = {
   title: 'FlowAgenda',
@@ -29,6 +30,7 @@ export default function RootLayout({
         style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" }}
       >
         {children}
+        <CookieConsentBanner />
       </body>
     </html>
   );
