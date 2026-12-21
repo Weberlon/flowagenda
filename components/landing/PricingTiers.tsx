@@ -60,6 +60,7 @@ export default function PricingTiers() {
         'Página personalizada com suas cores e logo oficiais',
         'Slots de agendamento ágeis (15, 30, 45 e 60 min)',
         'Painel intuitivo com métricas de clientes',
+        'Importação CSV auto-serviço (com prévia)',
       ],
     },
     {
@@ -80,6 +81,7 @@ export default function PricingTiers() {
         'Intervalo automático entre atendimentos para manter sua rotina pontual',
         'Remoção de marcas externas (Marca Própria no agendamento)',
         'Transbordo prioritário para secretária ou recepção',
+        'Importação CSV + anexos/histórico na ficha',
       ],
     },
     {
@@ -101,13 +103,14 @@ export default function PricingTiers() {
         'Robô automático de avaliações 5★ no Google após cada atendimento',
         'Vitrine de avaliações e fotos profissionais do seu espaço',
         'Suporte VIP e acompanhamento dedicado via WhatsApp',
+        'Migração assistida da sua base atual',
       ],
     },
   ];
 
   return (
     <section className="w-full max-w-7xl mx-auto overflow-hidden py-16 px-4 sm:px-6 lg:px-8 text-[#ECEFF4] font-sans">
-      
+
       {/* Topo / Header da Seção */}
       <div className="text-center max-w-3xl mx-auto space-y-4 mb-12 overflow-hidden">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#D99B72]/45 bg-[#FCE9D8]/10 px-4 py-1.5 text-xs font-semibold text-[#FCE9D8]">
@@ -132,11 +135,10 @@ export default function PricingTiers() {
             <button
               type="button"
               onClick={() => setCycle('monthly')}
-              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
-                cycle === 'monthly'
-                  ? 'bg-[#3B4252] text-[#FCE9D8] shadow-sm border border-[#D99B72]/50'
-                  : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
-              }`}
+              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${cycle === 'monthly'
+                ? 'bg-[#3B4252] text-[#FCE9D8] shadow-sm border border-[#D99B72]/50'
+                : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
+                }`}
             >
               Mensal
             </button>
@@ -144,11 +146,10 @@ export default function PricingTiers() {
             <button
               type="button"
               onClick={() => setCycle('semiannual')}
-              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
-                cycle === 'semiannual'
-                  ? 'bg-[#3B4252] text-[#FCE9D8] shadow-sm border border-[#D99B72]/50'
-                  : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
-              }`}
+              className={`rounded-xl px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${cycle === 'semiannual'
+                ? 'bg-[#3B4252] text-[#FCE9D8] shadow-sm border border-[#D99B72]/50'
+                : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
+                }`}
             >
               Semestral
             </button>
@@ -156,11 +157,10 @@ export default function PricingTiers() {
             <button
               type="button"
               onClick={() => setCycle('annual')}
-              className={`flex items-center gap-2 rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
-                cycle === 'annual'
-                  ? 'border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] text-[#2E3440] shadow-md scale-102'
-                  : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
-              }`}
+              className={`flex items-center gap-2 rounded-xl px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${cycle === 'annual'
+                ? 'border border-[#D99B72] bg-gradient-to-r from-[#FCE9D8] to-[#F4D3B8] text-[#2E3440] shadow-md scale-102'
+                : 'text-[#D8DEE9]/65 hover:text-[#ECEFF4]'
+                }`}
             >
               <span>Anual</span>
               <span className="rounded-full bg-[#2E3440] text-[#FCE9D8] px-2.5 py-0.5 text-[10px] font-bold uppercase shadow-xs">
@@ -180,11 +180,10 @@ export default function PricingTiers() {
           return (
             <div
               key={tier.id}
-              className={`relative flex flex-col justify-between rounded-3xl p-6 sm:p-8 transition-all duration-300 overflow-hidden ${
-                tier.isHighlight
-                  ? 'bg-gradient-to-b from-[#3B4252] via-[#323946] to-[#2B313D] border-2 border-[#D99B72] shadow-2xl shadow-[#FCE9D8]/10 lg:-translate-y-2'
-                  : 'bg-gradient-to-b from-[#323946] to-[#282E3A] border border-[#4C566A]/80 shadow-xl hover:border-[#D99B72]/60'
-              }`}
+              className={`relative flex flex-col justify-between rounded-3xl p-6 sm:p-8 transition-all duration-300 overflow-hidden ${tier.isHighlight
+                ? 'bg-gradient-to-b from-[#3B4252] via-[#323946] to-[#2B313D] border-2 border-[#D99B72] shadow-2xl shadow-[#FCE9D8]/10 lg:-translate-y-2'
+                : 'bg-gradient-to-b from-[#323946] to-[#282E3A] border border-[#4C566A]/80 shadow-xl hover:border-[#D99B72]/60'
+                }`}
             >
               {/* Badge Superior para Tier 3 */}
               {tier.isHighlight && tier.badge && (
@@ -293,6 +292,31 @@ export default function PricingTiers() {
           <span>✓ Sem Fidelidade</span>
           <span>✓ Cancele Quando Quiser</span>
           <span>✓ Ativação Imediata</span>
+        </div>
+      </div>
+
+      {/* Bloco de Quebra de Objeção — Migração de Base */}
+      <div className="mt-10 rounded-2xl border border-[#D99B72]/35 bg-[#242933] p-6 sm:p-8 shadow-xl">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl space-y-1.5">
+            <span className="inline-flex items-center rounded-full border border-[#D99B72]/40 bg-[#FCE9D8]/10 px-3 py-0.5 text-[11px] font-bold text-[#F4D3B8] whitespace-nowrap">
+              Migração Sem Atritos
+            </span>
+            <h3 className="text-lg sm:text-xl font-bold text-[#ECEFF4]">
+              Já usa outro sistema? Traga sua base sem perder nada
+            </h3>
+            <p className="text-xs sm:text-sm text-[#D8DEE9]/80 leading-relaxed">
+              Importe seus clientes via <strong>CSV com prévia</strong> antes de gravar, anexe <strong>histórico e exames na ficha</strong> com segurança e conte com <strong>migração assistida</strong> no plano Autoridade / Anual.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs font-semibold tabular-nums">
+            <span className="rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-[#88C0D0] whitespace-nowrap">
+              ✓ CSV com Dry-Run
+            </span>
+            <span className="rounded-xl border border-[#4C566A] bg-[#2E3440] px-3 py-2 text-[#A3BE8C] whitespace-nowrap">
+              ✓ Anexos Privados (LGPD)
+            </span>
+          </div>
         </div>
       </div>
 

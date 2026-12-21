@@ -152,3 +152,14 @@ Todos os módulos de nicho seguem o padrão **Nord Dark clean** com revelação 
 ### Diagnóstico de Estabilidade & Integridade (Frontend + Módulos Novos)
 - **Íntegro:** 8 presets em `src/config/vitrine-themes.ts` (incluindo os 5 base), `NICHO_MEDIA` / `resolveNichoMedia` com fallback `DemoImage`, animação `.flow-hero-photo` (`transform`/`opacity`, `overflow-hidden`, `prefers-reduced-motion`), caixas dos pilares com gradiente pêssego/damasco transparente em todos os nichos, `useGuidedTour` + `GuidedTourPopover`, e `DemoLinkGenerator` no `/superadmin/vitrines`.
 - **Blindagens preservadas:** `/api/admin/*`, `chat_queue`, integrações reais Asaas e scripts jQuery intactos; `middleware.ts` apenas com rewrite `[slug].flowagenda.online` -> `/p/[slug]` aprovado.
+
+### Atualização — Etapa 1/3: Estrutura de Banco & RLS (Migração e Anexos)
+- Criada a migration `supabase/migrations/20261221143000_import_batches_and_patient_attachments.sql` com as tabelas `import_batches` e `patient_attachments`, índices por `tenant_id`, políticas RLS estritas (`lojistas.user_id = auth.uid()`) e instruções para o bucket privado `clinical-attachments` (acesso via URL assinada).
+
+### Atualização — Etapa 2/3: Importação CSV e Anexos Clínicos
+- Criado `src/components/import/CsvMigrationWizard.tsx` + `/api/import/clientes` (modos `/superadmin` e lojista, 3 passos, detecção `;`/`,`, `UTF-8`/`Latin-1`, dry-run, regra `ignorar`/`atualizar`/`mesclar`, gravação em `import_batches` e exportação `erros.csv` sanitizada contra CSV injection).
+- Criado `src/components/crm/PatientAttachmentsSection.tsx` + `/api/attachments` gravando em `patient_attachments` e bucket privado `clinical-attachments` com URLs assinadas.
+
+### Atualização — Etapa 3/3: Promessas, Planos e Bloco de Migração (`PricingTiers.tsx`)
+- Adicionado o bloco **"Já usa outro sistema? Traga sua base sem perder nada"** na Landing Page destacando CSV com prévia, anexos/histórico na ficha e migração assistida.
+- Atualizados os planos em `PricingTiers.tsx`: **Essencial** (CSV auto-serviço), **Profissional** (CSV + anexos/histórico na ficha) e **Autoridade** (migração assistida).
